@@ -214,9 +214,11 @@ hexcode in een component is precies wat de tokens moeten voorkomen.
 
 ## Licentie
 
-**Alle rechten voorbehouden.** Dit is privéwerk, geen open source. Je mag het
-niet kopiëren, gebruiken, aanpassen of verspreiden, ook niet als de repository
-technisch bereikbaar is. Zie [LICENSE](LICENSE).
+**Van het hele team.** Iedereen met toegang tot deze repository mag er alles mee
+doen: gebruiken, aanpassen, deployen en laten zien in een portfolio, ook na het
+project. Docenten mogen het bekijken en beoordelen. Voor iedereen anders is het
+geen open source: zij mogen het niet kopiëren, gebruiken of verspreiden. Zie
+[LICENSE](LICENSE).
 
 Het Laravel-skelet waarop dit gebouwd is, blijft MIT (© Taylor Otwell); welke
 bestanden dat zijn, staat in de LICENSE.
