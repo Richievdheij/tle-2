@@ -31,8 +31,6 @@ use Illuminate\Support\Facades\Route;
  * Name them <plural>.<action> once there is a resource — `posts.index`,
  * `posts.store` — because that is what `php artisan make:controller --resource`
  * generates and what every Laravel reader already expects.
- *
- * The README lists every page with its route, its view and its user story.
  */
 
 // An id is digits, so /events/create is never read as the event "create".
