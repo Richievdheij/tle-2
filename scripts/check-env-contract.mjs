@@ -14,7 +14,7 @@
  *   C. Read but never declared. A declaration-versus-declaration check is blind
  *      to a variable that nothing declares at all, which is the common case.
  *
- * The contracts themselves live in scripts/env.mjs, so `make env` and this check
+ * The contracts themselves live in scripts/env.mjs, so `node scripts/env.mjs` and this check
  * can never disagree about which key is optional.
  */
 
@@ -33,7 +33,7 @@ const PROD_TEMPLATE = '.env.production.example'
  */
 const DECLARED_ONLY = {
   APP_PORT:
-    'read out of the env file by scripts/lib/ports.mjs, which `make status` and `make stop` use to probe and free the port. It never goes through env().',
+    'read out of the env file by scripts/lib/ports.mjs, which `composer site:status` and `composer stop` use to probe and free the port. It never goes through env().',
   BCRYPT_ROUNDS:
     'read by vendor/laravel/framework/config/hashing.php. That config file is not published into config/, so the read is real but out of scan range.',
   BROADCAST_CONNECTION:

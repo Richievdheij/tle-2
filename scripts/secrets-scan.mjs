@@ -5,7 +5,7 @@
  * scanner installed separately on five machines reports differently on five
  * machines, and the one that matters is the one CI runs.
  *
- * This gate is in `make ci` and deliberately NOT in `make verify`: it needs
+ * This gate is in `composer ci` and deliberately NOT in `composer verify`: it needs
  * Docker and it scans history, so it is too slow to sit in front of every push.
  * When Docker is unavailable it FAILS LOUDLY rather than passing quietly — a gate
  * that skips itself is indistinguishable from a gate that found nothing.
@@ -80,7 +80,7 @@ if (result.status === 0) {
 } else {
   // No process.exit(1) here. fail() already sets process.exitCode, and exiting
   // immediately after writing gitleaks output to stderr truncates it: on POSIX,
-  // stderr to a pipe is async, so `make ci 2>&1 | tee build.log` loses the
+  // stderr to a pipe is async, so `composer ci 2>&1 | tee build.log` loses the
   // findings while still exiting non-zero — a red build with an empty reason.
   // This is the rule scripts/lib/check.mjs documents, and it applies here too.
   fail('secrets scan', HINT, () => {

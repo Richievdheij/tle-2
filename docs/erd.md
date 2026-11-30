@@ -29,8 +29,8 @@ Laravel zelf gebruikt: `sessions` voor ingelogde sessies,
 `failed_jobs` voor de cache en de queue.
 
 Het blok tussen de markers `erd:start` en `erd:end` wordt gegenereerd uit de
-migrations. Draai `make erd` (of `php artisan erd:generate`) nadat je een
-migration hebt aangepast, en commit het resultaat. `make test` faalt zolang het
+migrations. Draai `php artisan erd:generate` nadat je een
+migration hebt aangepast, en commit het resultaat. `composer test` faalt zolang het
 diagram en de migrations niet overeenkomen. Alles buiten de markers mag je zelf
 schrijven.
 

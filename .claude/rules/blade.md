@@ -7,7 +7,7 @@ description: Conventions for Blade templates, components and accessibility.
 # Blade
 
 Prettier does not touch these files — it has no PHP parser and would rewrite
-directives and `{{ }}` expressions as if they were HTML. `make build` runs
+directives and `{{ }}` expressions as if they were HTML. `composer build` runs
 `view:cache`, which syntax-checks every template.
 
 ## Structure
@@ -21,7 +21,7 @@ directives and `{{ }}` expressions as if they were HTML. `make build` runs
 
 ## Rules
 
-- **No `env()` in a template.** `make checks` refuses it. Use `config()`.
+- **No `env()` in a template.** `composer checks` refuses it. Use `config()`.
 - **`{{ }}`, never `{!! !!}`**, unless you can name the sanitiser that ran first.
 - **Every route reference is `route('name')`**, never a literal path.
 - **User-facing text is English and goes through `__()`**, so a translation

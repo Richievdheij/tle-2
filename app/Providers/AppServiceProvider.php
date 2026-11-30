@@ -29,7 +29,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * `php artisan dev` starts `artisan serve` by default. When Herd already
      * serves this directory that second server is redundant — and it claims
-     * APP_PORT, so two Herd projects running `make dev` side by side collide on
+     * APP_PORT, so two Herd projects running `composer run dev` side by side collide on
      * it. Vite, the queue listener and the log tail still run.
      *
      * Windows has no HOME; USERPROFILE is the same directory there.

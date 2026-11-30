@@ -1,5 +1,5 @@
 /**
- * `make integration` refuses to run without a real database.
+ * `composer test:integration` refuses to run without a real database.
  *
  * It never skips. A specification that skips because its database is missing
  * reports exactly like one that ran and passed, and the whole point of the

@@ -10,7 +10,7 @@ description: Conventions for PHP under app, routes, database and config.
 # PHP
 
 `declare(strict_types=1)` at the top of every file — Pint adds it, so run
-`make format` rather than typing it.
+`composer format` rather than typing it.
 
 ## Where code goes
 
@@ -28,14 +28,14 @@ A controller action longer than a few lines is doing someone else's job.
 ## Rules the gates enforce
 
 - **`env()` only in `config/`.** Larastan refuses it elsewhere. Once
-  `php artisan config:cache` has run — and `make build` runs it — `env()` returns
+  `php artisan config:cache` has run — and `composer build` runs it — `env()` returns
   null everywhere else. Nothing errors; the value simply arrives empty.
 - **`$fillable`, never `$guarded = []`.** Adding a column must not silently make
   it assignable from a request.
 - **Every migration has a `down()`**, a unique timestamp, and lives in
   `database/migrations`.
 - **Naming**: `*Controller`, `*Request`, `*Policy`, `*Resource`. Models are
-  classes in `App\Models` extending Eloquent. `make arch` checks all of it.
+  classes in `App\Models` extending Eloquent. `composer arch` checks all of it.
 - **No `dd`, `dump`, `var_dump`, `print_r`, `ray` or `exit`** anywhere.
 
 ## Level 6
@@ -51,10 +51,10 @@ gives the model, migration, factory, seeder, controller, policy and form request
 in one go, each in the directory this table names. Add the test in the same commit,
 so the shape stays intact.
 
-Then run `make erd` and commit `docs/erd.md` with the migration. The diagram is
+Then run `php artisan erd:generate` and commit `docs/erd.md` with the migration. The diagram is
 drawn from the migrations, and `tests/Feature/ErdTest.php` fails while the two
 disagree. Edit the prose around the `erd:start` and `erd:end` markers freely;
 the block between them is rewritten.
 
-`make arch` enforces the naming from the first class onwards — the directories are
+`composer arch` enforces the naming from the first class onwards — the directories are
 present and empty on purpose.

@@ -2,7 +2,7 @@
   "$schema": "https://getcomposer.org/schema.json",
   "name": "richievdheij/laravel-starter-template",
   "type": "project",
-  "description": "Private Laravel 13 starter template: one make front door, one gate list, a checked environment contract. All rights reserved.",
+  "description": "Laravel 13 project for TLE2: composer scripts as the front door, one gate list, a checked environment contract. All rights reserved.",
   "keywords": [
     "laravel",
     "starter",
@@ -63,14 +63,87 @@
       "node scripts/site.mjs --dev",
       "@php artisan dev"
     ],
-    "test": [
-      "@php artisan test --testsuite=Unit,Feature,Arch"
-    ],
     "refresh": [
       "Composer\\Config::disableProcessTimeout",
       "node scripts/update.mjs"
     ],
-    "verify": "make verify",
+    "site:status": "node scripts/status.mjs",
+    "stop": "node scripts/ports.mjs --kill",
+    "format": [
+      "pint",
+      "npx prettier --write . --log-level warn"
+    ],
+    "format:check": [
+      "pint --test",
+      "@composer validate --strict",
+      "npx prettier --check ."
+    ],
+    "lint": "npx eslint .",
+    "analyse": "phpstan analyse --memory-limit=1G --no-progress",
+    "rector": [
+      "rector process --no-progress-bar",
+      "@format"
+    ],
+    "rector:check": "rector process --dry-run --no-progress-bar",
+    "checks": [
+      "node scripts/check-commit-message.mjs --cases",
+      "node scripts/check-line-endings.mjs",
+      "node scripts/check-env-contract.mjs",
+      "node scripts/check-env-usage.mjs",
+      "node scripts/check-migration-hygiene.mjs",
+      "node scripts/check-doc-links.mjs"
+    ],
+    "arch": "@php artisan test --testsuite=Arch",
+    "test": [
+      "@php artisan test --testsuite=Unit,Feature,Arch"
+    ],
+    "test:coverage": [
+      "Composer\\Config::disableProcessTimeout",
+      "@php artisan test --coverage"
+    ],
+    "test:integration": [
+      "Composer\\Config::disableProcessTimeout",
+      "node scripts/db-env.mjs node scripts/require-database.mjs",
+      "node scripts/db-env.mjs php artisan migrate --force",
+      "node scripts/db-env.mjs php artisan test --testsuite=Feature"
+    ],
+    "test:browser": [
+      "Composer\\Config::disableProcessTimeout",
+      "@build",
+      "@php artisan test --testsuite=Browser"
+    ],
+    "build": [
+      "Composer\\Config::disableProcessTimeout",
+      "node scripts/build.mjs"
+    ],
+    "commit-messages": "node scripts/check-commit-message.mjs --range",
+    "audit:deps": [
+      "@composer audit --locked",
+      "npm audit --audit-level=high"
+    ],
+    "secrets-scan": [
+      "Composer\\Config::disableProcessTimeout",
+      "node scripts/secrets-scan.mjs"
+    ],
+    "verify": [
+      "Composer\\Config::disableProcessTimeout",
+      "@commit-messages",
+      "@format:check",
+      "@checks",
+      "@lint",
+      "@analyse",
+      "@rector:check",
+      "@test",
+      "@build"
+    ],
+    "ci": [
+      "Composer\\Config::disableProcessTimeout",
+      "@verify",
+      "@test:integration",
+      "@test:browser",
+      "@audit:deps",
+      "@secrets-scan"
+    ],
     "post-autoload-dump": [
       "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
       "@php artisan package:discover --ansi"
@@ -108,6 +181,25 @@
     "setup": "Install everything a fresh clone needs, link it in Herd, migrate, seed and build",
     "dev": "Live Vite, queue and logs, plus artisan serve when Herd does not serve the site",
     "test": "Run the Unit, Feature and Arch suites",
-    "refresh": "Bring dependencies, database and assets up to date after a pull"
+    "refresh": "Bring dependencies, database and assets up to date after a pull",
+    "site:status": "What is set up and what is running, read-only",
+    "stop": "End this folder's dev session and free the project's ports",
+    "format": "Rewrite PHP and frontend formatting in place",
+    "format:check": "Check formatting, the manifest and the lockfile",
+    "lint": "Lint JavaScript",
+    "analyse": "Static analysis of PHP (Larastan on PHPStan, level 9)",
+    "rector": "Apply automated refactorings, then reformat",
+    "rector:check": "Refuse code a refactoring would change",
+    "checks": "The repository invariants (scripts/check-*.mjs)",
+    "arch": "Architecture and naming rules (Pest arch())",
+    "test:coverage": "Run the suite with coverage; needs Xdebug or PCOV",
+    "test:integration": "The Feature suite against MySQL; fails loudly when none is reachable",
+    "test:browser": "Build, then run the real-browser smoke tests",
+    "build": "Build the shippable assets offline and prove every Blade file compiles",
+    "commit-messages": "Check this branch's commit messages",
+    "audit:deps": "Fail on a vulnerable dependency; needs the network",
+    "secrets-scan": "Scan the whole history for secrets; needs Docker",
+    "verify": "Everything that needs no service: run it before pushing",
+    "ci": "The whole pipeline: verify plus everything needing a database or the network"
   }
 }

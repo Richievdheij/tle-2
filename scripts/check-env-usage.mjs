@@ -2,7 +2,7 @@
  * `env()` outside config/.
  *
  * This is the Laravel trap that costs a whole afternoon. Once `php artisan
- * config:cache` has run — which `make build` does, and which every production
+ * config:cache` has run — which `composer build` does, and which every production
  * deploy does — `env()` returns null everywhere except config/. Nothing errors.
  * No exception is thrown, no log line appears. The value simply arrives empty,
  * and the feature that depended on it is quietly off in production and fine on

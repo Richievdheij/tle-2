@@ -1,6 +1,6 @@
 /**
- * Port probing, in Node rather than shell so `make dev`, `make stop` and
- * `make status` behave the same on macOS and Linux — and under WSL2, which is
+ * Port probing, in Node rather than shell so `composer run dev`, `composer stop` and
+ * `composer site:status` behave the same on macOS and Linux — and under WSL2, which is
  * Linux and therefore not a special case.
  *
  * Everything that shells out is confined to `pidsOn`; nothing else here has to
@@ -51,15 +51,15 @@ export function isFree(port, host = '127.0.0.1') {
  *
  * Returns `[]` when nothing holds the port, and `null` when the platform's probe
  * tool is not installed at all. The distinction matters: collapsing both to `[]`
- * makes a machine without `lsof` report every port as free, so `make stop` says
- * "nothing was listening" and `make status` shows a clear board while the server
+ * makes a machine without `lsof` report every port as free, so `composer stop` says
+ * "nothing was listening" and `composer site:status` shows a clear board while the server
  * you are hunting is still running. Never throws — both callers are meant to keep
  * working when the system is in a bad state.
  */
 export function pidsOn(port) {
   try {
     // -sTCP:LISTEN is not optional. Without it this also matches the script's own
-    // outbound connection to the port, and `make stop` kills itself.
+    // outbound connection to the port, and `composer stop` kills itself.
     const output = execFileSync('lsof', ['-ti', `tcp:${port}`, '-sTCP:LISTEN'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
@@ -108,7 +108,7 @@ export function killPid(pid) {
 }
 
 /**
- * Every process of a `make dev` session started in `root`: each `php artisan dev`
+ * Every process of a `composer run dev` session started in `root`: each `php artisan dev`
  * whose working directory is this project, and everything below it — Vite, the
  * queue listener, the log tail, `artisan serve`.
  *

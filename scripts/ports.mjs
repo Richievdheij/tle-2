@@ -1,5 +1,5 @@
 /**
- * `make stop` — end this project's `make dev` session and free its ports.
+ * `composer stop` — end this project's `composer run dev` session and free its ports.
  *
  * Two passes. First the session itself, found by working directory, because half
  * of it — the queue listener and the log tail — holds no port and would otherwise
@@ -23,13 +23,13 @@ let stopped = 0
 const survivors = []
 const unprobed = []
 
-// ─── The make dev session ──────────────────────────────────────────────────
+// ─── The dev session ────────────────────────────────────────────────────────
 const session = devSessionPids()
 if (session !== null && session.length > 0) {
   found += session.length
 
   if (!kill) {
-    console.log(`  make dev session: ${session.length} process(es), pid ${session.join(', ')}`)
+    console.log(`  dev session: ${session.length} process(es), pid ${session.join(', ')}`)
   } else {
     for (const pid of session) killPid(pid)
 
@@ -47,7 +47,7 @@ if (session !== null && session.length > 0) {
     }
 
     stopped += session.length
-    console.log(`  stopped the make dev session (${session.length} process(es))`)
+    console.log(`  stopped the dev session (${session.length} process(es))`)
   }
 }
 
@@ -97,7 +97,7 @@ if (kill && pidsOn(vite.port)?.length === 0) {
 
 // A port that was found and could NOT be freed is a failure, not a quiet success.
 // Reporting "nothing was listening" here would contradict the lines printed just
-// above it and exit 0, so `make stop && make dev` would then die with EADDRINUSE
+// above it and exit 0, so `composer stop && composer run dev` would then die with EADDRINUSE
 // straight after an apparently successful stop.
 if (unprobed.length > 0) {
   fail(
@@ -114,7 +114,7 @@ if (unprobed.length > 0) {
 } else if (survivors.length > 0) {
   fail(
     'stop',
-    'The process may belong to another user, or be a system service. Find it with `make status` and stop it by hand.',
+    'The process may belong to another user, or be a system service. Find it with `composer site:status` and stop it by hand.',
     () => {
       for (const { name, port, pid } of survivors) {
         console.error(
@@ -127,7 +127,7 @@ if (unprobed.length > 0) {
   pass(
     'stop',
     found === 0
-      ? `no make dev session, and nothing listening on ${ports.map((p) => p.port).join(', ')}`
+      ? `no dev session, and nothing listening on ${ports.map((p) => p.port).join(', ')}`
       : `${stopped} process(es) stopped`,
   )
 }

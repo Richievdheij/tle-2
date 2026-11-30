@@ -10,7 +10,7 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite",
-    "verify": "make verify"
+    "verify": "composer verify"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,5 +1,5 @@
 /**
- * `make status` — what is set up, what is running, what is missing.
+ * `composer site:status` — what is set up, what is running, what is missing.
  *
  * Three properties this script must never lose:
  *
@@ -45,22 +45,22 @@ const mark = { yes: c.ok('●'), no: c.bad('○'), warn: c.warn('◐'), bad: c.b
 row(
   'php',
   existsSync('vendor/autoload.php') ? mark.yes : mark.no,
-  existsSync('vendor/autoload.php') ? 'vendor/ installed' : "run 'make install'",
+  existsSync('vendor/autoload.php') ? 'vendor/ installed' : "run 'composer run setup'",
 )
 
 row(
   'node',
   existsSync('node_modules') ? mark.yes : mark.no,
-  existsSync('node_modules') ? 'node_modules/ installed' : "run 'make install'",
+  existsSync('node_modules') ? 'node_modules/ installed' : "run 'composer run setup'",
 )
 
 // ─── Environment ────────────────────────────────────────────────────────────
 const envExists = existsSync('.env')
 const env = envExists ? readEnvFile('.env') : {}
-row('.env', envExists ? mark.yes : mark.no, envExists ? '' : "run 'make env'")
+row('.env', envExists ? mark.yes : mark.no, envExists ? '' : "run 'node scripts/env.mjs'")
 
 const key = unquote(env.APP_KEY ?? '')
-row('APP_KEY', key ? mark.yes : mark.no, key ? 'set' : "empty — run 'make env'")
+row('APP_KEY', key ? mark.yes : mark.no, key ? 'set' : "empty — run 'node scripts/env.mjs'")
 
 row(
   'locale',
@@ -75,7 +75,7 @@ if (connection === 'sqlite') {
   row(
     'database',
     existsSync(file) ? mark.yes : mark.warn,
-    existsSync(file) ? `sqlite — ${file}` : `sqlite — ${file} missing, run 'make migrate'`,
+    existsSync(file) ? `sqlite — ${file}` : `sqlite — ${file} missing, run 'php artisan migrate'`,
   )
 } else if (connection) {
   const host = unquote(env.DB_HOST ?? '127.0.0.1')
@@ -100,29 +100,29 @@ if (connection === 'sqlite') {
 // free :8000 and no answer to "where is my site".
 const where = site()
 if (where === null) {
-  row('site', mark.no, "unknown until 'make install' has run")
+  row('site', mark.no, "unknown until 'composer run setup' has run")
 } else if (where.servedBy === 'herd') {
   row('site', mark.yes, `${where.url} — served by Herd`)
 } else if (where.herdInstalled) {
   row(
     'site',
     mark.warn,
-    `${where.url} while 'make dev' runs — Herd does not serve this folder: 'herd link --secure'`,
+    `${where.url} while 'composer run dev' runs — Herd does not serve this folder: 'herd link --secure'`,
   )
 } else {
-  row('site', mark.yes, `${where.url} while 'make dev' runs (php artisan serve)`)
+  row('site', mark.yes, `${where.url} while 'composer run dev' runs (php artisan serve)`)
 }
 
 // A session whose terminal was closed keeps running, attached to pid 1; this row
-// is how it is found again. `make stop` ends it.
+// is how it is found again. `composer stop` ends it.
 const session = devSessionPids()
 row(
-  'make dev',
+  'composer run dev',
   session === null ? mark.warn : session.length ? mark.yes : c.dim('○'),
   session === null
     ? 'unknown — ps or lsof is not on PATH'
     : session.length
-      ? `running, ${session.length} process(es) — 'make stop' ends it`
+      ? `running, ${session.length} process(es) — 'composer stop' ends it`
       : 'not running',
 )
 
@@ -154,13 +154,13 @@ const manifest = 'public/build/manifest.json'
 row(
   'assets',
   existsSync(manifest) ? mark.yes : mark.warn,
-  existsSync(manifest) ? 'built' : "no manifest — run 'make build' or 'make dev'",
+  existsSync(manifest) ? 'built' : "no manifest — run 'composer build' or 'composer run dev'",
 )
 
 // public/hot with no Vite behind it points every page at a dead dev server.
 const vitePort = projectPorts().find((p) => p.name === 'vite').port
 if (existsSync(HOT_FILE) && (await isFree(vitePort))) {
-  row('vite', mark.warn, `${HOT_FILE} is stale, Vite is not running — run 'make stop'`)
+  row('vite', mark.warn, `${HOT_FILE} is stale, Vite is not running — run 'composer stop'`)
 }
 
 // ─── Git ────────────────────────────────────────────────────────────────────
@@ -168,7 +168,7 @@ const hooksPath = git(['config', 'core.hooksPath'])
 row(
   'git hooks',
   hooksPath === '.githooks' ? mark.yes : mark.no,
-  hooksPath === '.githooks' ? '.githooks armed' : "not armed — run 'make git-hooks'",
+  hooksPath === '.githooks' ? '.githooks armed' : "not armed — run 'composer run setup'",
 )
 
 const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']) || 'unknown'

@@ -1,30 +1,26 @@
 ---
 paths:
-  - Makefile
+  - composer.json
   - scripts/**
   - .github/**
   - .githooks/**
-description: Conventions for the Makefile, the check harness, the hooks and CI.
+description: Conventions for the composer scripts, the check harness, the hooks and CI.
 ---
 
 # Toolchain
 
-## Makefile
+## Composer scripts
 
-- **Recipe lines are tabs.** Spaces give `missing separator`, naming a line that
-  looks fine.
-- **Every target goes in `.PHONY`.** Left off, make compares the target against a
-  same-named _directory_ and quietly does nothing — a green run that ran nothing.
-  `test build config database routes public storage` are all real directories
-  here.
-- **Every target has a `## docstring`**, because `make` derives its help from
-  them. Text after `—` becomes the dim second line; put the usage string there.
-- `@$(log) "…"` and `@$(ok) "…"`. These are shell prefixes, not make functions:
-  `$(call log,…)` splits on the first comma and dies on any message containing one.
-- Destructive targets require `yes=1`; targets taking an argument guard it and
-  print their own usage.
+- **The gate list lives in `composer.json`.** `verify` and `ci` are composer
+  scripts; CI calls the same scripts one per step.
+- **Never name a script after a built-in Composer command** (`status`, `audit`,
+  `install`, `update`, …). Composer skips it with only a warning. That is why
+  they are called `site:status` and `audit:deps`.
+- Anything longer than Composer's 300-second timeout starts with
+  `Composer\Config::disableProcessTimeout`.
+- Logic that needs more than a one-line command goes in `scripts/*.mjs`, not in
+  shell syntax: Node runs the same on Windows, shell syntax does not.
 - Adding a gate means adding it to `verify` or `ci` **and** to the workflow.
-  `make checks` refuses either half alone.
 
 ## The check harness
 
@@ -37,7 +33,7 @@ output format.
   A check that says a thing is wrong without saying where the rule lives produces
   an argument rather than a repair.
 - **`process.exitCode`, never `process.exit(1)`.** On POSIX, stderr to a pipe is
-  async, so `make checks 2>&1 | tee build.log` can lose every finding while still
+  async, so `composer checks 2>&1 | tee build.log` can lose every finding while still
   exiting non-zero — a red build with an empty reason.
 - Walk `git ls-files`, not the filesystem: `vendor/` and `node_modules/` are then
   excluded by construction rather than by a list that drifts from `.gitignore`.
@@ -48,7 +44,7 @@ output format.
 
 ## Hooks
 
-Tracked in `.githooks/`, armed by `make git-hooks` through `core.hooksPath`, so
+Tracked in `.githooks/`, armed by `composer run setup` through `core.hooksPath`, so
 the hook that runs is the hook in the diff. A new hook needs mode 100755 in the
 **index**:
 
@@ -58,14 +54,14 @@ chmod +x .githooks/<name> && git update-index --chmod=+x .githooks/<name>
 
 A hook at 644 is found and silently not run.
 
-`core.hooksPath` is local configuration, so a clone that never ran `make install`
+`core.hooksPath` is local configuration, so a clone that never ran `composer run setup`
 has no hook and is told nothing. Every hook therefore has a second entry point
 that CI calls — that is what actually holds the line.
 
 ## CI
 
-- **Every step is `run: make <target>`.** A raw command is invisible to the parity
-  check, which is why the rule is enforced socially as well.
+- **Every step is `run: composer <script>`.** A raw command in the workflow is a
+  step nobody can run locally.
 - **Pin every action to a 40-character SHA** with a `# vN` comment. A tag is
   mutable and these run with a token.
 - `fetch-depth: 0` on any job reading history — the default clone is one commit

@@ -9,12 +9,12 @@ description: The environment contract — how to add, change or remove a variabl
 
 # The environment contract
 
-The templates **are** the contract. `make env` renders a real env file from one;
-`make checks` verifies the two against each other and against the source.
+The templates **are** the contract. `node scripts/env.mjs` renders a real env file from one;
+`composer checks` verifies the two against each other and against the source.
 
 ## Adding a variable
 
-1. Add it to **both** templates. `make checks` refuses a key that exists in one
+1. Add it to **both** templates. `composer checks` refuses a key that exists in one
    and not the other — that asymmetry otherwise reads as "not needed there"
    instead of "forgotten".
 2. Read it in `config/*.php` through `env('NAME', $default)`, and everywhere else
@@ -24,7 +24,7 @@ The templates **are** the contract. `make env` renders a real env file from one;
    declared-with-an-empty-value is the predicate, and it is fail-closed, so a
    secret added tomorrow is required of production with nobody remembering to
    register it.
-4. If it is a port, it must be a `*_PORT` key. `make env` is **fatal** on a
+4. If it is a port, it must be a `*_PORT` key. `node scripts/env.mjs` is **fatal** on a
    loopback port inside any value that no `*_PORT` declares — convergence adds
    keys and never overwrites, so moving a port in a template would otherwise leave
    every existing checkout pointing at the old one.

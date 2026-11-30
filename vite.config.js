@@ -22,7 +22,7 @@ export default defineConfig({
     // whole point: without it Vite silently moves to 5174 when 5173 is busy, and
     // you then load a page served by one Vite against a manifest written by
     // another — a blank screen with nothing in any log. Failing to start is the
-    // better outcome, and `make status` says which process holds the port.
+    // better outcome, and `composer site:status` says which process holds the port.
     port: Number(process.env.VITE_PORT ?? 5173),
     strictPort: true,
   },

@@ -4,7 +4,7 @@
  * Herd's layout is read by App\Support\Herd and nowhere else, so this asks that
  * class rather than re-reading Herd's configuration in a second language. It loads
  * the Composer autoloader and that one class — never the application — so it
- * keeps `make status` independent of a bootable app.
+ * keeps `composer site:status` independent of a bootable app.
  *
  * Returns null only when the question cannot be asked: no vendor/ yet, or no PHP.
  */

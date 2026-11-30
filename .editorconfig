@@ -8,10 +8,6 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 
-# A Makefile with spaces is a hard error and no editor guesses this.
-[Makefile]
-indent_style = tab
-
 [*.{php,blade.php}]
 indent_size = 4
 

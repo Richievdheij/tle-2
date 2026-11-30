@@ -6,7 +6,7 @@ use App\Support\Herd;
 use Illuminate\Support\Facades\File;
 
 /*
- * `make dev` leaves `php artisan serve` out when Herd (or Valet, which shares the
+ * `composer run dev` leaves `php artisan serve` out when Herd (or Valet, which shares the
  * layout) already serves the project. These build a throwaway Herd configuration
  * directory, so they pin down the two ways a site can be served — linked and
  * parked — without depending on whatever the machine running them has installed.

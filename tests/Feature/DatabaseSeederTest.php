@@ -6,7 +6,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 
 /*
- * `make install` runs `migrate --seed`, and running `make install` again on a
+ * `composer run setup` runs `migrate --seed`, and running `composer run setup` again on a
  * checkout that already has a database is an ordinary thing to do. A seeder that
  * blindly inserts the shared account then dies on the unique email index, and
  * the install fails halfway with a constraint violation naming no cause.

@@ -3,24 +3,24 @@
 Laravel 13 on PHP 8.4. Blade + Vite + SCSS, no Tailwind, no frontend framework.
 Pest 5, Larastan level 9, Pint for PHP layout, Prettier for everything else.
 
-## Make is the front door
+## Composer is the front door
 
-Run `make` on its own for every target with its description. Do not invent a
-command a target already wraps — the Makefile is the single list, and CI calls the
-same targets one per step.
+`composer list` shows every script with its description, under "Available
+commands". Do not invent a command a script already wraps: `composer.json` holds
+the single list, and CI calls the same scripts one per step.
 
-| Need               | Command                                  |
-| ------------------ | ---------------------------------------- |
-| Set up a clone     | `make install`                           |
-| Run it             | `make dev` · `make status` · `make stop` |
-| After a pull       | `make update` (the git hooks run it)     |
-| Serve through Herd | `make herd` (`make install` runs it)     |
-| Find the site URL  | `make status` — the `site` line          |
-| Check your work    | `make verify` (about 7 seconds)          |
-| Fix formatting     | `make format`                            |
-| Apply refactorings | `make rector`                            |
-| Everything CI runs | `make ci`                                |
-| Redraw the ERD     | `make erd`                               |
+| Need               | Command                                                       |
+| ------------------ | ------------------------------------------------------------- |
+| Set up a clone     | `composer run setup`                                          |
+| Run it             | `composer run dev` · `composer site:status` · `composer stop` |
+| After a pull       | `composer run refresh` (the git hooks run it)                 |
+| Serve through Herd | `node scripts/herd.mjs` (`composer run setup` runs it)        |
+| Find the site URL  | `composer site:status` — the `site` line                      |
+| Check your work    | `composer verify` (about 7 seconds)                           |
+| Fix formatting     | `composer format`                                             |
+| Apply refactorings | `composer rector`                                             |
+| Everything CI runs | `composer ci`                                                 |
+| Redraw the ERD     | `php artisan erd:generate`                                    |
 
 **Evidence is pasted output.** "All checks pass" with no command, exit code or
 count is not evidence.
@@ -35,12 +35,8 @@ from it. See [docs/branching.md](docs/branching.md).
 `type(scope): subject` — lower case, imperative, no full stop, at most 90
 characters. Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore,
 revert. This is the recommended form, not a gate: the commit-msg hook and
-`make commit-messages` warn about a message written another way and still accept
+`composer commit-messages` warn about a message written another way and still accept
 it. A commit is never blocked over its wording.
-
-Never credit an AI tool: no `Co-authored-by: Claude` trailer and no "Generated with
-Claude Code" line, in commits or pull requests. The developer is the author of
-every commit. Both entry points refuse such a message.
 
 ## Never suppress a gate
 

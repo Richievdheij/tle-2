@@ -12,9 +12,9 @@ declare(strict_types=1);
  * It deliberately does NOT stub Vite. Every other feature test does — the manifest
  * is a build artefact and a test asserting on markup has no business requiring one
  * — but that leaves nothing checking that the built assets actually load. That is
- * exactly the defect this template shipped once: `make verify` ran `test` before
+ * exactly the defect this template shipped once: `composer verify` ran `test` before
  * `build`, the manifest was missing, and every view test died with a 500. So
- * `make browser` depends on `make build`, and that dependency is the point of this
+ * `composer test:browser` depends on `composer build`, and that dependency is the point of this
  * test rather than an inconvenience.
  *
  * Keep this file to ONE test. A browser suite that grows becomes the slow, flaky

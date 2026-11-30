@@ -61,7 +61,7 @@ export function warn(label, hint, render) {
  * lives produces an argument rather than a repair.
  *
  * process.exitCode, never process.exit(1): on POSIX, stderr to a pipe is async,
- * so `make checks 2>&1 | tee build.log` can lose every finding while still
+ * so `composer checks 2>&1 | tee build.log` can lose every finding while still
  * exiting non-zero — a red build with an empty reason.
  */
 export function fail(label, hint, render) {

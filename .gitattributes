@@ -8,9 +8,6 @@
 # future `* text=auto` without `eol=lf` — or a contributor with a global
 # core.autocrlf=true — would otherwise reintroduce it:
 #
-#   Makefile        a recipe line ending in \r passes \r to the shell as part of
-#                   the command, so `php artisan migrate\r` is "command not found"
-#                   naming a command that looks perfectly correct.
 #   *.sh, hooks     a CRLF shebang fails with `bad interpreter: /usr/bin/env sh^M`,
 #                   naming a path that exists.
 #   scripts/*.mjs   `.` in a JavaScript regex excludes \r, so a KEY=value pattern
@@ -18,8 +15,6 @@
 #                   writes a file that looks configured and holds no value.
 #   .env*           sourced as shell; each bare \r is executed and prints
 #                   "not found", and the values silently carry a trailing \r.
-Makefile           text eol=lf
-*.mk               text eol=lf
 *.sh               text eol=lf
 *.mjs              text eol=lf
 *.js               text eol=lf

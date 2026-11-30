@@ -22,7 +22,7 @@ const TIMESTAMPED = /^(\d{4}_\d{2}_\d{2}_\d{6})_[a-z0-9_]+\.php$/
 
 const check = createCheck(
   'migration hygiene',
-  'Migrations live in database/migrations, are named <timestamp>_snake_case.php, and every one has a down(). Generate them with `make migration name=<name>`.',
+  'Migrations live in database/migrations, are named <timestamp>_snake_case.php, and every one has a down(). Generate them with `php artisan make:migration <name>`.',
 )
 
 const all = trackedFiles()

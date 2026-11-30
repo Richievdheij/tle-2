@@ -5,9 +5,6 @@
  * it is worth the most on Windows: git there defaults to core.autocrlf=true, and
  * a CRLF checkout breaks this repository in ways that report the wrong cause.
  *
- *   Makefile        a recipe line ending in \r hands the \r to the shell as part
- *                   of the command, so `php artisan migrate\r` is "command not
- *                   found" naming a command that looks perfectly correct.
  *   .githooks/*     a CRLF shebang fails with `bad interpreter: /usr/bin/env sh^M`,
  *                   naming a path that exists.
  *   scripts/*.mjs   `.` in a JavaScript regex excludes \r, so a KEY=value pattern

@@ -1,8 +1,11 @@
 /**
- * Emit ONLY the database credentials, as a shell command prefix.
+ * Run a command with ONLY the database credentials added to its environment.
  *
- * `make integration` used to source the whole env file. That is wrong, and the
- * way it is wrong is worth writing down because it is invisible:
+ *   node scripts/db-env.mjs <command> [args...]
+ *
+ * `composer test:integration` runs every step through this. Sourcing the whole
+ * env file instead would be wrong, and the way it is wrong is worth writing down
+ * because it is invisible:
  *
  * PHPUnit's <env name="X" value="y"/> does NOT overwrite a variable the process
  * already has. That is exactly why forcing DB_CONNECTION=mysql here works at
@@ -19,7 +22,9 @@
  * service container's env, a laptop supplies them through .env.
  */
 
+import { spawnSync } from 'node:child_process'
 import { readEnvFile, unquote } from './lib/dotenv.mjs'
+import { php } from './lib/site.mjs'
 
 const file = readEnvFile('.env')
 
@@ -29,9 +34,6 @@ const resolve = (key, fallback) => {
   const fromFile = unquote(file[key] ?? '')
   return fromFile !== '' ? fromFile : fallback
 }
-
-/** Single-quote for the shell, escaping any embedded quote. A password may contain anything. */
-const quote = (value) => `'${String(value).replace(/'/g, `'\\''`)}'`
 
 const testDatabase = (name) => (name.endsWith('_testing') ? name : `${name}_testing`)
 
@@ -48,8 +50,18 @@ const values = {
   DB_PASSWORD: resolve('DB_PASSWORD', ''),
 }
 
-process.stdout.write(
-  Object.entries(values)
-    .map(([key, value]) => `${key}=${quote(value)}`)
-    .join(' '),
-)
+const [command, ...args] = process.argv.slice(2)
+
+if (!command) {
+  console.error('Usage: node scripts/db-env.mjs <command> [args...]')
+  process.exit(1)
+}
+
+// No shell, so a password may contain anything. `php` is the binary Composer
+// runs on, where `php` on Windows may be a .bat shim spawnSync cannot start.
+const result = spawnSync(command === 'php' ? php : command, args, {
+  stdio: 'inherit',
+  env: { ...process.env, ...values },
+})
+
+process.exitCode = result.status ?? 1

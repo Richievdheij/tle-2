@@ -26,7 +26,7 @@ git pull
 
 git switch -c feature/example-list      # one branch, one piece of work
 # ... work, committing as you go ...
-make verify                             # about five seconds
+composer verify                         # about five seconds
 git push -u origin feature/example-list
 # open a pull request into develop
 ```
@@ -65,9 +65,9 @@ for three weeks stops being a branch and becomes a second project.
 
 ## How this connects to the toolchain
 
-- **`make verify` before every push.** The `pre-push` hook runs it for you; it
+- **`composer verify` before every push.** The `pre-push` hook runs it for you; it
   takes about five seconds.
-- **`make commit-messages` judges what your branch adds.** It resolves the range
+- **`composer commit-messages` judges what your branch adds.** It resolves the range
   against `origin/develop` or `origin/main`, so it reports on your commits and not
   on everybody else's.
 - **CI runs on pull requests, and on pushes to `main` and `develop`.** Feature
