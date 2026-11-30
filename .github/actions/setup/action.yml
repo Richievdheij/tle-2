@@ -28,7 +28,7 @@ runs:
         echo "composer.json requires PHP $version"
 
     - name: Set up PHP
-      uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2.37.2
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
       with:
         php-version: ${{ steps.php.outputs.version }}
         # Every extension the dependency graph requires, named explicitly. The
@@ -45,7 +45,7 @@ runs:
         coverage: none
 
     - name: Set up Node
-      uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
         # .nvmrc, not package.json: setup-node would read `engines.node` there,
         # and ">=24" is a floor rather than a version it can install.
@@ -56,7 +56,7 @@ runs:
     # job to finish claims it and every later job saves nothing at all — the
     # cache looks configured and never warms.
     - name: Restore the Composer cache
-      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/composer
         key: composer-${{ runner.os }}-${{ github.job }}-${{ hashFiles('composer.lock') }}

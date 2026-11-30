@@ -115,7 +115,7 @@ and you load a page served by one Vite against a manifest written by another —
 blank screen with nothing in any log.
 
 **Laravel Boost is pinned EXACTLY, not with a caret.** `laravel/boost` is
-`2.8.0` rather than `^2.8` because it is beta: a minor release can change the
+`2.10.4` rather than `^2.10` because it is beta: a minor release can change the
 guidelines it writes into AGENTS.md and CLAUDE.md, and a tool that edits the
 repository's own instructions should not do so on an unreviewed upgrade. Bump it
 deliberately with `composer require --dev laravel/boost:<version>` and read the

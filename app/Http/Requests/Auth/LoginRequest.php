@@ -20,14 +20,6 @@ class LoginRequest extends FormRequest
     private const int MAX_ATTEMPTS = 5;
 
     /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return true;
-    }
-
-    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
