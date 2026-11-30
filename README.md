@@ -150,10 +150,10 @@ in.
 
 ```bash
 git switch develop && git pull
-git switch -c feature/waar-je-aan-werkt
+git switch -c feature/12 # 12 is het nummer van je issue
 # ... werk ...
 composer verify          # ongeveer zeven seconden; de pre-push hook draait het ook
-git push -u origin feature/waar-je-aan-werkt
+git push -u origin feature/12
 ```
 
 Het volledige model, met hotfixes en hoe twee mensen één branch delen, staat in
