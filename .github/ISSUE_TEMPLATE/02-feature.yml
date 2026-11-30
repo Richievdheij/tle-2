@@ -1,32 +1,39 @@
-name: ✨ Feature
+name: ✨ User story
 description: New functionality for the user, written as a user story.
 labels: ["type: feature"]
 body:
+  - type: markdown
+    attributes:
+      value: One story is one thing a user can do, small enough for one sprint. The title says what the user can do, for example _Sign up for an event without an account_.
   - type: textarea
     id: story
     attributes:
       label: User story
-      description: Who wants what, and why?
-      value: "**As a** … **I want** …, **so that** …."
+      description: Who wants what, and why? Keep the three lines.
+      value: |
+        **As a** …
+        **I want** …
+        **so that** …
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: Each criterion can be tested on its own, also by someone who does not read code.
+      description: One line per criterion, each one checkable on its own, also by someone who does not read code.
       value: |
-        - [ ] **Given** … **when** … **then** …
-        - [ ] **Given** … **when** … **then** …
+        - [ ] Given …, when …, then …
+        - [ ] Given …, when …, then …
     validations:
       required: true
-  - type: textarea
+  - type: input
     id: design
     attributes:
-      label: Design and links
-      description: The frame in the TLE2 Styleguide or page designs in Figma, sketches, examples. You can drag images in here.
+      label: Design
+      description: Link to the frame in Figma, if the story has a screen.
+      placeholder: https://www.figma.com/design/…
   - type: textarea
     id: notes
     attributes:
       label: Notes
-      description: Edge cases, technical hints, open questions.
+      description: Edge cases or open questions. Leave empty if there are none.
