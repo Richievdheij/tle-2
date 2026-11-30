@@ -1,7 +1,7 @@
 {{--
     Stat tile: a key figure for the host with a label and a note.
 
-    <x-stat-tile :label="__('Registrations')" value="46" :note="__('8 cancelled or did not show up')" />
+    <x-stat-tile label="Registrations" value="46" note="8 cancelled or did not show up" />
 
     Props: label (required), value (required), note.
 --}}

@@ -14,14 +14,14 @@ Five rules adopted with it:
 1. No gate ships until a teammate has hit it, fixed it alone, and can say what it
    was for. If they need you, the gate's message is wrong — not their
    understanding.
-2. Every failure names the command that fixes it. `make format` must clear the
-   majority of `make format-check` failures.
+2. Every failure names the command that fixes it. `composer format` must clear the
+   majority of `composer format:check` failures.
 3. Warn-only for two weeks, then hard-fail — and only in CI, never in front of a
    commit. A gate that has never been red for anyone but you has not earned the
    right to block.
 4. The local gate is capped at two minutes and CI at five. Measured today:
-   `make verify` 5s, `make ci` 8s.
-5. Everyone adds one Makefile target in their first fortnight, however trivial.
+   `composer verify` 5s, `composer ci` 8s.
+5. Everyone adds one composer script in their first fortnight, however trivial.
    Someone who has edited a file will read it when it breaks.
 
 The deadline escape hatch is agreed out loud, in advance: in the last 72 hours,
@@ -30,13 +30,12 @@ so. `git push --no-verify` exists and is documented in the hook itself.
 
 ## The gate list
 
-There is one list, in the [Makefile](../Makefile). CI calls its targets one per
-step and never restates them; `scripts/check-ci-parity.mjs` refuses a difference
-in either direction.
+There is one list, in the `scripts` of [composer.json](../composer.json). CI calls
+the same scripts one per step and never restates what they run.
 
 ```
-verify = commit-messages format-check checks lint analyse arch test build
-ci     = verify integration audit secrets-scan
+verify = commit-messages format:check checks lint analyse rector:check test build
+ci     = verify test:integration test:browser audit:deps secrets-scan
 ```
 
 | Gate              | Tool                         | What it catches                                     |
@@ -53,7 +52,7 @@ ci     = verify integration audit secrets-scan
 | `audit`           | composer audit, npm audit    | A vulnerable dependency                             |
 | `secrets-scan`    | gitleaks, digest-pinned      | A secret anywhere in history                        |
 
-`make lint` is the JavaScript half and `make analyse` is the PHP half. PHP has no
+`composer lint` is the JavaScript half and `composer analyse` is the PHP half. PHP has no
 eslint-shaped tool and does not need one: what eslint's type-aware rules catch,
 PHPStan catches, and what its stylistic rules catch, Pint fixes.
 
@@ -70,7 +69,6 @@ clean tree.
 | `check-env-usage.mjs`     | `env()` in a Blade template — null once the config is cached, with no error                                   |
 | `check-migration-hygiene` | A missing `down()`, a duplicate timestamp, a migration filed where it never runs                              |
 | `check-doc-links.mjs`     | Documentation pointing at a file that was renamed                                                             |
-| `check-ci-parity.mjs`     | A gate CI never runs, or a step `make ci` does not                                                            |
 
 ## Decisions worth knowing
 
@@ -93,14 +91,14 @@ Raising to 10 is one line in `phpstan.neon` and is free today. A day-one baselin
 is an ignore comment applied to the whole repository, so there is none.
 
 **`.env`, never `.env.local`.** Laravel loads `.env` unless `APP_ENV` is already
-set in the process environment. `ENV_FILE` therefore takes a suffix only when the
-environment is not local.
+set in the process environment. `scripts/env.mjs` therefore writes `.env` for
+local and `.env.production` only for production.
 
 **APP_KEY is not a GENERATED value.** `php artisan key:generate` already owns
 writing it. Registering it in `scripts/env.mjs` would give one value two writers,
 overwriting each other on every run.
 
-**`make integration` receives five variables, not the env file.** PHPUnit does not
+**`composer test:integration` receives five variables, not the env file.** PHPUnit does not
 overwrite a variable the process already has — which is why forcing
 `DB_CONNECTION=mysql` works, and equally why sourcing `.env` would export
 `APP_ENV=local` and silently defeat every setting in `phpunit.xml`. CSRF switches
@@ -145,20 +143,14 @@ rather than agreeing to ignore it, and it also removed a second exception the
 documentation-link check had needed for the same files. The cost is that a fresh
 clone has no skill files until somebody runs that command.
 
-**CI runs on ubuntu-latest only, and Windows means WSL2.** There was briefly a
-second job on `windows-latest`, and it earned its keep before it was removed: it
-found `ext-sockets` missing from the composite action's extension list, and it
-found that the native Windows make spawns `cmd.exe` for every recipe line and
-silently ignores a POSIX `SHELL` it cannot resolve. That second one has no clean
-fix — `SHELL := bash.exe`, an absolute path, `MAKESHELL`, and MSYS2's make were
-all tried and all failed identically.
+**No Makefile.** The team chose plain composer scripts over make: they are what
+every Laravel developer already knows, and they run on Windows without WSL2.
+Anything a script needs beyond a one-line command lives in `scripts/*.mjs`, so it
+behaves the same on every platform.
 
-So the job is gone. One runner OS halves the Actions minutes, make is native
-there, and the platform it covered is not one anybody on this project develops on.
-Windows contributors use WSL2, which _is_ Linux, so nothing here needs a special
-case: no `ifeq ($(OS),Windows_NT)`, no netstat fallback, no `choco install make`.
-All of it has been removed rather than left as dead code implying support that was
-measured not to work.
+**CI runs on ubuntu-latest only.** There was briefly a second job on
+`windows-latest`; it found `ext-sockets` missing from the composite action's
+extension list before it was removed to halve the Actions minutes.
 
 What stays is the part that was never platform-specific: `.gitattributes` pinning
 `eol=lf`, and `check-line-endings.mjs` catching a CRLF file the moment it is
@@ -168,10 +160,11 @@ committed, from whichever machine committed it.
 teaches people to stop committing, and the granular history is what a reviewer
 reads.
 
-**post-merge, post-checkout and post-rewrite run `make update`.** Herd serves the
-built assets whenever `make dev` is not running, so a pull that changes SCSS
+**post-merge, post-checkout and post-rewrite run `composer run refresh`.** Herd serves the
+built assets whenever `composer run dev` is not running, so a pull that changes SCSS
 otherwise shows the old styling with nothing to say why. These hooks are
-conveniences, not gates: they never block, and print `make update` when it fails.
+conveniences, not gates: they never block, and print `composer run refresh` when
+it fails.
 
 ## Deliberately not set up
 
@@ -187,7 +180,7 @@ documentation · queue and scheduler supervision.
 Specific omissions with their reasons:
 
 - **Containers (Phase J), skipped as a unit.** `docker=no`. There is no compose
-  file, no bind mounts and no container targets. The way in is Sail, which is
+  file, no bind mounts and no container scripts. The way in is Sail, which is
   **not** a dependency here — so the command does not exist until you add it:
 
   ```bash
@@ -196,23 +189,23 @@ Specific omissions with their reasons:
   ```
 
   Sail is about thirty lines of compose that every teammate can look up, which is
-  why it beats a hand-written stack. `make secrets-scan` is the one gate that
+  why it beats a hand-written stack. `composer secrets-scan` is the one gate that
   touches Docker, as a tool runner rather than a runtime, and it fails loudly
   rather than skipping when Docker is absent.
 
 - **No automated dependency updates.** Dependabot was configured and then removed
   deliberately. On a private repository every one of its pull requests spends
   Actions minutes from a metered quota, and an update nobody reviews is worse than
-  no update at all. This is NOT the same as being unprotected: `make audit` runs
+  no update at all. This is NOT the same as being unprotected: `composer audit:deps` runs
   `composer audit --locked` and `npm audit --audit-level=high` on every CI run and
   fails on a vulnerable dependency, and `roave/security-advisories` stops a known
   vulnerable version from resolving in the first place. What is absent is the
   robot that opens the bump, not the gate that catches the problem. Upgrade with
   `composer update` and `npm update`, deliberately, and read the diff.
-- **No `typecheck` target.** There is no TypeScript here, so there is no frontend
-  type checker. A target that runs nothing and exits 0 reads as coverage on every
+- **No `typecheck` script.** There is no TypeScript here, so there is no frontend
+  type checker. A script that runs nothing and exits 0 reads as coverage on every
   future audit, so this is an omission rather than a faked slot. PHP's types are
-  `make analyse`.
+  `composer analyse`.
 - **PHP 8.5 locally.** Requested, but Herd has no `php85` binary on this machine
   and the project permits no global installs. `^8.4` already admits 8.5, so
   nothing in the toolchain changes. To resume: install PHP 8.5 in Herd, then
@@ -231,11 +224,11 @@ Specific omissions with their reasons:
 
 ## What "done" means
 
-- [ ] `make verify` passes, and you have seen it pass.
+- [ ] `composer verify` passes, and you have seen it pass.
 - [ ] You have seen the change run in the application, not only in a test.
 - [ ] A new test fails without your change and passes with it.
 - [ ] No gate was widened, skipped, baselined or `--no-verify`'d to get there.
 - [ ] Anything a future reader would ask "why?" about has the answer next to it.
-- [ ] Names follow the conventions `make arch` enforces.
+- [ ] Names follow the conventions `composer arch` enforces.
 - [ ] Configuration is read through `config()`, not `env()`.
 - [ ] Anything you decided not to do is written down, not silently dropped.

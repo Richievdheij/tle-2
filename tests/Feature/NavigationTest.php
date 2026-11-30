@@ -19,8 +19,7 @@ it('offers a guest the log in button and no account menu', function (): void {
 it('shows a signed-in user the user menu with their profile and log out', function (): void {
     $user = User::factory()->create(['name' => 'Ada Lovelace', 'email' => 'ada@example.com']);
 
-    actingAs($user)->get('/dashboard')
-        ->assertSee("You're logged in!")
+    actingAs($user)->get('/dashboard')->assertSeeHtml("You're logged in!")
         ->assertSee('Account menu')
         ->assertSee('Ada Lovelace')
         ->assertSee('ada@example.com')

@@ -39,11 +39,11 @@ return [
             'url' => env('DB_URL'),
             /*
              * NOT env('DB_DATABASE', ...). In this template DB_DATABASE is the
-             * MySQL schema name — `make integration` and production both need it,
+             * MySQL schema name — `composer test:integration` and production both need it,
              * so both env templates declare it. SQLite would then read that same
              * value as a FILE PATH and create a database called
              * "tle_2" in the project root: untracked, outside
-             * .gitignore, and in a place `make status` does not look, so status
+             * .gitignore, and in a place `composer site:status` does not look, so status
              * reports the database as missing while the application happily uses
              * it. One key cannot mean two things.
              *

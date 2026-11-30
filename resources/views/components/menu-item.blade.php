@@ -1,8 +1,8 @@
 {{--
     Menu item: one row of a dropdown or more-menu. Renders <a> with href, <button> otherwise.
 
-    <x-menu-item :href="route('profile.edit')" icon="user">{{ __('My profile') }}</x-menu-item>
-    <x-menu-item tone="danger" icon="log-out" type="submit">{{ __('Log out') }}</x-menu-item>
+    <x-menu-item :href="route('profile.edit')" icon="user">My profile</x-menu-item>
+    <x-menu-item tone="danger" icon="log-out" type="submit">Log out</x-menu-item>
 
     Props: href, type: button|submit, icon, tone: default|danger, active (aria-current), placeholder (<a> without href), strong (bold label).
 --}}

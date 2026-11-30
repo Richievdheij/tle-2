@@ -16,8 +16,8 @@ namespace App\Support;
  * parked path, which is the commonest reason a fresh clone answers "Site not
  * found".
  *
- * This class is the one place that knowledge lives. `make dev` asks it through
- * AppServiceProvider, and `make status`, `make install` and the `make dev`
+ * This class is the one place that knowledge lives. `composer run dev` asks it through
+ * AppServiceProvider, and `composer site:status`, `composer run setup` and the `composer run dev`
  * preflight ask it through scripts/lib/site.mjs — which loads only the
  * autoloader, never the application.
  */
@@ -91,7 +91,7 @@ final readonly class Herd
     /**
      * The directory Herd already serves under a site name — through a link of
      * that name, or a directory of that name in a parked path — or null when the
-     * name is free. `make herd` asks before linking, because `herd link` silently
+     * name is free. `node scripts/herd.mjs` asks before linking, because `herd link` silently
      * repoints an existing link and takes another project's site away.
      */
     public function directoryServedAs(string $siteName): ?string

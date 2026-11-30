@@ -1,8 +1,8 @@
 <header class="card__header">
-    <h2 class="card__title" id="profile-information-title">{{ __('Profile Information') }}</h2>
+    <h2 class="card__title" id="profile-information-title">Profile Information</h2>
 
     <p class="card__intro">
-        {{ __("Update your account's profile information and email address.") }}
+        Update your account's profile information and email address.
     </p>
 </header>
 
@@ -17,7 +17,7 @@
 
     <x-field
         name="name"
-        :label="__('Name')"
+        label="Name"
         :value="$user->name"
         required
         autofocus
@@ -27,7 +27,7 @@
     <x-field
         name="email"
         type="email"
-        :label="__('Email')"
+        label="Email"
         :value="$user->email"
         required
         autocomplete="username"
@@ -35,25 +35,25 @@
 
     @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
         <x-alert role="status" :dismissible="false">
-            {{ __('Your email address is unverified.') }}
+            Your email address is unverified.
 
             <x-button variant="link" type="submit" form="send-verification">
-                {{ __('Click here to re-send the verification email.') }}
+                Click here to re-send the verification email.
             </x-button>
 
             @if (session('status') === 'verification-link-sent')
                 <p class="form__notice">
-                    {{ __('A new verification link has been sent to your email address.') }}
+                    A new verification link has been sent to your email address.
                 </p>
             @endif
         </x-alert>
     @endif
 
     <div class="form__actions form__actions--start">
-        <x-button variant="primary" type="submit">{{ __('Save') }}</x-button>
+        <x-button variant="primary" type="submit">Save</x-button>
 
         @if (session('status') === 'profile-updated')
-            <p class="form__saved" role="status" data-transient>{{ __('Saved.') }}</p>
+            <p class="form__saved" role="status" data-transient>Saved.</p>
         @endif
     </div>
 </form>

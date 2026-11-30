@@ -7,7 +7,7 @@ description: PHP, Node and both dependency trees, at the versions this repositor
 inputs:
   browsers:
     description: >-
-      Install the Playwright browser that `make browser` needs. Off by default —
+      Install the Playwright browser that `composer test:browser` needs. Off by default —
       it is a ~100 MB download, and only one job runs the browser suite.
     required: false
     default: "false"
@@ -79,8 +79,8 @@ runs:
       run: ./node_modules/.bin/playwright install --with-deps chromium
 
     # Every artisan command boots the framework, so Larastan and the test suite
-    # both need an APP_KEY. `make env` generates one and is idempotent, so this
+    # both need an APP_KEY. scripts/env.mjs generates one and is idempotent, so this
     # is the same command a contributor runs on a fresh clone.
     - name: Create the environment file
       shell: bash
-      run: make env
+      run: node scripts/env.mjs local

@@ -14,7 +14,7 @@
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
         </testsuite>
-        <!-- Its own suite so `make arch` can run the rules alone, and so the
+        <!-- Its own suite so `composer arch` can run the rules alone, and so the
              architecture gate is visibly separate from the behaviour one. -->
         <!-- Real browser, real built assets. Its own suite so it can be run and
              skipped independently of the fast suites. -->
@@ -45,7 +45,7 @@
         <env name="CACHE_STORE" value="array"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <!-- DB_SQLITE_DATABASE, not DB_DATABASE: DB_DATABASE is the MySQL schema
-             name that `make integration` supplies, and one key cannot mean two
+             name that `composer test:integration` supplies, and one key cannot mean two
              things. Setting it here instead would be read by the sqlite driver
              as a file path. tests/Feature/DatabaseConnectionTest.php asserts this
              actually took effect, because the failure is silent and green. -->

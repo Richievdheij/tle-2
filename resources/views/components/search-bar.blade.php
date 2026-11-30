@@ -27,7 +27,7 @@
 >
     <label class="search-bar__toggle" for="{{ $id }}">
         <x-icon class="search-bar__icon" name="search" />
-        <span class="sr-only">{{ __('Search') }}</span>
+        <span class="sr-only">Search</span>
     </label>
 
     <input
@@ -36,13 +36,13 @@
         type="search"
         name="{{ $name }}"
         value="{{ is_string($value) ? $value : '' }}"
-        placeholder="{{ $placeholder ?? __('Search projects and events') }}"
+        placeholder="{{ $placeholder ?? 'Search projects and events' }}"
         autocomplete="off"
         enterkeyhint="search"
     >
 
     <button class="search-bar__close" type="reset" data-search-bar-close>
         <x-icon name="close" />
-        <span class="sr-only">{{ __('Close search') }}</span>
+        <span class="sr-only">Close search</span>
     </button>
 </form>

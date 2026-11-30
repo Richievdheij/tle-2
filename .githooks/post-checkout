@@ -16,9 +16,9 @@ cd "$root" || exit 0
 git_dir="$(git rev-parse --git-dir)"
 [ -d "$git_dir/rebase-merge" ] || [ -d "$git_dir/rebase-apply" ] && exit 0
 
-# A fresh clone or a new worktree has not run `make install` yet.
+# A fresh clone or a new worktree has not run `composer run setup` yet.
 [ -f vendor/autoload.php ] || exit 0
 
 node scripts/update.mjs ||
-  printf "\033[1;31m✗\033[0m %s\n" "Updating after the checkout failed — fix the above, then run 'composer run refresh' or 'make update'"
+  printf "\033[1;31m✗\033[0m %s\n" "Updating after the checkout failed — fix the above, then run 'composer run refresh'"
 exit 0

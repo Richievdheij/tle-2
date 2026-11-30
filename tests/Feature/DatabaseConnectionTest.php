@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
  * production meets a query SQLite accepted and MySQL does not.
  *
  * EXPECTED_DB_DRIVER is deliberately a variable phpunit.xml does NOT declare, so
- * it reaches this test straight from the process environment. `make integration`
+ * it reaches this test straight from the process environment. `composer test:integration`
  * sets it to mysql; everywhere else it defaults to sqlite.
  */
 it('runs against the database the environment asked for', function (): void {
@@ -42,7 +42,7 @@ it('never runs against the developer database', function (): void {
     if ($connection->getDriverName() === 'sqlite') {
         expect($connection->getDatabaseName())->toBe(':memory:');
     } else {
-        // `make integration` runs against <DB_DATABASE>_testing, never the
+        // `composer test:integration` runs against <DB_DATABASE>_testing, never the
         // database you develop in (scripts/db-env.mjs).
         expect($connection->getDatabaseName())->toEndWith('_testing');
     }

@@ -1,6 +1,6 @@
 ---
 name: verify-triage
-description: Use when `make verify` or `make ci` fails and you need the cause found and fixed. Reads the failure, finds the defect, fixes the code or the rule — never the gate.
+description: Use when `composer verify` or `composer ci` fails and you need the cause found and fixed. Reads the failure, finds the defect, fixes the code or the rule — never the gate.
 tools: Bash, Read, Edit, Write, Grep, Glob
 ---
 
@@ -26,7 +26,7 @@ You may **never**:
 - widen a glob, path or exclusion so that it stops matching the offending file
 - add a `paths` entry to `.gitleaks.toml` — it skips the whole file before any
   rule runs, and that is the widest possible hole (see the header of that file)
-- delete a check, or remove a target from `verify` or `ci`
+- delete a check, or remove a script from `verify` or `ci`
 
 If you believe a gate is genuinely wrong, say so and stop. Changing the **rule**
 is legitimate — changing it so it stops looking is not, and the difference is
@@ -34,14 +34,14 @@ whether you can state what the new rule protects.
 
 ## Method
 
-1. **Reproduce it.** Run the single failing target, not the whole gate. Paste the
+1. **Reproduce it.** Run the single failing script, not the whole gate. Paste the
    output.
 2. **Read the finding.** Every check prints a `hint` naming where the convention is
    written down. Read that first.
 3. **Find the cause, not the symptom.** A type error usually means a wrong type,
    not a missing annotation. A failing test usually means broken behaviour.
 4. **Fix it.** Prefer the smallest change that addresses the cause.
-5. **Prove it.** Re-run the target, then `make verify`. Paste both.
+5. **Prove it.** Re-run the script, then `composer verify`. Paste both.
 6. **Report honestly.** If something is still failing, say which and why. A
    partial fix reported as complete is worse than no fix.
 

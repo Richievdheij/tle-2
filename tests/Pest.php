@@ -25,7 +25,7 @@ use Tests\TestCase;
 // when the suite runs, and every view-rendering test dies with a 500 and a
 // ViteManifestNotFoundException. Stubbing the directive is Laravel's own answer:
 // a test asserting on markup has no business requiring a production asset build.
-// `make build` is what proves the manifest is actually produced.
+// `composer build` is what proves the manifest is actually produced.
 uses(TestCase::class, RefreshDatabase::class)
     ->beforeEach(fn () => $this->withoutVite())
     ->in('Feature');
@@ -36,5 +36,5 @@ uses(TestCase::class)->in('Unit');
 
 // Browser tests get the framework and the database, and DELIBERATELY do not get
 // withoutVite(). They are the only tests that load the real built assets, which is
-// the entire reason `make browser` depends on `make build`.
+// the entire reason `composer test:browser` depends on `composer build`.
 uses(TestCase::class, RefreshDatabase::class)->in('Browser');

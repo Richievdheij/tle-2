@@ -45,29 +45,27 @@ geen wachtwoord). Heeft jouw MySQL wel een wachtwoord, zet het dan in
 `DB_PASSWORD` in `.env`.
 
 **Windows.** De `composer`- en `php artisan`-commando's werken gewoon, met Herd
-voor Windows of een andere PHP 8.4. Alleen `make` heeft WSL2 nodig
-(`wsl --install`, en clone daarbinnen). Zonder make meldt de pre-push hook dat
-`make verify` niet gedraaid is en laat hij de push door; CI draait dezelfde
-checks toch.
+voor Windows of een andere PHP 8.4.
 
 ## Dagelijkse commando's
 
 Alles werkt met de gewone Laravel-commando's (`composer`, `php artisan`, `npm`).
-De `make`-targets doen precies hetzelfde en zijn optioneel.
+`composer list` toont alle composer scripts met een korte uitleg.
 
-| Wat                                 | Laravel                                         | make                          |
-| ----------------------------------- | ----------------------------------------------- | ----------------------------- |
-| De site openen (Herd)               | niets te draaien, open `https://tle-2.test`     | `make status` toont de URL    |
-| Live reload tijdens SCSS/JS/Blade   | `composer run dev`                              | `make dev`                    |
-| De tests draaien                    | `composer test`                                 | `make test`                   |
-| Eén test draaien                    | `php artisan test --filter=<naam>`              | `make test-one filter=<naam>` |
-| Na een `git pull` of andere branch  | automatisch; met de hand `composer run refresh` | `make update`                 |
-| Nieuwe migrations draaien           | `php artisan migrate`                           | `make migrate`                |
-| De database opnieuw opbouwen        | `php artisan migrate:fresh --seed`              | `make fresh yes=1`            |
-| CSS en JavaScript bouwen            | `npm run build`                                 | `make build`                  |
-| Opmaak herstellen                   | `vendor/bin/pint` en `npx prettier --write .`   | `make format`                 |
-| Alle checks van CI, vóór het pushen |                                                 | `make verify`                 |
-| Draaiende processen stoppen         |                                                 | `make stop`                   |
+| Wat                                 | Commando                                        |
+| ----------------------------------- | ----------------------------------------------- |
+| De site openen (Herd)               | niets te draaien, open `https://tle-2.test`     |
+| Zien wat er draait en wat ontbreekt | `composer site:status`                          |
+| Live reload tijdens SCSS/JS/Blade   | `composer run dev`                              |
+| De tests draaien                    | `composer test`                                 |
+| Eén test draaien                    | `php artisan test --filter=<naam>`              |
+| Na een `git pull` of andere branch  | automatisch; met de hand `composer run refresh` |
+| Nieuwe migrations draaien           | `php artisan migrate`                           |
+| De database opnieuw opbouwen        | `php artisan migrate:fresh --seed`              |
+| CSS en JavaScript bouwen            | `npm run build`                                 |
+| Opmaak herstellen                   | `composer format`                               |
+| Alle checks van CI, vóór het pushen | `composer verify`                               |
+| Draaiende processen stoppen         | `composer stop`                                 |
 
 **Voor de styling heb je `npm run dev` nooit nodig.** Herd serveert de gebouwde
 assets. `composer run dev` is alleen voor live reload: het draait Vite, de queue
@@ -94,21 +92,20 @@ seconde als er niets veranderd is.
 **Met Laravel Herd** (macOS of Windows) clone je de repository ergens onder de
 Herd-map, op elke diepte. Herd serveert een map als die gelinkt is, of als hij
 _direct_ in een geparkeerde map staat: `~/Herd/tle-2` werkt meteen,
-`~/Herd/development/tle-2` pas na een link. `composer run setup` (of
-`make herd`) linkt de map met `herd link --secure`, dus de site staat er meteen
+`~/Herd/development/tle-2` pas na een link. `composer run setup` linkt de map met `herd link --secure`, dus de site staat er meteen
 en blijft draaien.
 
 Gebruikt een andere map de sitenaam al, dan linkt setup niet over die naam heen.
 Het zegt welke map het is, en je kiest zelf een andere naam met
 `herd link --secure <andere-naam>`.
 
-**Zonder Herd** draai je `composer run dev` (of `make dev`) en open je
+**Zonder Herd** draai je `composer run dev` en open je
 `http://localhost:8000`.
 
 ## Inloggen en accounts
 
-Setup seedt één lokaal account; `php artisan migrate:fresh --seed` (of
-`make fresh yes=1`) maakt het opnieuw aan:
+Setup seedt één lokaal account; `php artisan migrate:fresh --seed` maakt het
+opnieuw aan:
 
 ```
 email:    test@example.com
@@ -131,7 +128,7 @@ Staat standaard uit. Haal in `app/Models/User.php` de `//` weg vóór
 class User extends Authenticatable implements \Illuminate\Contracts\Auth\MustVerifyEmail
 ```
 
-`make format` maakt van de class-naam daarna een import. Vanaf dan krijgt een
+`composer format` maakt van de class-naam daarna een import. Vanaf dan krijgt een
 nieuw account een verificatielink, blijft `/dashboard` dicht tot die gevolgd is,
 en kan de link opnieuw verstuurd worden vanaf de profielpagina.
 
@@ -155,7 +152,7 @@ in.
 git switch develop && git pull
 git switch -c feature/waar-je-aan-werkt
 # ... werk ...
-make verify          # ongeveer zeven seconden; de pre-push hook draait het ook
+composer verify          # ongeveer zeven seconden; de pre-push hook draait het ook
 git push -u origin feature/waar-je-aan-werkt
 ```
 
@@ -183,9 +180,9 @@ issues, pull requests) staat in de [wiki](https://github.com/Richievdheij/tle-2/
 2. Maak de view `about.blade.php` in `resources/views/` en zet hem in de layout:
 
    ```blade
-   <x-layouts.app :title="__('About us')">
-       <h1>{{ __('About us') }}</h1>
-       <x-button href="{{ route('home') }}">{{ __('Back home') }}</x-button>
+   <x-layouts.app title="About us">
+       <h1>About us</h1>
+       <x-button href="{{ route('home') }}">Back home</x-button>
    </x-layouts.app>
    ```
 
@@ -209,7 +206,7 @@ hexcode in een component is precies wat de tokens moeten voorkomen.
 - [Wiki](https://github.com/Richievdheij/tle-2/wiki): hoe we het werk plannen en
   bijhouden: het projectbord, statussen, issues en pull requests.
 - [docs/branching.md](docs/branching.md): `main`, `develop` en feature branches.
-- [docs/erd.md](docs/erd.md): het datamodel als Mermaid-diagram. `make erd`
+- [docs/erd.md](docs/erd.md): het datamodel als Mermaid-diagram. `php artisan erd:generate`
   tekent het opnieuw na een migration.
 - [docs/toolchain.md](docs/toolchain.md): de checks en de keuzes erachter
   (Engels).
@@ -217,9 +214,11 @@ hexcode in een component is precies wat de tokens moeten voorkomen.
 
 ## Licentie
 
-**Alle rechten voorbehouden.** Dit is privéwerk, geen open source. Je mag het
-niet kopiëren, gebruiken, aanpassen of verspreiden, ook niet als de repository
-technisch bereikbaar is. Zie [LICENSE](LICENSE).
+**Van het hele team.** Iedereen met toegang tot deze repository mag er alles mee
+doen: gebruiken, aanpassen, deployen en laten zien in een portfolio, ook na het
+project. Docenten mogen het bekijken en beoordelen. Voor iedereen anders is het
+geen open source: zij mogen het niet kopiëren, gebruiken of verspreiden. Zie
+[LICENSE](LICENSE).
 
 Het Laravel-skelet waarop dit gebouwd is, blijft MIT (© Taylor Otwell); welke
 bestanden dat zijn, staat in de LICENSE.

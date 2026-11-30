@@ -45,7 +45,7 @@ final class GenerateErdCommand extends Command
         renders in place.
 
         The block between the `erd:start` and `erd:end` markers is generated. Run
-        `make erd` after changing a migration and commit the result; `make test` fails
+        `php artisan erd:generate` after changing a migration and commit the result; `composer test` fails
         while the diagram and the migrations disagree. Everything outside the markers
         is yours to write: what an entity means, why a column exists, what is planned.
 
@@ -71,13 +71,13 @@ final class GenerateErdCommand extends Command
     {
         $relativePath = $this->relativePath();
         $path = base_path($relativePath);
-        // The blank lines are Prettier's: without them `make format` rewrites the
+        // The blank lines are Prettier's: without them `composer format` rewrites the
         // block, and the next check reports a diagram that never changed.
         $block = self::START."\n\n```mermaid\n".$this->diagram()."```\n\n".self::END;
 
         if (! File::exists($path)) {
             if ($this->option('check')) {
-                $this->components->error("{$relativePath} does not exist. Run `make erd` to create it.");
+                $this->components->error("{$relativePath} does not exist. Run `php artisan erd:generate` to create it.");
 
                 return self::FAILURE;
             }
@@ -113,7 +113,7 @@ final class GenerateErdCommand extends Command
         }
 
         if ($this->option('check')) {
-            $this->components->error("{$relativePath} does not match the migrations. Run `make erd` and commit the result.");
+            $this->components->error("{$relativePath} does not match the migrations. Run `php artisan erd:generate` and commit the result.");
 
             return self::FAILURE;
         }

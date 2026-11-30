@@ -1,7 +1,7 @@
 {{--
     Alert: a tinted message with a title, text and a close button.
 
-    <x-alert tone="success" :title="__('Change saved')">{{ __('Your monthly gift is now €15.00.') }}</x-alert>
+    <x-alert tone="success" title="Change saved">Your monthly gift is now €15.00.</x-alert>
 
     Props: tone: info|success|warning|error, title, dismissible (default true; closed by resources/js/app.js), variant: success|danger (legacy alias for tone).
     Role follows the tone (alert for error/warning, status otherwise) unless you pass role.
@@ -36,7 +36,7 @@
         <div class="alert__action">
             <button class="alert__close" type="button" data-dismiss="alert">
                 <x-icon name="close" />
-                <span class="sr-only">{{ __('Dismiss') }}</span>
+                <span class="sr-only">Dismiss</span>
             </button>
         </div>
     @endif

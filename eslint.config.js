@@ -8,7 +8,7 @@ import prettier from 'eslint-config-prettier/flat'
  *
  * PHP is not linted here and does not need to be. What eslint's type-aware rules
  * catch, PHPStan catches; what its stylistic rules catch, Pint fixes. So
- * `make lint` is the JavaScript half and `make analyse` is the PHP half.
+ * `composer lint` is the JavaScript half and `composer analyse` is the PHP half.
  */
 export default [
   {

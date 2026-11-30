@@ -1,9 +1,9 @@
 name: CI
 
-# Every step below is `run: make <target>` and nothing else. CI owns which runner,
-# which service container and which condition a gate runs under; the Makefile owns
-# what the gates ARE. scripts/check-ci-parity.mjs refuses a difference in either
-# direction, so this file and `make ci` cannot drift apart.
+# Every step below is `run: composer <script>` and nothing else. CI owns which
+# runner, which service container and which condition a gate runs under; the
+# scripts in composer.json own what the gates ARE, so `composer verify` and
+# `composer ci` run locally exactly what runs here.
 
 on:
   pull_request:
@@ -30,14 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # `make commit-messages` reads history. The default clone is one commit
+          # `composer commit-messages` reads history. The default clone is one commit
           # deep, which has neither end of the range.
           fetch-depth: 0
 
       # A local action is only resolvable after checkout.
       - uses: ./.github/actions/setup
 
-      - run: make commit-messages
+      - run: composer commit-messages
         env:
           # TWO dots, and that is correct here: `git log A..B` is exactly "the
           # commits on B that are not on A". Three dots is what a `git diff` needs
@@ -47,14 +47,14 @@ jobs:
              && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha)
              || format('{0}..{1}', github.event.before, github.sha) }}
 
-      - run: make format-check
-      - run: make checks
-      - run: make lint
-      - run: make analyse
-      - run: make rector-check
-      - run: make arch
-      - run: make test
-      - run: make build
+      - run: composer format:check
+      - run: composer checks
+      - run: composer lint
+      - run: composer analyse
+      - run: composer rector:check
+      # Unit, Feature and Arch, as in `composer verify`.
+      - run: composer test
+      - run: composer build
 
   integration:
     name: integration (mysql 8.4)
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
 
-      - run: make integration
+      - run: composer test:integration
         env:
           # scripts/db-env.mjs prefers the process environment over the env file,
           # so these win here and .env wins on a laptop — one resolution order,
@@ -104,9 +104,9 @@ jobs:
         with:
           browsers: "true"
 
-      # `make browser` depends on `make build`, so the assets exist before the
-      # browser asks for them. That ordering is the whole point of this test.
-      - run: make browser
+      # `composer test:browser` runs `composer build` first, so the assets exist
+      # before the browser asks for them. That ordering is the whole point of this test.
+      - run: composer test:browser
 
   supply-chain:
     name: supply chain
@@ -120,5 +120,5 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/setup
 
-      - run: make audit
-      - run: make secrets-scan
+      - run: composer audit:deps
+      - run: composer secrets-scan

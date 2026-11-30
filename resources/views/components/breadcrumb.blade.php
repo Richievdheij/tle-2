@@ -1,7 +1,7 @@
 {{--
     Breadcrumb: an optional "Go back" link above a trail of links; the last crumb is the current page.
 
-    <x-breadcrumb :crumbs="[['label' => __('Home'), 'href' => route('home')], ['label' => $event->title]]" />
+    <x-breadcrumb :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => $event->title]]" />
 
     Props: crumbs (list of ['label', 'href']; last needs no href), back: true (previous URL)|string (URL)|false (hidden), label (nav name, default "Breadcrumb").
 --}}
@@ -20,11 +20,11 @@
     $lastIndex = count($crumbs) - 1;
 @endphp
 
-<nav {{ $attributes->class('breadcrumb') }} aria-label="{{ $label ?? __('Breadcrumb') }}">
+<nav {{ $attributes->class('breadcrumb') }} aria-label="{{ $label ?? 'Breadcrumb' }}">
     @if ($backHref)
         <a class="breadcrumb__back" href="{{ $backHref }}">
             <x-icon class="breadcrumb__back-icon" name="arrow-left" />
-            <span>{{ __('Go back') }}</span>
+            <span>Go back</span>
         </a>
     @endif
 

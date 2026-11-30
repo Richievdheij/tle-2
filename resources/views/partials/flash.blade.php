@@ -4,13 +4,13 @@
 @endphp
 
 @if (session('status') && ! in_array(session('status'), $keyedStatuses, true))
-    <x-alert tone="success" :title="__('Done')" role="status">
+    <x-alert tone="success" title="Done" role="status">
         {{ session('status') }}
     </x-alert>
 @endif
 
 @if (session('error'))
-    <x-alert tone="error" :title="__('Something went wrong')" role="alert">
+    <x-alert tone="error" title="Something went wrong" role="alert">
         {{ session('error') }}
     </x-alert>
 @endif

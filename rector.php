@@ -17,7 +17,7 @@ use RectorLaravel\Set\LaravelSetList;
  * asked for in a file whose upstream version is the reference. bootstrap/ is
  * absent for the same reason.
  *
- * `make rector` applies changes; `make rector-check` is the dry run that CI
+ * `composer rector` applies changes; `composer rector:check` is the dry run that CI
  * gates on, so a rule that WOULD change committed code fails the build instead of
  * quietly rewriting it during a review.
  */
@@ -84,5 +84,5 @@ return RectorConfig::configure()
     ])
 
     // Rector and Pint both have an opinion about layout, and Pint owns it. Rector
-    // changes what the code MEANS; `make format` then settles how it looks.
+    // changes what the code MEANS; `composer format` then settles how it looks.
     ->withImportNames(importShortClasses: false, removeUnusedImports: true);

@@ -1,7 +1,7 @@
 /**
  * Lets Herd serve this folder, so the site is up at https://<folder>.test without
- * anything running in a terminal. `composer run setup` and `make install` run it;
- * `make herd` runs it alone.
+ * anything running in a terminal. `composer run setup` runs it;
+ * `node scripts/herd.mjs` runs it alone.
  *
  * Herd serves a folder only when it is linked, or sits DIRECTLY inside a parked
  * directory. A clone at ~/Herd/development/<folder> is neither, and answers

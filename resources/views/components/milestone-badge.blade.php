@@ -1,7 +1,7 @@
 {{--
     Milestone badge: a medal with a title and an "Achieved :date" / "Still to achieve" line.
 
-    <x-milestone-badge symbol="1st" :title="__('First gift')" achieved="12 Mar 2026" />
+    <x-milestone-badge symbol="1st" title="First gift" achieved="12 Mar 2026" />
 
     Props: symbol (required, 1–2 characters), title (required), achieved (date string; null = not yet).
 --}}
@@ -20,9 +20,9 @@
 
     <p class="milestone-badge__date">
         @if ($achieved)
-            {{ __('Achieved :date', ['date' => $achieved]) }}
+            Achieved {{ $achieved }}
         @else
-            {{ __('Still to achieve') }}
+            Still to achieve
         @endif
     </p>
 </div>

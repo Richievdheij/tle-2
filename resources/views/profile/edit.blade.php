@@ -1,6 +1,6 @@
-<x-layouts.app :title="__('Profile')">
+<x-layouts.app title="Profile">
     <x-slot:header>
-        <h1>{{ __('Profile') }}</h1>
+        <h1>Profile</h1>
     </x-slot:header>
 
     <div class="stack">

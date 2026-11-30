@@ -1,7 +1,7 @@
 {{--
     Project card: photo, tag, title, description and a progress bar towards the goal. The whole card is one link (the title).
 
-    <x-project-card :href="route('projects.show', $project)" :title="$project->title" :description="$project->summary" :value="3240" :max="5000" :raised="__(':amount raised', ['amount' => '€3,240'])" :goal="__('goal :amount', ['amount' => '€5,000'])" :image="$project->photo_url" :alt="$project->photo_alt" />
+    <x-project-card :href="route('projects.show', $project)" :title="$project->title" :description="$project->summary" :value="3240" :max="5000" raised="€3,240 raised" goal="goal €5,000" :image="$project->photo_url" :alt="$project->photo_alt" />
 
     Props: title (required), href (required), description, raised, goal (texts), value, max (numbers; both needed for the bar), image, alt (required with image), tag, tagTone (default accent), linkLabel, level (default 3).
 --}}
@@ -56,7 +56,7 @@
                         class="project-card__bar"
                         value="{{ min($value, $max) }}"
                         max="{{ $max }}"
-                        aria-label="{{ trim($raised.', '.$goal, ', ') ?: __('Progress towards the goal') }}"
+                        aria-label="{{ trim($raised.', '.$goal, ', ') ?: 'Progress towards the goal' }}"
                     ></progress>
                 @endif
 
@@ -69,7 +69,7 @@
 
         <span class="project-card__cta" aria-hidden="true">
             <span class="project-card__circle"><x-icon name="arrow-right" /></span>
-            <span class="project-card__cta-label">{{ $linkLabel ?? __('View project') }}</span>
+            <span class="project-card__cta-label">{{ $linkLabel ?? 'View project' }}</span>
         </span>
     </div>
 </article>

@@ -10,7 +10,7 @@
 ])
 
 <div {{ $attributes->class('skeleton-card') }} role="status" aria-busy="true">
-    <span class="sr-only">{{ $label ?? __('Loading') }}</span>
+    <span class="sr-only">{{ $label ?? 'Loading' }}</span>
 
     <x-skeleton class="skeleton-card__image" shape="image" />
 

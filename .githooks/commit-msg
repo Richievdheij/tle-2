@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Installed by `make git-hooks`, which `make install` runs, via core.hooksPath —
+# Armed by `composer run setup` through core.hooksPath —
 # so the file that runs is the file in the diff. Nothing is copied into
 # .git/hooks, where it would not survive a clone and could drift from this one.
 #

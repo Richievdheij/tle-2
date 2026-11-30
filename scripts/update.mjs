@@ -1,10 +1,9 @@
 /**
  * Brings a working copy up to date after a pull or a branch switch: dependencies,
  * database and built assets, and a stale public/hot removed. So the site Herd
- * serves without `make dev` shows the new styling and schema, not the old ones.
+ * serves without `composer run dev` shows the new styling and schema, not the old ones.
  *
- *   make update            on macOS, Linux and WSL2
- *   composer run refresh   anywhere, Windows included, no make needed
+ *   composer run refresh   anywhere, Windows included
  *
  * The post-merge, post-checkout and post-rewrite hooks run it too.
  *
@@ -15,8 +14,7 @@
  * always rerun: it takes well under a second, and deciding which files feed it
  * would be a second list of Vite's inputs, drifting from vite.config.js.
  *
- * Written in Node rather than in the Makefile so that one implementation serves
- * both front doors, and so it runs on Windows, where there is no make.
+ * Written in Node rather than shell so that it runs the same on Windows.
  */
 
 import { execFileSync } from 'node:child_process'

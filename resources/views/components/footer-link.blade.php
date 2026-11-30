@@ -1,7 +1,7 @@
 {{--
     Footer link: white text on navy, cyan on hover.
 
-    <x-footer-link :href="route('login')">{{ __('Log in') }}</x-footer-link>
+    <x-footer-link :href="route('login')">Log in</x-footer-link>
 
     Props: href (without it renders a non-clickable placeholder), tone: link|small.
 --}}

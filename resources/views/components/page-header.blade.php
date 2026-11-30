@@ -1,9 +1,9 @@
 {{--
     Page header: breadcrumb, the page's H1, intro, a details row and an aside card.
 
-    <x-page-header :title="__('Events')" :intro="__('…')" :crumbs="[['label' => __('Home'), 'href' => route('home')], ['label' => __('Events')]]">
+    <x-page-header title="Events" intro="…" :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events']]">
         <x-slot:details>
-            <x-tag tone="success" icon="check">{{ __('Completed') }}</x-tag>
+            <x-tag tone="success" icon="check">Completed</x-tag>
             <x-meta-item icon="calendar">{{ $event->date }}</x-meta-item>
         </x-slot:details>
         <x-slot:aside><x-organizer-card … /></x-slot:aside>

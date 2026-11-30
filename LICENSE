@@ -1,31 +1,42 @@
-Copyright (c) 2026 Richie van der Heij. All rights reserved.
+Copyright (c) 2026 the members of the TLE2 project team. All rights reserved.
 
-PROPRIETARY AND CONFIDENTIAL
+PROJECT LICENCE — TLE2 TEAM
 
-This software and its source code are the private property of the copyright
-holder. They are made available to no one, and no licence to use them is granted
-by their being hosted, mirrored, cached, or otherwise made technically reachable.
+"The team" means every person who has been given collaborator access to the
+GitHub repository Richievdheij/tle-2. Each member of the team holds the rights
+in this work together with the other members.
 
-You may not, without prior written permission from the copyright holder:
+1. RIGHTS OF THE TEAM
 
-  1. copy, reproduce, or download this software in whole or in part;
-  2. use it, in source or compiled form, for any purpose, commercial or
-     otherwise, including as the starting point or template for another project;
-  3. modify it, adapt it, translate it, or create derivative works from it;
-  4. distribute, publish, sublicense, sell, rent, lease, or otherwise transfer it
-     or any derivative of it;
-  5. remove, obscure, or alter this notice.
+   Every member of the team may, without asking anyone's permission, do anything
+   with this software and its source code, including but not limited to:
 
-No transfer of ownership or of any intellectual property right is made or implied.
-Any permission that may be granted is non-exclusive, non-transferable, revocable
-at will, and limited to the specific purpose stated in writing.
+     a. view, copy, download and clone it;
+     b. use, run and deploy it, for any purpose;
+     c. modify it and create derivative works from it;
+     d. show it in a portfolio, presentation or assessment, during and after the
+        project.
+
+   These rights do not end when the project ends or when a member's collaborator
+   access is removed.
+
+2. ASSESSMENT
+
+   Teachers and assessors of the educational programme for which this project is
+   made may view, run and assess it for that purpose.
+
+3. EVERYONE ELSE
+
+   No one outside the team receives any right to copy, use, modify or distribute
+   this software, even if it is technically reachable. Such permission can only
+   be given in writing by the team.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT
-HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 -------------------------------------------------------------------------------
@@ -48,6 +59,3 @@ somebody else's work is not something a copyright notice can do.
       Nothing under `vendor/` or `node_modules/` is tracked in this repository.
       Each package is governed by its own licence; run `composer licenses` to
       list the PHP side.
-
-If you want the terms above relaxed for a specific project or person, that is a
-conversation, not an assumption. Ask.

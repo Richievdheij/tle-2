@@ -1,7 +1,7 @@
 /**
  * The environment contract.
  *
- * `make env` renders $(ENV_FILE) from its committed template. The template IS the
+ * `node scripts/env.mjs` renders .env (or .env.production) from its committed template. The template IS the
  * contract: a key exists here because somebody declared it there.
  *
  * Four kinds of value, three of them declared as exported data below so that the
@@ -54,7 +54,7 @@ export const DERIVED = {
     // from somebody. A developer serving through Herd at
     // https://laravel-starter-template.test has CHOSEN that, and an
     // unconditionally derived value would silently put it back to
-    // http://localhost:8000 on every `make env`, breaking their site and
+    // http://localhost:8000 on every `node scripts/env.mjs`, breaking their site and
     // contradicting this file's own promise that nothing anyone typed is lost.
     //
     // When Herd serves the folder, the calculation answers Herd's URL instead:
@@ -101,6 +101,8 @@ export const RUNTIME_ONLY = {
   HOME: "Set by the operating system, not by us. Read only when `php artisan dev` starts, to find Herd's configuration.",
   USERPROFILE:
     'Set by Windows, which has no HOME. The fallback for HOME when `php artisan dev` looks for Herd.',
+  COMMIT_RANGE:
+    'Set by CI for `composer commit-messages`. Without it the check judges the current branch, so it is never an application setting.',
   ...group('AWS/S3 is not a configured disk or queue in this template.', [
     'AWS_ACCESS_KEY_ID',
     'AWS_SECRET_ACCESS_KEY',
@@ -161,7 +163,7 @@ const isEmpty = (value) => value === undefined || unquote(value) === ''
 /**
  * A loopback address carrying a port that no `*_PORT` key declares.
  *
- * Fatal at `make env`, not merely reported in CI, because convergence adds keys
+ * Fatal at `node scripts/env.mjs`, not merely reported in CI, because convergence adds keys
  * and never overwrites: move a port in the template and every existing checkout
  * keeps pointing at the old one, with nothing to notice it.
  */
@@ -289,7 +291,7 @@ export function converge(env) {
 
   const notes = [`${Object.keys(resolved).length} keys`, 'mode 0600']
   if (generatedKey === true) notes.push('APP_KEY generated')
-  if (generatedKey === null) notes.push("APP_KEY still empty, run 'make install' first")
+  if (generatedKey === null) notes.push("APP_KEY still empty, run 'composer run setup' first")
   if (missing.length > 0) notes.push(`${missing.length} still empty`)
   pass('env', `${target} from ${template} — ${notes.join(', ')}`)
 }

@@ -10,11 +10,11 @@ description: Conventions for the Pest suites and the test environment.
 Pest 5, entered through `php artisan test` so Laravel's own environment handling
 applies. Three suites:
 
-| Suite     | Command     | Gets                                      |
-| --------- | ----------- | ----------------------------------------- |
-| `Unit`    | `make test` | The framework, no database                |
-| `Feature` | `make test` | The framework and a fresh schema per test |
-| `Arch`    | `make arch` | `arch()` rules, no application            |
+| Suite     | Command         | Gets                                      |
+| --------- | --------------- | ----------------------------------------- |
+| `Unit`    | `composer test` | The framework, no database                |
+| `Feature` | `composer test` | The framework and a fresh schema per test |
+| `Arch`    | `composer arch` | `arch()` rules, no application            |
 
 A unit test that needs a table is a feature test wearing the wrong hat. Bindings
 are in `tests/Pest.php`.
@@ -41,6 +41,6 @@ stays green while testing a different engine than production.
 
 `tests/Feature/DatabaseConnectionTest.php` guards precisely that. It compares the
 live driver against `EXPECTED_DB_DRIVER`, which is deliberately **not** declared in
-`phpunit.xml` so it arrives from the process environment — `make integration` sets
+`phpunit.xml` so it arrives from the process environment — `composer test:integration` sets
 it to `mysql`. Leave it alone; it is the reason the MySQL gate cannot silently
 become a second SQLite run.

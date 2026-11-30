@@ -1,7 +1,7 @@
 {{--
     Host table: toolbar (search, view switch), quick filters, selection bar, the table and pagination.
 
-    <x-host-table :selected-text="__(':count participants selected')">
+    <x-host-table selected-text=":count participants selected">
         <x-slot:views><x-segmented-control …>…</x-segmented-control></x-slot:views>
         <x-slot:filters><x-quick-filters …>…</x-quick-filters></x-slot:filters>
         <x-table>…</x-table>
@@ -22,7 +22,7 @@
 ])
 
 @php
-    $selectedText ??= __(':count rows selected');
+    $selectedText ??= ':count rows selected';
     $searchValue ??= request()->query($searchName);
     $searchId = 'host-table-search-'.str()->random(6);
 @endphp
@@ -35,7 +35,7 @@
                     <form class="host-table__search" role="search" method="get" @if ($action) action="{{ $action }}" @endif>
                         <label class="host-table__search-label" for="{{ $searchId }}">
                             <x-icon name="search" />
-                            <span class="sr-only">{{ __('Search') }}</span>
+                            <span class="sr-only">Search</span>
                         </label>
                         <input
                             class="host-table__search-input"
@@ -43,7 +43,7 @@
                             type="search"
                             name="{{ $searchName }}"
                             value="{{ is_string($searchValue) ? $searchValue : '' }}"
-                            placeholder="{{ $searchPlaceholder ?? __('Search by name or email') }}"
+                            placeholder="{{ $searchPlaceholder ?? 'Search by name or email' }}"
                             autocomplete="off"
                         >
                     </form>
@@ -76,8 +76,8 @@
                 @isset($selectionActions)
                     {{ $selectionActions }}
                 @else
-                    <x-button variant="secondary" icon="close" data-host-table-clear>{{ __('Clear selection') }}</x-button>
-                    <x-button variant="primary" icon="download">{{ __('Export selection') }}</x-button>
+                    <x-button variant="secondary" icon="close" data-host-table-clear>Clear selection</x-button>
+                    <x-button variant="primary" icon="download">Export selection</x-button>
                 @endisset
             </div>
         </div>
