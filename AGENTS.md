@@ -48,7 +48,7 @@ itself: the tool, and what it did in this pull request.
 
 CaspervGameren is requested as reviewer by default
 ([.github/CODEOWNERS](.github/CODEOWNERS)), and a pull request into `develop`
-needs at least one approval before it can merge. CI runs only on the release
+needs two approvals before it can merge. CI runs only on the release
 pull request from `develop` into `main`; into `develop`, the `pre-push` hook
 runs `composer verify`.
 
