@@ -6,12 +6,11 @@ name: CI
 # `composer ci` run locally exactly what runs here.
 
 on:
+  # Only the release pull request, develop into main, runs the gates here. A
+  # feature branch into develop is checked by the pre-push hook, which runs
+  # `composer verify`, and by the review.
   pull_request:
-  push:
-    # develop is where work is integrated and main is what gets released, so both
-    # are protected by the same gates. Feature branches are covered through their
-    # pull request rather than on every push, which would run the same gates twice.
-    branches: [main, develop]
+    branches: [main]
 
 # An unstated permissions block inherits the repository default, which is commonly
 # read-write. Nothing here writes.
@@ -42,10 +41,7 @@ jobs:
           # TWO dots, and that is correct here: `git log A..B` is exactly "the
           # commits on B that are not on A". Three dots is what a `git diff` needs
           # — scripts/lib/branch.mjs uses it there, for changed files.
-          COMMIT_RANGE: >-
-            ${{ github.event_name == 'pull_request'
-             && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha)
-             || format('{0}..{1}', github.event.before, github.sha) }}
+          COMMIT_RANGE: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
 
       - run: composer format:check
       - run: composer checks

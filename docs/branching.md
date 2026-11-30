@@ -31,10 +31,13 @@ git push -u origin feature/12
 # open a pull request into develop
 ```
 
-When it is reviewed, tested and CI is green, merge it into `develop`. On the
-project board that is the moment the issue is on _Approved_; the
+CaspervGameren is asked to review every pull request by default, and a pull
+request into `develop` merges only after at least one teammate approved it. When
+it is reviewed and tested, merge it into `develop`. On the project board that is
+the moment the issue is on _Approved_; the
 [wiki](https://github.com/Richievdheij/tle-2/wiki/Werkwijze) has the full flow.
-When `develop` is worth releasing, merge `develop` into `main`.
+When `develop` is worth releasing, open a pull request from `develop` into `main`
+and merge it once CI is green.
 
 ## Why not just commit to main
 
@@ -46,8 +49,9 @@ Three reasons, and none of them is ceremony:
 2. **Review has somewhere to happen.** A pull request is a diff someone can read
    before it is permanent. Committing straight to `main` gives reviewers nothing
    to look at until it is already shipped.
-3. **The gates get somewhere to run.** CI runs on pull requests into `develop` and
-   `main`, so a red gate blocks a merge rather than arriving after the fact.
+3. **The gates get somewhere to run.** CI runs on the pull request from `develop`
+   into `main`, so a red gate blocks a release rather than arriving after the
+   fact.
 
 ## Naming
 
@@ -70,8 +74,9 @@ for three weeks stops being a branch and becomes a second project.
 - **`composer commit-messages` judges what your branch adds.** It resolves the range
   against `origin/develop` or `origin/main`, so it reports on your commits and not
   on everybody else's.
-- **CI runs on pull requests, and on pushes to `main` and `develop`.** Feature
-  branches are covered through their pull request.
+- **CI runs only on pull requests into `main`**, which is the release from
+  `develop`. A feature branch into `develop` is covered by the `pre-push` hook and
+  the review.
 - **Merging keeps the merge commit.** `Merge` subjects are exempt from the commit
   grammar, deliberately: refusing a merge message would fail _after_ the merge, with
   a full index and no clean way back.
@@ -91,6 +96,7 @@ Sometimes two people genuinely need the same branch. Then:
 ## The one deliberate exception
 
 In the last 72 hours before a deadline, working-but-red beats blocked-and-clean.
-`git push --no-verify` skips the local gate and CI still runs. This is agreed out
+`git push --no-verify` skips the local gate, and CI still runs on the release
+into `main`. This is agreed out
 loud, in advance, so that nobody has to ask permission at the worst moment. See
 [toolchain.md](toolchain.md).
