@@ -10,6 +10,22 @@ body:
       placeholder: Set up the staging environment on the VPS.
     validations:
       required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+      description: The one person responsible for getting this done. Also assign them on the issue.
+      placeholder: "@username"
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      description: The date this has to be done. Also set it as Target Date on the board.
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
   - type: textarea
     id: steps
     attributes:
