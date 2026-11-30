@@ -46,6 +46,12 @@ Open every pull request into `develop` with
 so the checklist is always there. An agent that opens one fills in **AI usage**
 itself: the tool, and what it did in this pull request.
 
+CaspervGameren is requested as reviewer by default
+([.github/CODEOWNERS](.github/CODEOWNERS)), and a pull request into `develop`
+needs at least one approval before it can merge. CI runs only on the release
+pull request from `develop` into `main`; into `develop`, the `pre-push` hook
+runs `composer verify`.
+
 ## Never suppress a gate
 
 When a gate fails, the fix is the code or the rule. Never a `@phpstan-ignore`, a
