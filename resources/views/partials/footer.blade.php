@@ -11,7 +11,7 @@
             <div class="site-footer__brand">
                 <x-logo class="logo--flush" theme="dark" />
                 <p class="site-footer__tagline">
-                    Together we keep rivers and oceans clean. Donate, join an event or follow the impact of your contribution.
+                    Help keep rivers and oceans clean: donate, join a cleanup or start one yourself.
                 </p>
             </div>
 
