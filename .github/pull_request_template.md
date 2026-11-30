@@ -2,7 +2,9 @@
 
 <!-- One or two sentences. The base branch is develop, never main. -->
 
-Closes #
+Issue: #
+
+<!-- Also link the issue by hand: in the sidebar of this pull request, under Development. `Closes #` does not link a pull request into develop. -->
 
 ## How to test it
 
