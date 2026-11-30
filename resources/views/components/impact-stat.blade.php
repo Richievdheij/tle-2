@@ -1,7 +1,7 @@
 {{--
     Impact stat: overline, a large figure, what it means and its source. Always give the unit, source and reference date.
 
-    <x-impact-stat :overline="__('Your impact')" value="128 kg" :description="__('…')" :source="__('Source: The Ocean Cleanup - reference date 1 Nov 2026')" />
+    <x-impact-stat overline="Your impact" value="128 kg" description="…" source="Source: The Ocean Cleanup - reference date 1 Nov 2026" />
 
     Props: value (required), theme: light|dark, overline, description, source, tag: div|li.
 --}}

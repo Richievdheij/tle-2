@@ -13,20 +13,20 @@
 ])
 
 @php
-    $note = $note === false ? __('Only you as the host can see this page.') : $note;
+    $note = $note === false ? 'Only you as the host can see this page.' : $note;
 @endphp
 
-<div {{ $attributes->class('host-bar') }} role="region" aria-label="{{ $title ?? __('You are managing this event') }}">
+<div {{ $attributes->class('host-bar') }} role="region" aria-label="{{ $title ?? 'You are managing this event' }}">
     <div class="container host-bar__inner">
         <p class="host-bar__notification">
-            <strong class="host-bar__title">{{ $title ?? __('You are managing this event') }}</strong>
+            <strong class="host-bar__title">{{ $title ?? 'You are managing this event' }}</strong>
             @if ($note)
                 <span class="host-bar__note">{{ $note }}</span>
             @endif
         </p>
 
         @if ($href)
-            <x-footer-link class="host-bar__link" :href="$href">{{ $link ?? __('View public page') }}</x-footer-link>
+            <x-footer-link class="host-bar__link" :href="$href">{{ $link ?? 'View public page' }}</x-footer-link>
         @endif
     </div>
 </div>

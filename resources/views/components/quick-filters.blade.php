@@ -1,9 +1,9 @@
 {{--
     Quick filters: a row of filter chips above a table, with "Clear filters" when a non-first filter is active.
 
-    <x-quick-filters :label="__('Filter participants')" :clear-href="$baseUrl" :filters="[
-        ['label' => __('All'), 'count' => 46, 'href' => $baseUrl, 'active' => $status === null],
-        ['label' => __('Present'), 'count' => 38, 'href' => $baseUrl.'?status=present', 'active' => $status === 'present'],
+    <x-quick-filters label="Filter participants" :clear-href="$baseUrl" :filters="[
+        ['label' => 'All', 'count' => 46, 'href' => $baseUrl, 'active' => $status === null],
+        ['label' => 'Present', 'count' => 38, 'href' => $baseUrl.'?status=present', 'active' => $status === 'present'],
     ]" />
 
     Props: filters (required; list of ['label', 'count', 'href', 'active'], first is "All"), label (required; group name), clearHref (null hides the link).
@@ -33,6 +33,6 @@
     </ul>
 
     @if ($isFiltered && $clearHref)
-        <a class="quick-filters__clear" href="{{ $clearHref }}">{{ __('Clear filters') }}</a>
+        <a class="quick-filters__clear" href="{{ $clearHref }}">Clear filters</a>
     @endif
 </nav>

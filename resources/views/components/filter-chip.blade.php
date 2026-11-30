@@ -1,7 +1,7 @@
 {{--
     Filter chip: a link with href (active gets aria-current), otherwise a toggle <button> with aria-pressed.
 
-    <x-filter-chip :href="$url" count="38" active>{{ __('Present') }}</x-filter-chip>
+    <x-filter-chip :href="$url" count="38" active>Present</x-filter-chip>
 
     Props: href, count (null hides it), active, type: button|submit.
 --}}

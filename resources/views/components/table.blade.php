@@ -1,11 +1,11 @@
 {{--
     Table: a real <table> that scrolls sideways on narrow screens. Parts: <x-table.row>, <x-table.cell>, <x-table.column-header>, <x-table.date-cell>, <x-host-row>.
 
-    <x-table :caption="__('Upcoming events')">
+    <x-table caption="Upcoming events">
         <x-slot:head>
             <x-table.row header>
-                <x-table.column-header>{{ __('Event') }}</x-table.column-header>
-                <x-table.column-header width="13.75rem" sorting="ascending" :href="…">{{ __('Date') }}</x-table.column-header>
+                <x-table.column-header>Event</x-table.column-header>
+                <x-table.column-header width="13.75rem" sorting="ascending" :href="…">Date</x-table.column-header>
             </x-table.row>
         </x-slot:head>
         <x-table.row>

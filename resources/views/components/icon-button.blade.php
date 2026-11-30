@@ -1,8 +1,8 @@
 {{--
     Icon button: one icon with a tooltip; the label is also its aria-label. Renders <a> with href, <button> otherwise.
 
-    <x-icon-button icon="edit" :label="__('Edit')" />
-    <x-icon-button icon="trash" variant="danger" :label="__('Delete')" command="show-modal" commandfor="delete-event" />
+    <x-icon-button icon="edit" label="Edit" />
+    <x-icon-button icon="trash" variant="danger" label="Delete" command="show-modal" commandfor="delete-event" />
 
     Props: icon (required), label (required), variant: ghost|secondary|danger, disabled, href, type: button|submit|reset, tooltip (default true).
 --}}

@@ -1,11 +1,11 @@
 {{--
     Modal: a native <dialog> for confirming an irreversible action. Open/close with invoker commands; resources/js/app.js adds a fallback and backdrop click.
 
-    <x-button command="show-modal" commandfor="delete-event">{{ __('Delete') }}</x-button>
-    <x-modal name="delete-event" :title="__('Delete event?')" :text="__('This cannot be undone.')">
+    <x-button command="show-modal" commandfor="delete-event">Delete</x-button>
+    <x-modal name="delete-event" title="Delete event?" text="This cannot be undone.">
         <x-slot:actions>
-            <x-button variant="secondary" command="close" commandfor="delete-event">{{ __('Cancel') }}</x-button>
-            <x-button variant="danger" icon="trash" type="submit" form="delete-event-form">{{ __('Delete') }}</x-button>
+            <x-button variant="secondary" command="close" commandfor="delete-event">Cancel</x-button>
+            <x-button variant="danger" icon="trash" type="submit" form="delete-event-form">Delete</x-button>
         </x-slot:actions>
     </x-modal>
 

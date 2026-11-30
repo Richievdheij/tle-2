@@ -1,7 +1,7 @@
 {{--
     Segment: one view in an <x-segmented-control>. A link with href (selected gets aria-current), otherwise a toggle <button>.
 
-    <x-segmented-control.segment :href="$url" count="46" selected>{{ __('Participants') }}</x-segmented-control.segment>
+    <x-segmented-control.segment :href="$url" count="46" selected>Participants</x-segmented-control.segment>
 
     Props: href, count (null hides the badge), selected.
 --}}

@@ -52,9 +52,10 @@ never a path-based one.
 ## Locale
 
 The platform is English only, in `Europe/Amsterdam`. User-facing text is
-written in English and goes through `__('…')`, so a translation can be added
-later (`php artisan lang:publish` plus a `lang/<locale>.json`) without touching
-a template.
+written in English, directly in the template: `<h1>Dashboard</h1>`, not
+`{{ __('Dashboard') }}`. There is no translation layer. The one exception is
+Laravel's own message keys (`__($status)` for password resets,
+`__('auth.throttle')`), which only resolve through `__()`.
 
 ## More
 

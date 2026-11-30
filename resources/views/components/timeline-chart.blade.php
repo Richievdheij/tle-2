@@ -1,10 +1,10 @@
 {{--
     Timeline chart: per-day bars or lines, switched with CSS-only radio toggles; period buttons are links. Includes an sr-only data table.
 
-    <x-timeline-chart :period="__('Week 45 · 2–8 November 2026')" :days="[
+    <x-timeline-chart period="Week 45 · 2–8 November 2026" :days="[
         ['weekday' => 'Mon', 'date' => '2 Nov', 'values' => ['registrations' => 6, 'cancellations' => 0, 'donations' => 0]],
         ['weekday' => 'Sat', 'date' => '7 Nov', 'highlight' => true, 'values' => […]],
-    ]" :periods="[['label' => __('Week'), 'href' => …, 'active' => true]]" />
+    ]" :periods="[['label' => 'Week', 'href' => …, 'active' => true]]" />
 
     Props: days (required; weekday, date, values, highlight), type: bars|lines, series (key, label, tone: primary|strong|accent; bottom first), title (default "Timeline"), period, periods (label, href, active; omit to hide), id (needed for two charts on a page).
 --}}
@@ -20,11 +20,11 @@
 
 @php
     $id ??= 'timeline-chart';
-    $title ??= __('Timeline');
+    $title ??= 'Timeline';
     $series ??= [
-        ['key' => 'registrations', 'label' => __('Registrations'), 'tone' => 'primary'],
-        ['key' => 'cancellations', 'label' => __('Cancellations'), 'tone' => 'strong'],
-        ['key' => 'donations', 'label' => __('Donations'), 'tone' => 'accent'],
+        ['key' => 'registrations', 'label' => 'Registrations', 'tone' => 'primary'],
+        ['key' => 'cancellations', 'label' => 'Cancellations', 'tone' => 'strong'],
+        ['key' => 'donations', 'label' => 'Donations', 'tone' => 'accent'],
     ];
     $tones = [
         'primary' => 'var(--color-bg-primary)',
@@ -61,7 +61,7 @@
 
         <div class="timeline-chart__switches">
             @if ($periods)
-                <nav aria-label="{{ __('Period') }}">
+                <nav aria-label="Period">
                     <ul class="timeline-chart__segments" role="list">
                         @foreach ($periods as $option)
                             <li>
@@ -77,8 +77,8 @@
             @endif
 
             <fieldset class="timeline-chart__types">
-                <legend class="sr-only">{{ __('Chart type') }}</legend>
-                @foreach (['bars' => ['chart-bars', __('Bars')], 'lines' => ['chart-line', __('Lines')]] as $option => [$icon, $label])
+                <legend class="sr-only">Chart type</legend>
+                @foreach (['bars' => ['chart-bars', 'Bars'], 'lines' => ['chart-line', 'Lines']] as $option => [$icon, $label])
                     <input
                         class="timeline-chart__type-input"
                         id="{{ $id }}-{{ $option }}"
@@ -152,7 +152,7 @@
         @foreach ($days as $day)
             <li @class(['timeline-chart__day', 'is-highlighted' => $day['highlight'] ?? false])>
                 <span class="timeline-chart__weekday">
-                    {{ ($day['highlight'] ?? false) ? __(':weekday, event', ['weekday' => $day['weekday']]) : $day['weekday'] }}
+                    {{ ($day['highlight'] ?? false) ? $day['weekday'].', event' : $day['weekday'] }}
                 </span>
                 <span class="timeline-chart__date">{{ $day['date'] }}</span>
             </li>
@@ -164,7 +164,7 @@
         <caption>{{ $title }}@if ($period), {{ $period }}@endif</caption>
         <thead>
             <tr>
-                <th scope="col">{{ __('Day') }}</th>
+                <th scope="col">Day</th>
                 @foreach ($series as $s)
                     <th scope="col">{{ $s['label'] }}</th>
                 @endforeach
@@ -174,7 +174,7 @@
             @foreach ($days as $day)
                 <tr>
                     <th scope="row">
-                        {{ $day['weekday'] }} {{ $day['date'] }}@if ($day['highlight'] ?? false) ({{ __('event day') }})@endif
+                        {{ $day['weekday'] }} {{ $day['date'] }}@if ($day['highlight'] ?? false) (event day)@endif
                     </th>
                     @foreach ($series as $s)
                         <td>{{ $day['values'][$s['key']] ?? 0 }}</td>

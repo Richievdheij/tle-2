@@ -20,7 +20,7 @@ it('shows a signed-in user the user menu with their profile and log out', functi
     $user = User::factory()->create(['name' => 'Ada Lovelace', 'email' => 'ada@example.com']);
 
     actingAs($user)->get('/dashboard')
-        ->assertSee("You're logged in!")
+        ->assertSee("You're logged in!", false)
         ->assertSee('Account menu')
         ->assertSee('Ada Lovelace')
         ->assertSee('ada@example.com')

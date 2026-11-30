@@ -1,7 +1,7 @@
 {{--
     Icon: a line icon in currentColor. Decorative unless you pass label (needed when no text sits next to it).
 
-    <x-icon name="search" size="24" :label="__('Search')" />
+    <x-icon name="search" size="24" label="Search" />
 
     Props: name (required): arrow-right|arrow-left|check|close|download|search|chevron-down|user|log-out|calendar|map-pin|menu|spinner|share|clock|edit|trash|plus|more|mail|filter|sort|arrow-up|arrow-down|chart-bars|chart-line, size: 16|24, label.
 --}}

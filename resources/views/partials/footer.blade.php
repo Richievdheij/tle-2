@@ -11,17 +11,17 @@
             <div class="site-footer__brand">
                 <x-logo class="logo--flush" theme="dark" />
                 <p class="site-footer__tagline">
-                    {{ __('Together we keep rivers and oceans clean. Donate, join an event or follow the impact of your contribution.') }}
+                    Together we keep rivers and oceans clean. Donate, join an event or follow the impact of your contribution.
                 </p>
             </div>
 
-            <nav class="site-footer__columns" aria-label="{{ __('Footer navigation') }}">
+            <nav class="site-footer__columns" aria-label="Footer navigation">
                 @foreach (config('navigation.footer', []) as $heading => $items)
                     <div class="site-footer__column">
-                        <h2 class="site-footer__heading">{{ __($heading) }}</h2>
+                        <h2 class="site-footer__heading">{{ $heading }}</h2>
                         <ul class="site-footer__links" role="list">
                             @foreach (array_filter($items, $visible) as $item)
-                                <li><x-footer-link :href="$href($item)">{{ __($item['label']) }}</x-footer-link></li>
+                                <li><x-footer-link :href="$href($item)">{{ $item['label'] }}</x-footer-link></li>
                             @endforeach
                         </ul>
                     </div>
@@ -31,12 +31,12 @@
 
         <div class="site-footer__bottom">
             <p class="site-footer__copyright">
-                © {{ now()->year }} {{ config('app.name') }}. {{ __('All rights reserved.') }}
+                © {{ now()->year }} {{ config('app.name') }}. All rights reserved.
             </p>
 
             <ul class="site-footer__legal" role="list">
                 @foreach (config('navigation.legal', []) as $item)
-                    <li><x-footer-link tone="small" :href="$href($item)">{{ __($item['label']) }}</x-footer-link></li>
+                    <li><x-footer-link tone="small" :href="$href($item)">{{ $item['label'] }}</x-footer-link></li>
                 @endforeach
             </ul>
         </div>

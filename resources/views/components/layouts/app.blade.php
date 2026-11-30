@@ -1,5 +1,5 @@
 {{--
-    Page shell: <x-layouts.app :title="__('Profile')">…</x-layouts.app>.
+    Page shell: <x-layouts.app title="Profile">…</x-layouts.app>.
     Props: title (prepended to the app name in <title>). Optional $header slot renders a band above the content.
 --}}
 @props(['title' => null])
@@ -12,7 +12,7 @@
 
     <body>
         {{-- First focusable element, so keyboard users can skip the navigation. --}}
-        <a class="skip-link" href="#main">{{ __('Skip to content') }}</a>
+        <a class="skip-link" href="#main">Skip to content</a>
 
         <div class="site">
             {{-- Header and content fill at least one screen; the footer starts below it. --}}

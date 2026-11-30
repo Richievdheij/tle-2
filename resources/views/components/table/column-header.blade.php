@@ -1,7 +1,7 @@
 {{--
     Column header: a <th>, optionally a sort link. Sorting is server-side: href is the URL of the next order (none → ascending → descending → none).
 
-    <x-table.column-header sorting="ascending" :href="route('events.index', ['sort' => 'date', 'direction' => 'desc'])">{{ __('Date') }}</x-table.column-header>
+    <x-table.column-header sorting="ascending" :href="route('events.index', ['sort' => 'date', 'direction' => 'desc'])">Date</x-table.column-header>
 
     Props: sorting: none|ascending|descending, href (absent = not sortable), width.
 --}}

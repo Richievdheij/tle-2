@@ -3,7 +3,7 @@
 
     <x-table.cell type="two-line" text="Sat 31 October 2026" subtext="10:12" />
     <x-table.cell type="person" :text="$user->name" :subtext="$user->email" />
-    <x-table.cell type="tag"><x-tag tone="success">{{ __('Present') }}</x-tag></x-table.cell>
+    <x-table.cell type="tag"><x-tag tone="success">Present</x-tag></x-table.cell>
 
     Props: type: text|header|two-line|data|tag|action|capacity|event|menu|select|person|export, text, subtext, width (CSS length; leave one column without), avatar (person photo URL), align: start|center|end.
 --}}

@@ -1,7 +1,7 @@
 {{--
     Action card: an icon, a title, one line of explanation and an arrow link to the action.
 
-    <x-action-card icon="edit" :title="__('Edit event')" :description="__('…')" :href="route('events.edit', $event)" :link="__('Edit')" />
+    <x-action-card icon="edit" title="Edit event" description="…" :href="route('events.edit', $event)" link="Edit" />
 
     Props: title (required), href (required), icon (default edit), description, link (label; defaults to title), level (heading level, default 3).
 --}}

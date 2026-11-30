@@ -12,9 +12,9 @@
 
 <div {{ $attributes->class(['participants', 'participants--full' => $full]) }}>
     <p class="participants__count">
-        {{ is_int($count) ? trans_choice(':count participant|:count participants', $count) : $count }}
+        {{ is_int($count) ? $count.' '.($count === 1 ? 'participant' : 'participants') : $count }}
     </p>
     <p class="participants__status">
-        {{ $full ? __('Full, registration closed') : __('Registration open') }}
+        {{ $full ? 'Full, registration closed' : 'Registration open' }}
     </p>
 </div>

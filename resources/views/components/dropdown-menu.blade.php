@@ -2,8 +2,8 @@
     Dropdown menu panel: signed-in user, menu items and a footer. Only the panel; the opener lives elsewhere (see <x-user-menu>).
 
     <x-dropdown-menu :name="$user->name" :email="$user->email">
-        <x-menu-item :href="route('profile.edit')" icon="user">{{ __('My profile') }}</x-menu-item>
-        <x-slot:footer><x-menu-item tone="danger" icon="log-out" type="submit">{{ __('Log out') }}</x-menu-item></x-slot:footer>
+        <x-menu-item :href="route('profile.edit')" icon="user">My profile</x-menu-item>
+        <x-slot:footer><x-menu-item tone="danger" icon="log-out" type="submit">Log out</x-menu-item></x-slot:footer>
     </x-dropdown-menu>
 
     Props: name, email (omit both to drop the header), $footer slot.

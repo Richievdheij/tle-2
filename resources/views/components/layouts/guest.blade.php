@@ -1,5 +1,5 @@
 {{--
-    Signed-out shell (login, register, password reset): <x-layouts.guest :title="__('Log in')">…</x-layouts.guest>.
+    Signed-out shell (login, register, password reset): <x-layouts.guest title="Log in">…</x-layouts.guest>.
     Props: title (used in <title> and as the card's <h1>).
 --}}
 @props(['title' => null])
@@ -11,7 +11,7 @@
     </head>
 
     <body>
-        <a class="skip-link" href="#main">{{ __('Skip to content') }}</a>
+        <a class="skip-link" href="#main">Skip to content</a>
 
         <div class="guest">
             <x-logo />

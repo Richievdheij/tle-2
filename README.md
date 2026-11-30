@@ -180,9 +180,9 @@ issues, pull requests) staat in de [wiki](https://github.com/Richievdheij/tle-2/
 2. Maak de view `about.blade.php` in `resources/views/` en zet hem in de layout:
 
    ```blade
-   <x-layouts.app :title="__('About us')">
-       <h1>{{ __('About us') }}</h1>
-       <x-button href="{{ route('home') }}">{{ __('Back home') }}</x-button>
+   <x-layouts.app title="About us">
+       <h1>About us</h1>
+       <x-button href="{{ route('home') }}">Back home</x-button>
    </x-layouts.app>
    ```
 

@@ -1,9 +1,9 @@
 {{--
     Button: renders <a> with href, <button> otherwise. A link navigates, a button acts.
 
-    <x-button variant="accent" arrow>{{ __('Donate now') }}</x-button>
-    <x-button variant="danger" icon="trash" type="submit">{{ __('Delete') }}</x-button>
-    <x-button :href="route('home')">{{ __('Back') }}</x-button>
+    <x-button variant="accent" arrow>Donate now</x-button>
+    <x-button variant="danger" icon="trash" type="submit">Delete</x-button>
+    <x-button :href="route('home')">Back</x-button>
 
     Props: variant: primary|accent|secondary|danger|ghost|link, href, type: button|submit|reset, icon, iconPosition: end|start, arrow, loading, disabled, block.
     One accent button per screen. Other attributes (form, command, commandfor, aria-*) land on the element.

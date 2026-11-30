@@ -1,7 +1,7 @@
 {{--
     Host row: a table row with a selection checkbox in front. Use inside <x-table> instead of <x-table.row>.
 
-    <x-host-row :value="$participant->id" :label="__('Select :name', ['name' => $participant->name])">
+    <x-host-row :value="$participant->id" label="Select {{ $participant->name }}">
         <x-table.cell type="person" :text="$participant->name" :subtext="$participant->email" />
     </x-host-row>
 

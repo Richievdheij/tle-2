@@ -1,6 +1,6 @@
-<x-layouts.guest :title="__('Confirm Password')">
+<x-layouts.guest title="Confirm Password">
     <p class="card__intro">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+        This is a secure area of the application. Please confirm your password before continuing.
     </p>
 
     <form class="form" method="POST" action="{{ route('password.confirm') }}">
@@ -9,7 +9,7 @@
         <x-field
             name="password"
             type="password"
-            :label="__('Password')"
+            label="Password"
             required
             autofocus
             autocomplete="current-password"
@@ -17,7 +17,7 @@
 
         <div class="form__actions">
             <x-button variant="primary" type="submit">
-                {{ __('Confirm') }}
+                Confirm
             </x-button>
         </div>
     </form>

@@ -1,7 +1,7 @@
 {{--
     Event card: photo, tag, title, date, location and a "View event" cue. The whole card is one link (the title).
 
-    <x-event-card :href="route('events.show', $event)" :title="$event->title" :date="$date" :location="$event->location" :image="$event->photo_url" :alt="$event->photo_alt" :tag="__('Cleanup')" />
+    <x-event-card :href="route('events.show', $event)" :title="$event->title" :date="$date" :location="$event->location" :image="$event->photo_url" :alt="$event->photo_alt" tag="Cleanup" />
 
     Props: title (required), href (required), date, location, image, alt (required with image), tag, tagTone (default info), linkLabel, level (default 3).
 --}}
@@ -56,7 +56,7 @@
 
         <span class="event-card__cta" aria-hidden="true">
             <span class="event-card__circle"><x-icon name="arrow-right" /></span>
-            <span class="event-card__cta-label">{{ $linkLabel ?? __('View event') }}</span>
+            <span class="event-card__cta-label">{{ $linkLabel ?? 'View event' }}</span>
         </span>
     </div>
 </article>

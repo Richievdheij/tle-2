@@ -1,7 +1,7 @@
 {{-- Site navbar; below 768px everything moves into the hamburger menu. Links come from config/navigation.php. --}}
 @php
     $link = static fn (array $item): array => [
-        'label' => __($item['label']),
+        'label' => $item['label'],
         'href' => Route::has($item['route']) ? route($item['route']) : null,
         'active' => request()->routeIs($item['active'] ?? $item['route']),
         'icon' => $item['icon'] ?? null,
@@ -18,7 +18,7 @@
         <div class="navbar__start">
             <x-logo class="navbar__logo" />
 
-            <nav class="navbar__menu" aria-label="{{ __('Main navigation') }}">
+            <nav class="navbar__menu" aria-label="Main navigation">
                 <ul class="navbar__links" role="list">
                     @foreach ($mainLinks as $item)
                         <li>
@@ -48,12 +48,12 @@
                         <x-slot:footer>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <x-menu-item tone="danger" icon="log-out" type="submit">{{ __('Log out') }}</x-menu-item>
+                                <x-menu-item tone="danger" icon="log-out" type="submit">Log out</x-menu-item>
                             </form>
                         </x-slot:footer>
                     </x-user-menu>
                 @else
-                    <x-button variant="primary" :href="route('login')">{{ __('Log in') }}</x-button>
+                    <x-button variant="primary" :href="route('login')">Log in</x-button>
                 @endif
             </div>
 
@@ -62,14 +62,14 @@
                 <summary class="mobile-menu__toggle">
                     <x-icon class="mobile-menu__open" name="menu" />
                     <x-icon class="mobile-menu__close" name="close" />
-                    <span class="sr-only">{{ __('Menu') }}</span>
+                    <span class="sr-only">Menu</span>
                 </summary>
 
                 <div class="mobile-menu__panel">
                     <div class="container mobile-menu__body">
                         <x-search-bar id="mobile-search" :action="$searchAction" open />
 
-                        <nav aria-label="{{ __('Main navigation') }}">
+                        <nav aria-label="Main navigation">
                             <ul class="mobile-menu__list" role="list">
                                 @foreach ($mainLinks as $item)
                                     <li>
@@ -109,12 +109,12 @@
                                 <li>
                                     <form method="POST" action="{{ route('logout') }}">
                                         @csrf
-                                        <x-menu-item tone="danger" icon="log-out" type="submit">{{ __('Log out') }}</x-menu-item>
+                                        <x-menu-item tone="danger" icon="log-out" type="submit">Log out</x-menu-item>
                                     </form>
                                 </li>
                             </ul>
                         @else
-                            <x-button variant="primary" :href="route('login')" block>{{ __('Log in') }}</x-button>
+                            <x-button variant="primary" :href="route('login')" block>Log in</x-button>
                         @endif
                     </div>
                 </div>

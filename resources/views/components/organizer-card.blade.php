@@ -1,7 +1,7 @@
 {{--
     Organizer card: "Organized by", the organizer with one fact, and the faces of who joined.
 
-    <x-organizer-card name="Lisa de Vries" :fact="__('Has organized :count events', ['count' => 4])" :participants="['Max Kok', 'Sanne Bos']" :total="38" />
+    <x-organizer-card name="Lisa de Vries" fact="Has organized 4 events" :participants="['Max Kok', 'Sanne Bos']" :total="38" />
 
     Props: name (required), fact, participants (up to three names shown; empty hides the row), participantsText (default "joined"), total (extra faces become "+N").
 --}}
@@ -20,7 +20,7 @@
 @endphp
 
 <div {{ $attributes->class('organizer-card') }}>
-    <p class="organizer-card__label">{{ __('Organized by') }}</p>
+    <p class="organizer-card__label">Organized by</p>
 
     <div class="organizer-card__organizer">
         <x-avatar :name="$name" size="md" tone="primary" />
@@ -48,7 +48,7 @@
                     </span>
                 @endif
             </span>
-            <span class="organizer-card__joined">{{ $participantsText ?? __('joined') }}</span>
+            <span class="organizer-card__joined">{{ $participantsText ?? 'joined' }}</span>
         </div>
     @endif
 </div>

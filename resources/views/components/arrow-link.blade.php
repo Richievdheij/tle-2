@@ -1,7 +1,7 @@
 {{--
     Arrow link: a text link with a cyan arrow circle. Always navigates; for an action use <x-button>.
 
-    <x-arrow-link :href="route('projects.index')">{{ __('View all projects') }}</x-arrow-link>
+    <x-arrow-link :href="route('projects.index')">View all projects</x-arrow-link>
 
     Props: href (without it renders a non-clickable placeholder).
 --}}

@@ -1,7 +1,7 @@
 {{--
     Tag: a status label on a light tint with a coloured bar.
 
-    <x-tag tone="success" icon="check">{{ __('Active') }}</x-tag>
+    <x-tag tone="success" icon="check">Active</x-tag>
 
     Props: tone: neutral|info|success|warning|error|accent, icon.
 --}}

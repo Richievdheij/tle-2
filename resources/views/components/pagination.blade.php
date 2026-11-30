@@ -20,11 +20,7 @@
         $current = $paginator->currentPage();
         $last = $paginator->lastPage();
         $pageUrl = fn (int $page): string => $paginator->url($page);
-        $summary ??= __(':from–:to of :total', [
-            'from' => $paginator->firstItem() ?? 0,
-            'to' => $paginator->lastItem() ?? 0,
-            'total' => $paginator->total(),
-        ]);
+        $summary ??= ($paginator->firstItem() ?? 0).'–'.($paginator->lastItem() ?? 0).' of '.$paginator->total();
     } else {
         $pageUrl = fn (int $page): ?string => $url !== null ? str_replace(':page', (string) $page, $url) : null;
     }
@@ -44,16 +40,16 @@
         <p class="pagination__summary">{{ $summary }}</p>
     @endif
 
-    <nav class="pagination__pages" aria-label="{{ __('Page navigation') }}">
+    <nav class="pagination__pages" aria-label="Page navigation">
         @if ($current > 1 && $pageUrl($current - 1))
             <a class="pagination__step" href="{{ $pageUrl($current - 1) }}" rel="prev">
                 <x-icon name="arrow-left" />
-                <span>{{ __('Previous') }}</span>
+                <span>Previous</span>
             </a>
         @else
             <span class="pagination__step" aria-disabled="true">
                 <x-icon name="arrow-left" />
-                <span>{{ __('Previous') }}</span>
+                <span>Previous</span>
             </span>
         @endif
 
@@ -65,11 +61,11 @@
                 <li>
                     @if ($page === $current)
                         <a class="pagination__page is-current" @if ($pageUrl($page)) href="{{ $pageUrl($page) }}" @endif aria-current="page">
-                            <span class="sr-only">{{ __('Page') }}</span> {{ $page }}
+                            <span class="sr-only">Page</span> {{ $page }}
                         </a>
                     @else
                         <a class="pagination__page" @if ($pageUrl($page)) href="{{ $pageUrl($page) }}" @endif>
-                            <span class="sr-only">{{ __('Page') }}</span> {{ $page }}
+                            <span class="sr-only">Page</span> {{ $page }}
                         </a>
                     @endif
                 </li>
@@ -78,12 +74,12 @@
 
         @if ($current < $last && $pageUrl($current + 1))
             <a class="pagination__step" href="{{ $pageUrl($current + 1) }}" rel="next">
-                <span>{{ __('Next') }}</span>
+                <span>Next</span>
                 <x-icon name="arrow-right" />
             </a>
         @else
             <span class="pagination__step" aria-disabled="true">
-                <span>{{ __('Next') }}</span>
+                <span>Next</span>
                 <x-icon name="arrow-right" />
             </span>
         @endif

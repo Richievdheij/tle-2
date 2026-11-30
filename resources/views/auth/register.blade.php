@@ -1,10 +1,10 @@
-<x-layouts.guest :title="__('Register')">
+<x-layouts.guest title="Register">
     <form class="form" method="POST" action="{{ route('register') }}">
         @csrf
 
         <x-field
             name="name"
-            :label="__('Name')"
+            label="Name"
             required
             autofocus
             autocomplete="name"
@@ -13,7 +13,7 @@
         <x-field
             name="email"
             type="email"
-            :label="__('Email')"
+            label="Email"
             required
             autocomplete="username"
         />
@@ -21,7 +21,7 @@
         <x-field
             name="password"
             type="password"
-            :label="__('Password')"
+            label="Password"
             required
             autocomplete="new-password"
         />
@@ -29,18 +29,18 @@
         <x-field
             name="password_confirmation"
             type="password"
-            :label="__('Confirm Password')"
+            label="Confirm Password"
             required
             autocomplete="new-password"
         />
 
         <div class="form__actions">
             <a href="{{ route('login') }}">
-                {{ __('Already registered?') }}
+                Already registered?
             </a>
 
             <x-button variant="primary" type="submit">
-                {{ __('Register') }}
+                Register
             </x-button>
         </div>
     </form>
