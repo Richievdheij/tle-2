@@ -12,12 +12,6 @@ Closes #
 2. Open the site (`composer site:status` shows the URL) and …
 3.
 
-## How it was tested
-
-```shell
-composer verify
-```
-
 ## Screenshots
 
 | Before | After |
@@ -26,11 +20,19 @@ composer verify
 
 ## Checklist
 
+<!-- The Definition of Done: https://github.com/Richievdheij/tle-2/wiki/Werkwijze#definition-of-done -->
+
 - [ ] Acceptance criteria of the issue are met
-- [ ] Steps for the tester are filled in
-- [ ] `composer verify` passes
-- [ ] Visible text is in English and goes through `__('…')`
-- [ ] No passwords, keys or personal data in code or commits
-- [ ] Docs, README or `docs/erd.md` updated where needed
+- [ ] Works on desktop and mobile
+- [ ] No `dd()`, `dump()`, `console.log` or commented-out code left
+- [ ] No passwords, keys or personal data in the code
+- [ ] Docs and/or README updated where needed
 
 <!-- Merge only after the issue is on Approved, then move the issue to Done on the board: a merge into develop does not close it. -->
+
+## AI usage
+
+<!-- Filled in by you, or by the AI tool itself when it opens the pull request. No AI used? Write "None". -->
+
+- **Tool:**
+- **Used for:**

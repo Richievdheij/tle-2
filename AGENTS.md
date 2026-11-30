@@ -38,6 +38,13 @@ revert. This is the recommended form, not a gate: the commit-msg hook and
 `composer commit-messages` warn about a message written another way and still accept
 it. A commit is never blocked over its wording.
 
+## Pull requests
+
+Open every pull request into `develop` with
+[.github/pull_request_template.md](.github/pull_request_template.md) as its body,
+so the checklist is always there. An agent that opens one fills in **AI usage**
+itself: the tool, and what it did in this pull request.
+
 ## Never suppress a gate
 
 When a gate fails, the fix is the code or the rule. Never a `@phpstan-ignore`, a
