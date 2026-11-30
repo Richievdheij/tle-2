@@ -32,7 +32,7 @@ git push -u origin feature/12
 ```
 
 CaspervGameren is asked to review every pull request by default, and a pull
-request into `develop` merges only after at least one teammate approved it. When
+request into `develop` merges only after two teammates approved it. When
 it is reviewed and tested, merge it into `develop`. On the project board that is
 the moment the issue is on _Approved_; the
 [wiki](https://github.com/Richievdheij/tle-2/wiki/Werkwijze) has the full flow.
