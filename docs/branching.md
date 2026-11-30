@@ -5,18 +5,18 @@ it. That is the whole rule; the rest of this page is why, and how.
 
 ## The three kinds of branch
 
-| Branch           | What it means                                         | Who writes to it              |
-| ---------------- | ----------------------------------------------------- | ----------------------------- |
-| `main`           | Always deployable. The last thing that was released.  | Nobody directly — only merges |
-| `develop`        | Where finished work is integrated and tested together | Merges from feature branches  |
-| `feature/<name>` | One piece of work, start to finish                    | One person                    |
+| Branch            | What it means                                         | Who writes to it              |
+| ----------------- | ----------------------------------------------------- | ----------------------------- |
+| `main`            | Always deployable. The last thing that was released.  | Nobody directly — only merges |
+| `develop`         | Where finished work is integrated and tested together | Merges from feature branches  |
+| `feature/<issue>` | One piece of work, start to finish                    | One person                    |
 
 Two more, used only when they are needed:
 
-| Branch          | For                                                          |
-| --------------- | ------------------------------------------------------------ |
-| `fix/<name>`    | A defect, cut from `develop` like any other work             |
-| `hotfix/<name>` | A production emergency, cut from `main` and merged into BOTH |
+| Branch           | For                                                          |
+| ---------------- | ------------------------------------------------------------ |
+| `fix/<issue>`    | A defect, cut from `develop` like any other work             |
+| `hotfix/<issue>` | A production emergency, cut from `main` and merged into BOTH |
 
 ## The normal day
 
@@ -24,10 +24,10 @@ Two more, used only when they are needed:
 git switch develop
 git pull
 
-git switch -c feature/example-list      # one branch, one piece of work
+git switch -c feature/12                # one issue, one branch
 # ... work, committing as you go ...
 composer verify                         # about five seconds
-git push -u origin feature/example-list
+git push -u origin feature/12
 # open a pull request into develop
 ```
 
@@ -51,13 +51,13 @@ Three reasons, and none of them is ceremony:
 
 ## Naming
 
-`type/short-description`, lower case, hyphens, no spaces — the same vocabulary as
-the commit grammar:
+`type/issue-number`: the type, a slash and the number of the issue on the board,
+without the `#`. Every branch belongs to one issue, so the name says which one:
 
 ```
-feature/example-list
-fix/vite-manifest-missing
-hotfix/session-driver
+feature/12
+fix/27
+hotfix/31
 ```
 
 Keep a branch small enough that it merges within a few days. A branch that lives

@@ -27,8 +27,9 @@ count is not evidence.
 
 ## Branching
 
-Nobody commits to `main`. Work on `develop`, or on a `feature/<name>` branch cut
-from it. See [docs/branching.md](docs/branching.md).
+Nobody commits to `main`. Work on `develop`, or on a branch cut from it and named
+after its issue number: `feature/12` for issue #12, `fix/27` for a defect. See
+[docs/branching.md](docs/branching.md).
 
 ## Commit grammar
 
