@@ -1,4 +1,4 @@
-{{-- The questions sent through the contact form. US-31 (#35). --}}
+{{-- The questions sent through the contact form, newest first. --}}
 <x-layouts.app title="Questions">
     <x-slot:header>
         <h1>Questions</h1>

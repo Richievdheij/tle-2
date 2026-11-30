@@ -1,4 +1,4 @@
-{{-- The home page of the admin area. US-32 (#36). --}}
+{{-- The home page of the admin area. --}}
 <x-layouts.app title="Admin">
     <x-slot:header>
         <h1>Admin</h1>

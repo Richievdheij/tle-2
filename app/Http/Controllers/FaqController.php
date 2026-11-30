@@ -10,8 +10,6 @@ class FaqController extends Controller
 {
     /**
      * The frequently asked questions, grouped by topic.
-     *
-     * US-28 (#32).
      */
     public function index(): View
     {

@@ -1,4 +1,4 @@
-{{-- The host page of an event: its status, participants and revenue. US-09 (#13), US-15 (#19), US-16 (#20). --}}
+{{-- The host's view of their event: its status, participants and donations. --}}
 <x-layouts.app title="Manage event">
     <x-slot:header>
         <h1>Manage event</h1>

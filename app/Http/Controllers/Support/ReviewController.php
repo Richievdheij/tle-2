@@ -10,9 +10,7 @@ use Illuminate\View\View;
 class ReviewController extends Controller
 {
     /**
-     * The events waiting for review.
-     *
-     * US-08 (#12).
+     * The events waiting for review, oldest first.
      */
     public function index(): View
     {
@@ -21,8 +19,6 @@ class ReviewController extends Controller
 
     /**
      * One event under review, to approve or reject.
-     *
-     * US-08 (#12).
      */
     public function show(): View
     {

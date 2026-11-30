@@ -1,4 +1,4 @@
-{{-- The form to end an event and fill in its results. US-11 (#15). --}}
+{{-- Ending an event: the results, and a message and photo for the participants. --}}
 <x-layouts.app title="End event">
     <x-slot:header>
         <h1>End event</h1>

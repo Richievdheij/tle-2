@@ -1,6 +1,6 @@
-{{-- The confirmation after donating, with the receipt for a guest. US-17 (#21), US-18 (#22). --}}
-<x-layouts.app title="Donation confirmed">
+{{-- The confirmation after donating, with the receipt for a guest. --}}
+<x-layouts.app title="Thank you for your donation">
     <x-slot:header>
-        <h1>Donation confirmed</h1>
+        <h1>Thank you for your donation</h1>
     </x-slot:header>
 </x-layouts.app>

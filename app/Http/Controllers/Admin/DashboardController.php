@@ -7,15 +7,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\View\View;
 
-class RoleController extends Controller
+class DashboardController extends Controller
 {
     /**
-     * The roles of all users.
-     *
-     * US-26 (#30).
+     * The home page of the admin area.
      */
     public function index(): View
     {
-        return view('admin.roles.index');
+        return view('admin.dashboard');
     }
 }

@@ -10,12 +10,10 @@ use Illuminate\View\View;
 class StatisticsController extends Controller
 {
     /**
-     * The statistics of all impact and donations.
-     *
-     * US-23 (#27).
+     * The impact and donations of the whole platform.
      */
     public function index(): View
     {
-        return view('admin.statistics.index');
+        return view('admin.statistics');
     }
 }

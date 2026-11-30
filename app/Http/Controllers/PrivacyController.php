@@ -10,8 +10,6 @@ class PrivacyController extends Controller
 {
     /**
      * The privacy page: which data the platform stores and why.
-     *
-     * US-29 (#33).
      */
     public function index(): View
     {

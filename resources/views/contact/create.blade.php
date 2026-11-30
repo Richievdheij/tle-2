@@ -1,4 +1,4 @@
-{{-- The contact page with its form. US-22 (#26). --}}
+{{-- The contact page with its form. --}}
 <x-layouts.app title="Contact">
     <x-slot:header>
         <h1>Contact</h1>

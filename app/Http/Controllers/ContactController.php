@@ -10,8 +10,6 @@ class ContactController extends Controller
 {
     /**
      * The contact page with its form.
-     *
-     * US-22 (#26).
      */
     public function create(): View
     {

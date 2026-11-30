@@ -10,8 +10,6 @@ class DonationController extends Controller
 {
     /**
      * The donation form, once or monthly.
-     *
-     * US-17 (#21).
      */
     public function create(): View
     {
@@ -20,8 +18,6 @@ class DonationController extends Controller
 
     /**
      * The confirmation after donating, with the receipt for a guest.
-     *
-     * US-17 (#21), US-18 (#22).
      */
     public function confirmation(): View
     {
@@ -29,9 +25,7 @@ class DonationController extends Controller
     }
 
     /**
-     * The signed-in supporter's donations and receipts.
-     *
-     * US-18 (#22).
+     * The donations of the signed-in supporter, with their receipts.
      */
     public function index(): View
     {

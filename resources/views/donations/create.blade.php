@@ -1,4 +1,4 @@
-{{-- The donation form, once or monthly. US-17 (#21). --}}
+{{-- The donation form, once or monthly. --}}
 <x-layouts.app title="Donate">
     <x-slot:header>
         <h1>Donate</h1>

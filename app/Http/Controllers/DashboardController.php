@@ -9,9 +9,7 @@ use Illuminate\View\View;
 class DashboardController extends Controller
 {
     /**
-     * The supporter's dashboard: their impact and the tree.
-     *
-     * US-24 (#28), US-25 (#29).
+     * The dashboard of the signed-in supporter: their impact and their tree.
      */
     public function index(): View
     {

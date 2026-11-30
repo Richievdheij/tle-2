@@ -1,4 +1,4 @@
-{{-- The form to edit an event. US-10 (#14). --}}
+{{-- The form to edit an event. --}}
 <x-layouts.app title="Edit event">
     <x-slot:header>
         <h1>Edit event</h1>

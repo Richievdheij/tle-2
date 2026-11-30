@@ -1,4 +1,4 @@
-{{-- The events overview, with search and filters. US-02 (#6). --}}
+{{-- The events overview, with search and filters. --}}
 <x-layouts.app title="Events">
     <x-slot:header>
         <h1>Events</h1>

@@ -7,15 +7,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\View\View;
 
-class HomeController extends Controller
+class UserController extends Controller
 {
     /**
-     * The home page of the admin area.
-     *
-     * US-32 (#36).
+     * Every user with their role.
      */
     public function index(): View
     {
-        return view('admin.index');
+        return view('admin.users.index');
     }
 }

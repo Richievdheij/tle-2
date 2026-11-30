@@ -10,8 +10,6 @@ class AboutController extends Controller
 {
     /**
      * The about page: the organisation, its mission and how the platform works.
-     *
-     * US-27 (#31).
      */
     public function index(): View
     {

@@ -176,14 +176,11 @@ issues, pull requests) staat in de [wiki](https://github.com/Richievdheij/tle-2/
 ## Een pagina bouwen
 
 1. Elke pagina staat al klaar in `resources/views/`, met een route in
-   `routes/web.php`. Bovenaan de view staat bij welke story hij hoort:
+   `routes/web.php`. Je bouwt verder in de view:
 
    ```blade
-   {{-- The about page: the organisation, its mission and how the platform works. US-27 (#31). --}}
    <x-layouts.app title="About us">
-       <x-slot:header>
-           <h1>About us</h1>
-       </x-slot:header>
+       <h1>About us</h1>
 
        <x-button href="{{ route('home') }}">Back home</x-button>
    </x-layouts.app>

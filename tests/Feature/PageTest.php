@@ -10,9 +10,8 @@ use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 
 /*
- * The smoke test of US-00 (#4): every page loads, or sends a guest to the login.
- * A new page belongs in one of the two lists below; the last test fails until it
- * is there.
+ * Every page loads, or sends a guest to the login. A new page belongs in one of
+ * the two lists below; the last test fails until it is there.
  */
 
 /** @return array<string, array{0: string, 1: array<string, int>, 2: string|Closure(): string}> */
@@ -26,12 +25,12 @@ function publicPages(): array
         'contact' => ['contact', [], 'Contact'],
         'events.index' => ['events.index', [], 'Events'],
         'events.show' => ['events.show', ['event' => 1], 'Event'],
-        'events.registrations.create' => ['events.registrations.create', ['event' => 1], 'Sign up'],
-        'events.registrations.confirmation' => ['events.registrations.confirmation', ['event' => 1], 'Sign-up confirmed'],
-        'events.registrations.leave' => ['events.registrations.leave', ['event' => 1], 'Leave event'],
         'events.impact' => ['events.impact', ['event' => 1], 'Impact'],
+        'events.sign-up' => ['events.sign-up', ['event' => 1], 'Sign up'],
+        'events.sign-up.confirmation' => ['events.sign-up.confirmation', ['event' => 1], 'You are signed up'],
+        'events.leave' => ['events.leave', ['event' => 1], 'Leave event'],
         'donate' => ['donate', [], 'Donate'],
-        'donations.confirmation' => ['donations.confirmation', [], 'Donation confirmed'],
+        'donate.confirmation' => ['donate.confirmation', [], 'Thank you for your donation'],
     ];
 }
 
@@ -43,19 +42,19 @@ function signedInPages(): array
         'profile.edit' => ['profile.edit', [], 'Profile'],
         'donations.index' => ['donations.index', [], 'My donations'],
         'donations.monthly.edit' => ['donations.monthly.edit', [], 'Monthly donation'],
-        'events.create' => ['events.create', [], 'Host an event'],
-        'events.edit' => ['events.edit', ['event' => 1], 'Edit event'],
-        'events.host.show' => ['events.host.show', ['event' => 1], 'Manage event'],
-        'events.host.end' => ['events.host.end', ['event' => 1], 'End event'],
-        'events.host.message' => ['events.host.message', ['event' => 1], 'Message participants'],
-        'support.reviews.index' => ['support.reviews.index', [], 'Event reviews'],
+        'host.events.create' => ['host.events.create', [], 'Host an event'],
+        'host.events.show' => ['host.events.show', ['event' => 1], 'Manage event'],
+        'host.events.edit' => ['host.events.edit', ['event' => 1], 'Edit event'],
+        'host.events.results.create' => ['host.events.results.create', ['event' => 1], 'End event'],
+        'support.reviews.index' => ['support.reviews.index', [], 'Events to review'],
         'support.reviews.show' => ['support.reviews.show', ['event' => 1], 'Review event'],
         'support.supporters.index' => ['support.supporters.index', [], 'Supporters'],
         'support.supporters.show' => ['support.supporters.show', ['user' => 1], 'Supporter'],
         'support.questions.index' => ['support.questions.index', [], 'Questions'],
-        'admin.index' => ['admin.index', [], 'Admin'],
-        'admin.statistics.index' => ['admin.statistics.index', [], 'Statistics'],
-        'admin.roles.index' => ['admin.roles.index', [], 'Roles'],
+        'support.questions.show' => ['support.questions.show', ['question' => 1], 'Question'],
+        'admin.dashboard' => ['admin.dashboard', [], 'Admin'],
+        'admin.statistics' => ['admin.statistics', [], 'Statistics'],
+        'admin.users.index' => ['admin.users.index', [], 'Users and roles'],
     ];
 }
 

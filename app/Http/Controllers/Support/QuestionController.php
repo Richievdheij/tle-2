@@ -10,12 +10,18 @@ use Illuminate\View\View;
 class QuestionController extends Controller
 {
     /**
-     * The questions sent through the contact form.
-     *
-     * US-31 (#35).
+     * The questions sent through the contact form, newest first.
      */
     public function index(): View
     {
         return view('support.questions.index');
+    }
+
+    /**
+     * One question from the contact form.
+     */
+    public function show(): View
+    {
+        return view('support.questions.show');
     }
 }

@@ -9,9 +9,7 @@ use Illuminate\View\View;
 class MonthlyDonationController extends Controller
 {
     /**
-     * The page to change, pause or stop the monthly donation.
-     *
-     * US-19 (#23).
+     * Changing, pausing or stopping the monthly donation.
      */
     public function edit(): View
     {
