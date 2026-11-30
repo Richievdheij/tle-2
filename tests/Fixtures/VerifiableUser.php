@@ -7,6 +7,7 @@ namespace Tests\Fixtures;
 use App\Models\User;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
  * The User model with email verification switched on.
@@ -15,6 +16,8 @@ use Illuminate\Database\Eloquent\Attributes\Table;
  * the verification flow would be untested until somebody enables it. This is
  * that one-line change, made for the tests only: the same table, the same
  * columns, the interface added.
+ *
+ * @method static Builder<static>|VerifiableUser query()
  */
 #[Table(name: 'users')]
 final class VerifiableUser extends User implements MustVerifyEmail
