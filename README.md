@@ -173,25 +173,93 @@ issues, pull requests) staat in de [wiki](https://github.com/Richievdheij/tle-2/
 | `scripts/`         | De checks en de hulpscripts                                    |
 | `docs/`            | Branchmodel, datamodel (ERD) en de keuzes achter de toolchain  |
 
+## Pagina's
+
+Elke pagina staat al klaar: een route, een controller-methode en een lege view
+met de paginatitel. Je bouwt je story dus meteen in de view uit de tabel. De
+pagina's voor supportmedewerkers en beheerders zitten nu alleen achter de login;
+de rollen komen in [US-08a](https://github.com/Richievdheij/tle-2/issues/37) en
+[US-32](https://github.com/Richievdheij/tle-2/issues/36).
+
+**Publiek** (zonder account)
+
+| Pagina                     | URL                                     | Route                               | View                                   | Story                                                                                                              |
+| -------------------------- | --------------------------------------- | ----------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Home                       | `/`                                     | `home`                              | `home/index.blade.php`                 | [US-01](https://github.com/Richievdheij/tle-2/issues/5)                                                            |
+| About us                   | `/about`                                | `about`                             | `about/index.blade.php`                | [US-27](https://github.com/Richievdheij/tle-2/issues/31)                                                           |
+| Frequently asked questions | `/faq`                                  | `faq`                               | `faq/index.blade.php`                  | [US-28](https://github.com/Richievdheij/tle-2/issues/32)                                                           |
+| Privacy                    | `/privacy`                              | `privacy`                           | `privacy/index.blade.php`              | [US-29](https://github.com/Richievdheij/tle-2/issues/33)                                                           |
+| Contact                    | `/contact`                              | `contact`                           | `contact/create.blade.php`             | [US-22](https://github.com/Richievdheij/tle-2/issues/26)                                                           |
+| Events                     | `/events`                               | `events.index`                      | `events/index.blade.php`               | [US-02](https://github.com/Richievdheij/tle-2/issues/6)                                                            |
+| Event                      | `/events/{event}`                       | `events.show`                       | `events/show.blade.php`                | [US-03](https://github.com/Richievdheij/tle-2/issues/7), [US-04](https://github.com/Richievdheij/tle-2/issues/8)   |
+| Sign up                    | `/events/{event}/register`              | `events.registrations.create`       | `registrations/create.blade.php`       | [US-05](https://github.com/Richievdheij/tle-2/issues/9)                                                            |
+| Sign-up confirmed          | `/events/{event}/register/confirmation` | `events.registrations.confirmation` | `registrations/confirmation.blade.php` | [US-05](https://github.com/Richievdheij/tle-2/issues/9)                                                            |
+| Leave event                | `/events/{event}/leave`                 | `events.registrations.leave`        | `registrations/leave.blade.php`        | [US-06](https://github.com/Richievdheij/tle-2/issues/10)                                                           |
+| Impact                     | `/events/{event}/impact`                | `events.impact`                     | `impact/show.blade.php`                | [US-13](https://github.com/Richievdheij/tle-2/issues/17)                                                           |
+| Donate                     | `/donate`                               | `donate`                            | `donations/create.blade.php`           | [US-17](https://github.com/Richievdheij/tle-2/issues/21)                                                           |
+| Donation confirmed         | `/donate/confirmation`                  | `donations.confirmation`            | `donations/confirmation.blade.php`     | [US-17](https://github.com/Richievdheij/tle-2/issues/21), [US-18](https://github.com/Richievdheij/tle-2/issues/22) |
+
+**Supporter** (ingelogd)
+
+| Pagina           | URL                  | Route                    | View                               | Story                                                                                                              |
+| ---------------- | -------------------- | ------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| My donations     | `/donations`         | `donations.index`        | `donations/index.blade.php`        | [US-18](https://github.com/Richievdheij/tle-2/issues/22)                                                           |
+| Monthly donation | `/donations/monthly` | `donations.monthly.edit` | `monthly-donations/edit.blade.php` | [US-19](https://github.com/Richievdheij/tle-2/issues/23)                                                           |
+| Profile          | `/profile`           | `profile.edit`           | `profile/edit.blade.php`           | [US-20](https://github.com/Richievdheij/tle-2/issues/24)                                                           |
+| Dashboard        | `/dashboard`         | `dashboard`              | `dashboard/index.blade.php`        | [US-24](https://github.com/Richievdheij/tle-2/issues/28), [US-25](https://github.com/Richievdheij/tle-2/issues/29) |
+
+**Host** (ingelogd)
+
+| Pagina               | URL                            | Route                 | View                      | Story                                                                                                                                                                        |
+| -------------------- | ------------------------------ | --------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Host an event        | `/events/create`               | `events.create`       | `events/create.blade.php` | [US-07](https://github.com/Richievdheij/tle-2/issues/11)                                                                                                                     |
+| Edit event           | `/events/{event}/edit`         | `events.edit`         | `events/edit.blade.php`   | [US-10](https://github.com/Richievdheij/tle-2/issues/14)                                                                                                                     |
+| Manage event         | `/events/{event}/host`         | `events.host.show`    | `host/show.blade.php`     | [US-09](https://github.com/Richievdheij/tle-2/issues/13), [US-15](https://github.com/Richievdheij/tle-2/issues/19), [US-16](https://github.com/Richievdheij/tle-2/issues/20) |
+| End event            | `/events/{event}/host/end`     | `events.host.end`     | `host/end.blade.php`      | [US-11](https://github.com/Richievdheij/tle-2/issues/15)                                                                                                                     |
+| Message participants | `/events/{event}/host/message` | `events.host.message` | `host/message.blade.php`  | [US-12](https://github.com/Richievdheij/tle-2/issues/16)                                                                                                                     |
+
+**Supportmedewerker** (ingelogd, rol volgt in US-08a)
+
+| Pagina        | URL                          | Route                      | View                                 | Story                                                    |
+| ------------- | ---------------------------- | -------------------------- | ------------------------------------ | -------------------------------------------------------- |
+| Event reviews | `/support/reviews`           | `support.reviews.index`    | `support/reviews/index.blade.php`    | [US-08](https://github.com/Richievdheij/tle-2/issues/12) |
+| Review event  | `/support/reviews/{event}`   | `support.reviews.show`     | `support/reviews/show.blade.php`     | [US-08](https://github.com/Richievdheij/tle-2/issues/12) |
+| Supporters    | `/support/supporters`        | `support.supporters.index` | `support/supporters/index.blade.php` | [US-21](https://github.com/Richievdheij/tle-2/issues/25) |
+| Supporter     | `/support/supporters/{user}` | `support.supporters.show`  | `support/supporters/show.blade.php`  | [US-21](https://github.com/Richievdheij/tle-2/issues/25) |
+| Questions     | `/support/questions`         | `support.questions.index`  | `support/questions/index.blade.php`  | [US-31](https://github.com/Richievdheij/tle-2/issues/35) |
+
+**Beheerder** (ingelogd, rol volgt in US-32)
+
+| Pagina     | URL                 | Route                    | View                               | Story                                                    |
+| ---------- | ------------------- | ------------------------ | ---------------------------------- | -------------------------------------------------------- |
+| Admin      | `/admin`            | `admin.index`            | `admin/index.blade.php`            | [US-32](https://github.com/Richievdheij/tle-2/issues/36) |
+| Statistics | `/admin/statistics` | `admin.statistics.index` | `admin/statistics/index.blade.php` | [US-23](https://github.com/Richievdheij/tle-2/issues/27) |
+| Roles      | `/admin/roles`      | `admin.roles.index`      | `admin/roles/index.blade.php`      | [US-26](https://github.com/Richievdheij/tle-2/issues/30) |
+
 ## Een pagina bouwen
 
-1. Voeg een route toe in `routes/web.php`, bijvoorbeeld
-   `Route::view('/about', 'about')->name('about');`.
-2. Maak de view `about.blade.php` in `resources/views/` en zet hem in de layout:
+1. Open de view uit de tabel hierboven. Hij staat al in de layout:
 
    ```blade
    <x-layouts.app title="About us">
-       <h1>About us</h1>
+       <x-slot:header>
+           <h1>About us</h1>
+       </x-slot:header>
+
        <x-button href="{{ route('home') }}">Back home</x-button>
    </x-layouts.app>
    ```
 
-3. Kies components uit `resources/views/components/`. Bovenaan elk bestand
+2. Kies components uit `resources/views/components/`. Bovenaan elk bestand
    staat hoe je hem gebruikt en welke props hij heeft.
-4. Extra styling? Zet het in `resources/css/app.css` (gewone CSS), of maak
+3. Extra styling? Zet het in `resources/css/app.css` (gewone CSS), of maak
    `resources/scss/components/_<naam>.scss` en `@forward` hem in de
    `_index.scss` van die map. Gebruik de tokens (`var(--spacing-md)`,
    `var(--color-text-primary)`) in plaats van losse waarden.
+4. Een nieuwe pagina? Voeg een route met een controller-methode toe in
+   `routes/web.php`, zet de view in een eigen map onder `resources/views/`, en
+   zet de pagina in de tabel hierboven en in een van de twee lijsten in
+   `tests/Feature/PageTest.php`. Die test faalt tot de pagina erin staat.
 
 ## Styling
 

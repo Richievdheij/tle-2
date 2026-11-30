@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\View\View;
+
+class HomeController extends Controller
+{
+    /**
+     * The home page of the admin area.
+     *
+     * US-32 (#36).
+     */
+    public function index(): View
+    {
+        return view('admin.index');
+    }
+}
