@@ -179,8 +179,11 @@ issues, pull requests) staat in de [wiki](https://github.com/Richievdheij/tle-2/
    `routes/web.php`. Je bouwt verder in de view:
 
    ```blade
+   {{-- The about page: the organisation, its mission and how the platform works. --}}
    <x-layouts.app title="About us">
-       <h1>About us</h1>
+       <x-slot:header>
+           <h1>About us</h1>
+       </x-slot:header>
 
        <x-button href="{{ route('home') }}">Back home</x-button>
    </x-layouts.app>
