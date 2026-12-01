@@ -175,23 +175,29 @@ issues, pull requests) staat in de [wiki](https://github.com/Richievdheij/tle-2/
 
 ## Een pagina bouwen
 
-1. Voeg een route toe in `routes/web.php`, bijvoorbeeld
-   `Route::view('/about', 'about')->name('about');`.
-2. Maak de view `about.blade.php` in `resources/views/` en zet hem in de layout:
+1. Elke pagina staat al klaar in `resources/views/`, met een route in
+   `routes/web.php`. Je bouwt verder in de view:
 
    ```blade
+   {{-- The about page: the organisation, its mission and how the platform works. --}}
    <x-layouts.app title="About us">
-       <h1>About us</h1>
+       <x-slot:header>
+           <h1>About us</h1>
+       </x-slot:header>
+
        <x-button href="{{ route('home') }}">Back home</x-button>
    </x-layouts.app>
    ```
 
-3. Kies components uit `resources/views/components/`. Bovenaan elk bestand
+2. Kies components uit `resources/views/components/`. Bovenaan elk bestand
    staat hoe je hem gebruikt en welke props hij heeft.
-4. Extra styling? Zet het in `resources/css/app.css` (gewone CSS), of maak
+3. Extra styling? Zet het in `resources/css/app.css` (gewone CSS), of maak
    `resources/scss/components/_<naam>.scss` en `@forward` hem in de
    `_index.scss` van die map. Gebruik de tokens (`var(--spacing-md)`,
    `var(--color-text-primary)`) in plaats van losse waarden.
+4. Een nieuwe pagina? Voeg een route met een controller-methode toe in
+   `routes/web.php`, zet de view in een eigen map onder `resources/views/` en
+   zet de pagina in een van de twee lijsten in `tests/Feature/PageTest.php`.
 
 ## Styling
 
