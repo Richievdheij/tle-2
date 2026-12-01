@@ -27,4 +27,26 @@
   &[href]:hover &__circle {
     background-color: var(--color-bg-accent-hover);
   }
+
+  &--inverse {
+    @include transition(color, var(--duration-moderate));
+    @include focus-ring('inverse');
+
+    color: var(--color-text-inverse);
+  }
+
+  &--inverse[href]:hover {
+    color: var(--color-text-inverse-accent);
+  }
+
+  &--inverse[href]:hover &__circle {
+    background-color: var(--color-bg-surface);
+  }
+
+  &--stretched::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    content: '';
+  }
 }
