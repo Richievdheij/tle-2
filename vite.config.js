@@ -1,13 +1,16 @@
 import { defineConfig } from 'vite'
 import laravel from 'laravel-vite-plugin'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     laravel({
       input: ['resources/scss/main.scss', 'resources/js/app.js'],
       refresh: true,
     }),
   ],
+
+  // Lets url('/images/…') in SCSS load from public/ while the dev server runs.
+  publicDir: command === 'serve' ? 'public' : false,
 
   css: {
     preprocessorOptions: {
@@ -26,4 +29,4 @@ export default defineConfig({
     port: Number(process.env.VITE_PORT ?? 5173),
     strictPort: true,
   },
-})
+}))
