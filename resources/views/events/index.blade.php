@@ -1,15 +1,14 @@
 <x-layouts.app>
     @guest
         <section>
-            <h1>Events</h1>
+            <x-breadcrumb :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events', 'href' => route('events.index')]]"/>
+            <x-page-header title="Events"/>
             <div>
                 <x-quick-filters
                     :filters="$active_filters"
                     label="test"
                 />
-                <x-search-bar
-
-                />
+                <x-search-bar/>
             </div>
         </section>
         <x-event-card
@@ -21,11 +20,12 @@
             alt="https://www.woneninrotterdam.nl/wp-content/uploads/2023/08/21540-Irene-Hoekstra-scaled.jpg"
             tag="Cleanup"
         />
+        <x-skeleton-card/>
         <section>
             <p class="field__label">Haven't found a suitable event? Make your own</p>
-            <button class="button--secondary">
+            <x-button variant="secondary">
                 <a href="/">here</a>
-            </button>
+            </x-button>
         </section>
     @endguest
 </x-layouts.app>
