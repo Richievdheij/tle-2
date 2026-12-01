@@ -16,7 +16,10 @@ class EventController extends Controller
 
         $events = [];
 
-        return view('events.index', ['events' => $events, 'active_filters' => $request->filters]);
+        return view('events.index', [
+            'events' => $events,
+            'active_filters' => $request->active_filters ?? []
+        ]);
     }
 
     /**
