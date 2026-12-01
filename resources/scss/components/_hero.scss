@@ -1,0 +1,104 @@
+@use '../abstracts' as *;
+
+.hero {
+  --hero-min-height: 34rem;
+  --hero-max-height: 56rem;
+  --hero-title-span: 10;
+  --hero-title-size: clamp(2.5rem, 1.5rem + 5vw, 6rem);
+  --hero-title-line-height: 0.95;
+  --hero-title-tracking: -0.025em;
+  --hero-body-start: 8;
+  --color-focus-ring: var(--color-focus-ring-inverse);
+
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  overflow: hidden;
+  min-block-size: clamp(
+    var(--hero-min-height),
+    calc(100svh - var(--navbar-height)),
+    var(--hero-max-height)
+  );
+  background-color: var(--color-bg-inverse-deep);
+  color: var(--color-text-inverse);
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--scrim-ends);
+    content: '';
+
+    @include from('desktop') {
+      background: var(--scrim-diagonal);
+    }
+  }
+
+  &__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    row-gap: var(--spacing-4xl);
+    padding-block: var(--spacing-4xl) calc(var(--spacing-2xl) + var(--wave-height));
+
+    @include from('desktop') {
+      padding-block-start: var(--spacing-5xl);
+    }
+  }
+
+  &__title {
+    @include text('display');
+
+    font-size: var(--hero-title-size);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--hero-title-line-height);
+    letter-spacing: var(--hero-title-tracking);
+    grid-row: 1;
+    grid-column: 1 / -1;
+    text-wrap: balance;
+
+    @include from('desktop') {
+      grid-column: 1 / span var(--hero-title-span);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xl);
+    grid-row: 3;
+    grid-column: 1 / -1;
+
+    @include from('desktop') {
+      grid-column: var(--hero-body-start) / -1;
+    }
+  }
+
+  &__intro {
+    @include text('body-large');
+
+    max-inline-size: var(--measure);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    @include until('tablet') {
+      flex-direction: column;
+      align-self: stretch;
+    }
+  }
+}
