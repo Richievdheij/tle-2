@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+.water-text {
+  --water-text-air: color-mix(in oklab, var(--color-text-secondary), var(--color-text-primary) 45%);
+  --water-text-surface: var(--color-text-link);
+  --water-text-deep: var(--color-text-primary);
+  --water-text-crest: color-mix(in oklab, var(--water-text-surface), var(--color-bg-accent) 35%);
+  --water-text-level: 50%;
+  --water-text-wave: 1em;
+  --water-text-swell: 0.12em;
+
+  color: var(--water-text-surface);
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    background:
+      radial-gradient(ellipse 50% 100% at 50% 100%, var(--water-text-surface) 96%, transparent) 0
+        var(--water-text-level) / var(--water-text-wave) var(--water-text-swell) repeat-x,
+      radial-gradient(ellipse 50% 100% at 50% 100%, var(--water-text-crest) 96%, transparent) 0
+        calc(var(--water-text-level) - 0.03em) / var(--water-text-wave) var(--water-text-swell)
+        repeat-x,
+      linear-gradient(
+        var(--water-text-air) calc(var(--water-text-level) + var(--water-text-swell) * 0.3),
+        var(--water-text-surface) 0,
+        var(--water-text-deep)
+      );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: transparent;
+  }
+
+  &--inverse {
+    --water-text-air: var(--color-text-inverse);
+    --water-text-surface: var(--color-text-inverse-accent);
+    --water-text-deep: var(--color-text-inverse-accent);
+    --water-text-crest: var(--color-text-inverse);
+  }
+}
