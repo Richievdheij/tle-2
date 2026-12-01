@@ -1,14 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
-use App\Models\Event;
-//use App\Models\EntreeTag;
-use App\Models\Tag;
-//use App\Models\Review;
-//
-//use Auth;
-////use http\Env\Response;
 use Illuminate\Http\Request;
 
 
