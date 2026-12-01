@@ -1,0 +1,9 @@
+<x-layouts.app>
+    @guest
+        <h1>Events</h1>
+        <x-event-card
+            title="test"
+            href="/"
+        />
+    @endguest
+</x-layouts.app>
