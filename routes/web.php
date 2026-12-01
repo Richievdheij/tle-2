@@ -2,26 +2,15 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\AboutController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\StatisticsController;
-use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventRegistrationController;
-use App\Http\Controllers\FaqController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Host\EventController as HostEventController;
 use App\Http\Controllers\Host\ResultController;
 use App\Http\Controllers\ImpactController;
-use App\Http\Controllers\MonthlyDonationController;
-use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\Support\QuestionController;
-use App\Http\Controllers\Support\ReviewController;
-use App\Http\Controllers\Support\SupporterController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -36,14 +25,12 @@ use Illuminate\Support\Facades\Route;
 
 // An id is digits, so /host/events/create is never read as the event "create".
 Route::pattern('event', '[0-9]+');
-Route::pattern('user', '[0-9]+');
-Route::pattern('question', '[0-9]+');
 
-// Public: anyone, no account needed.
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about', [AboutController::class, 'index'])->name('about');
-Route::get('/faq', [FaqController::class, 'index'])->name('faq');
-Route::get('/privacy', [PrivacyController::class, 'index'])->name('privacy');
+// Public: anyone, no account needed. A page that only shows text needs no controller.
+Route::view('/', 'home.index')->name('home');
+Route::view('/about', 'about.index')->name('about');
+Route::view('/faq', 'faq.index')->name('faq');
+Route::view('/privacy', 'privacy.index')->name('privacy');
 Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
@@ -68,7 +55,6 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/donations', [DonationController::class, 'index'])->name('donations.index');
-    Route::get('/donations/monthly', [MonthlyDonationController::class, 'edit'])->name('donations.monthly.edit');
 
     // Host: a supporter who organises an event.
     Route::prefix('host')->name('host.')->group(function (): void {
@@ -78,21 +64,14 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/events/{event}/results/create', [ResultController::class, 'create'])->name('events.results.create');
     });
 
-    // Support agent. Locked to the support role once it exists.
+    // Support agent. Locked to the support role once it exists; its pages follow later.
     Route::prefix('support')->name('support.')->group(function (): void {
-        Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews.index');
-        Route::get('/reviews/{event}', [ReviewController::class, 'show'])->name('reviews.show');
-        Route::get('/supporters', [SupporterController::class, 'index'])->name('supporters.index');
-        Route::get('/supporters/{user}', [SupporterController::class, 'show'])->name('supporters.show');
-        Route::get('/questions', [QuestionController::class, 'index'])->name('questions.index');
-        Route::get('/questions/{question}', [QuestionController::class, 'show'])->name('questions.show');
+        //
     });
 
-    // Admin. Locked to the admin role once it exists.
+    // Admin. Locked to the admin role once it exists; its pages follow later.
     Route::prefix('admin')->name('admin.')->group(function (): void {
-        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
-        Route::get('/statistics', [StatisticsController::class, 'index'])->name('statistics');
-        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        //
     });
 });
 

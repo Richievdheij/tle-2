@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Routing\Route as RouteDefinition;
+use Illuminate\Routing\ViewController;
 use Illuminate\Support\Facades\Route;
 
 use function Pest\Laravel\actingAs;
@@ -41,20 +42,10 @@ function signedInPages(): array
         'dashboard' => ['dashboard', [], 'Dashboard'],
         'profile.edit' => ['profile.edit', [], 'Profile'],
         'donations.index' => ['donations.index', [], 'My donations'],
-        'donations.monthly.edit' => ['donations.monthly.edit', [], 'Monthly donation'],
         'host.events.create' => ['host.events.create', [], 'Host an event'],
         'host.events.show' => ['host.events.show', ['event' => 1], 'Manage event'],
         'host.events.edit' => ['host.events.edit', ['event' => 1], 'Edit event'],
         'host.events.results.create' => ['host.events.results.create', ['event' => 1], 'End event'],
-        'support.reviews.index' => ['support.reviews.index', [], 'Events to review'],
-        'support.reviews.show' => ['support.reviews.show', ['event' => 1], 'Review event'],
-        'support.supporters.index' => ['support.supporters.index', [], 'Supporters'],
-        'support.supporters.show' => ['support.supporters.show', ['user' => 1], 'Supporter'],
-        'support.questions.index' => ['support.questions.index', [], 'Questions'],
-        'support.questions.show' => ['support.questions.show', ['question' => 1], 'Question'],
-        'admin.dashboard' => ['admin.dashboard', [], 'Admin'],
-        'admin.statistics' => ['admin.statistics', [], 'Statistics'],
-        'admin.users.index' => ['admin.users.index', [], 'Users and roles'],
     ];
 }
 
@@ -78,7 +69,8 @@ it('shows a signed-in page to a signed-in user', function (string $name, array $
 it('lists every page in the smoke test', function (): void {
     $pages = collect(Route::getRoutes()->getRoutes())
         ->filter(fn (RouteDefinition $route): bool => in_array('GET', $route->methods(), true))
-        ->filter(fn (RouteDefinition $route): bool => str_starts_with($route->getActionName(), 'App\\Http\\Controllers\\'))
+        ->filter(fn (RouteDefinition $route): bool => str_starts_with($route->getActionName(), 'App\\Http\\Controllers\\')
+            || ltrim($route->getActionName(), '\\') === ViewController::class)
         ->reject(fn (RouteDefinition $route): bool => str_starts_with($route->getActionName(), 'App\\Http\\Controllers\\Auth\\'))
         ->map(fn (RouteDefinition $route): ?string => $route->getName())
         ->sort()
