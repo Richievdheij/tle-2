@@ -96,4 +96,74 @@
         </ul>
 
     </section>
+
+    <section class="together" aria-labelledby="together-heading">
+        <div class="together__card">
+            <div class="container together__inner">
+                <div class="together__totals">
+                    <h2 class="together__heading" id="together-heading">Since 2026, <span
+                            class="together__highlight">together</span></h2>
+
+                    <dl class="together__stats">
+                        <div class="together__stat">
+                            <dt class="together__label">donated in total</dt>
+                            <dd class="together__value">€24,870</dd>
+                        </div>
+
+                        <div class="together__stat">
+                            <dt class="together__label">events held</dt>
+                            <dd class="together__value">148</dd>
+                        </div>
+
+                        <div class="together__stat">
+                            <dt class="together__label">people took part</dt>
+                            <dd class="together__value">2,316</dd>
+                        </div>
+                    </dl>
+
+                    <p class="together__source">From payments and event reports, each event confirmed by its host.
+                        <span class="together__period">Mid-November 2026 to @today</span>
+                    </p>
+
+                    <x-arrow-link :href="url('about')" inverse>See where the money goes</x-arrow-link>
+                </div>
+
+                <div class="together__contribution">
+                    <fieldset class="together__choices">
+                        <legend class="together__question">And what does one contribution do?</legend>
+
+                        <input class="together__input" type="radio" name="contribution" id="contribution-morning"
+                            value="morning" checked>
+                        <label class="together__choice" for="contribution-morning">A morning</label>
+
+                        <input class="together__input" type="radio" name="contribution" id="contribution-10"
+                            value="10">
+                        <label class="together__choice" for="contribution-10">€10</label>
+
+                        <input class="together__input" type="radio" name="contribution" id="contribution-25"
+                            value="25">
+                        <label class="together__choice" for="contribution-25">€25</label>
+
+                        <input class="together__input" type="radio" name="contribution" id="contribution-50"
+                            value="50">
+                        <label class="together__choice" for="contribution-50">€50</label>
+                    </fieldset>
+
+                    <div class="together__answers">
+                        <p class="together__answer together__answer--morning">A few hours at an event near you, together with
+                            others. Your part counts towards what the event achieves.</p>
+                        <p class="together__answer together__answer--10">Covers gloves, bags and grabbers for a few
+                            volunteers at the next event.</p>
+                        <p class="together__answer together__answer--25">Pays for the materials of a whole event, from
+                            bags to safely disposing of what was collected.</p>
+                        <p class="together__answer together__answer--50">Helps OceanCleanse start events in new places
+                            and keeps joining free for everyone.</p>
+                    </div>
+
+                    <x-arrow-link :href="url('faq')" inverse>How we count impact</x-arrow-link>
+                </div>
+            </div>
+        </div>
+
+    </section>
 </x-layouts.app>
