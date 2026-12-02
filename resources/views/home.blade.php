@@ -7,19 +7,24 @@
 @endphp
 
 <x-layouts.app flush>
-    <x-hero wave="accent" title="Join the largest ocean cleanup in history" image="images/home/hero-ocean.webp"
-        intro="OceanCleanse brings people together to clean up beaches, rivers and seas. Join a clean-up, host your own for a cause you care about, or donate. You make an impact, even without giving money.">
+    <x-hero
+        wave="accent"
+        image="images/home/hero-ocean.webp"
+        intro="OceanCleanse brings people together to clean up beaches, rivers and seas. Join an event, host your own for a cause you care about, or donate. You make an impact, even without giving money.">
+
+        <x-slot:title>Join the largest <span class="water-text water-text--inverse">ocean</span> cleanup in history</x-slot:title>
+
         <x-slot:actions>
-            <x-button variant="accent" :href="url('events')" arrow>Find a clean-up</x-button>
+            <x-button variant="accent" :href="url('events')" arrow>Find an event</x-button>
             <x-button variant="inverse" :href="url('donate')">Donate</x-button>
         </x-slot:actions>
     </x-hero>
 
     <section class="help-routes" aria-labelledby="help-routes-heading">
         <div class="container help-routes__intro">
-            <h2 class="help-routes__heading" id="help-routes-heading">Help <span class="water-text">your way</span></h2>
-            <p class="help-routes__lead">You don't need money to make a difference. Give a morning, organise a clean-up
-                for your own beach or chip in: pick what fits your week, your skills or your budget.</p>
+            <h2 class="help-routes__heading" id="help-routes-heading">Help <span class="help-routes__highlight">your way</span></h2>
+            <p class="help-routes__lead">You don't need money to make a difference. Give a few hours, organise an event
+                for a cause you care about or chip in: pick what fits your week, your skills or your budget.</p>
         </div>
 
         <ul class="container help-routes__list" role="list">
@@ -34,13 +39,13 @@
                 <div class="help-routes__content">
                     <h3 class="help-routes__title">
                         <span class="help-routes__word">Join</span>
-                        <span class="help-routes__label">a clean-up near you</span>
+                        <span class="help-routes__label">an event near you</span>
                     </h3>
 
                     <div class="help-routes__body">
-                        <p class="help-routes__text">Grab a friend, sign up in a minute and spend a morning by the
-                            water. No account needed.</p>
-                        <x-arrow-link :href="url('events')" inverse stretched>Find a clean-up</x-arrow-link>
+                        <p class="help-routes__text">Grab a friend, sign up in a minute and spend a few hours
+                            making a difference. No account needed.</p>
+                        <x-arrow-link :href="url('events')" inverse stretched>Find an event</x-arrow-link>
                     </div>
                 </div>
             </li>
@@ -56,13 +61,13 @@
                 <div class="help-routes__content">
                     <h3 class="help-routes__title">
                         <span class="help-routes__word">Host</span>
-                        <span class="help-routes__label">your own clean-up</span>
+                        <span class="help-routes__label">your own event</span>
                     </h3>
 
                     <div class="help-routes__body">
-                        <p class="help-routes__text">Know a beach, river or harbour that needs some love? Pick a date
-                            and invite others to join you.</p>
-                        <x-arrow-link :href="url('host/events/create')" inverse stretched>Host a clean-up</x-arrow-link>
+                        <p class="help-routes__text">A clean-up, a collection drive or something of your own? Pick
+                            a cause and a date, and invite others to join you.</p>
+                        <x-arrow-link :href="url('host/events/create')" inverse stretched>Host an event</x-arrow-link>
                     </div>
                 </div>
             </li>
@@ -82,7 +87,7 @@
                     </h3>
 
                     <div class="help-routes__body">
-                        <p class="help-routes__text">Can't make it to the water? A donation helps the next clean-up
+                        <p class="help-routes__text">Can't make it to an event? A donation helps the next one
                             happen.</p>
                         <x-arrow-link :href="url('donate')" inverse stretched>Donate</x-arrow-link>
                     </div>
@@ -90,6 +95,5 @@
             </li>
         </ul>
 
-        <x-wave-edge to="inverse" />
     </section>
 </x-layouts.app>

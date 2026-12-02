@@ -1,7 +1,7 @@
 {{--
-Hero: full-width photo, H1 top-left, intro and actions bottom-right. Use in a flush layout.
-<x-hero title="…" image="images/home/hero-ocean.webp" intro="…"><x-slot:actions>…</x-slot:actions></x-hero>
-Props: title, image, alt, intro, position (of the photo), wave (colour below; null for none).
+    Hero: full-width photo, H1 top-left, intro and actions bottom-right. Use in a flush layout.
+    <x-hero title="…" image="images/home/hero-ocean.webp" intro="…"><x-slot:actions>…</x-slot:actions></x-hero>
+    Props: title, image, alt, intro, position (of the photo), wave (colour below; null for none).
 --}}
 @props([
     'title',
@@ -13,8 +13,13 @@ Props: title, image, alt, intro, position (of the photo), wave (colour below; nu
 ])
 
 <section {{ $attributes->class('hero') }} aria-labelledby="hero-title">
-    <img class="hero__photo" src="{{ asset($image) }}" alt="{{ $alt }}" fetchpriority="high"
-        style="object-position: {{ $position }}">
+    <img
+        class="hero__photo"
+        src="{{ asset($image) }}"
+        alt="{{ $alt }}"
+        fetchpriority="high"
+        style="object-position: {{ $position }}"
+    >
 
     <div class="container hero__inner">
         <h1 class="hero__title" id="hero-title">{{ $title }}</h1>

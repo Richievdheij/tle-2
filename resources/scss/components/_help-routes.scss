@@ -2,6 +2,7 @@
 
 .help-routes {
   --help-routes-scale: 0.9;
+  --help-routes-fade: calc(var(--spacing-5xl) * 2);
   --help-routes-panel-height: calc(13rem * var(--help-routes-scale));
   --help-routes-word-size: clamp(
     calc(3.5rem * var(--help-routes-scale)),
@@ -10,6 +11,7 @@
   );
   --help-routes-word-line-height: 0.9;
   --help-routes-word-tracking: -0.02em;
+  --help-routes-word-nudge: var(--spacing-sm);
   --help-routes-body-width: 30rem;
   --help-routes-photo-zoom: 1.04;
   --help-routes-photo-drift: 5%;
@@ -21,12 +23,15 @@
     rgb(0 0 0 / 50%) 100%;
 
   position: relative;
-  padding-block: var(--spacing-3xl) calc(var(--spacing-5xl) + var(--wave-height));
-  background-color: var(--color-bg-accent-subtle);
+  padding-block: var(--spacing-3xl) var(--spacing-4xl);
+  background: linear-gradient(
+    var(--color-bg-accent-subtle) calc(100% - var(--help-routes-fade)),
+    var(--color-bg-page)
+  );
   color: var(--color-text-primary);
 
   @include from('desktop') {
-    padding-block: var(--spacing-4xl) calc(var(--spacing-6xl) + var(--wave-height));
+    padding-block: var(--spacing-4xl) var(--spacing-5xl);
   }
 
   &__intro {
@@ -45,6 +50,10 @@
     @include text('heading-1');
 
     font-weight: var(--font-weight-extrabold);
+  }
+
+  &__highlight {
+    color: var(--color-text-inverse-accent);
   }
 
   &__lead {
@@ -92,6 +101,7 @@
       z-index: 1;
       background: var(--help-routes-photo) var(--help-routes-position) / cover no-repeat;
       filter: blur(var(--blur-panel));
+      will-change: scale, translate;
       mask-image: linear-gradient(to bottom, var(--help-routes-blur-fade-mobile));
 
       @include from('desktop') {
@@ -153,6 +163,7 @@
     position: absolute;
     inset: calc(-1 * var(--help-routes-photo-drift)) 0;
     background: var(--help-routes-photo) var(--help-routes-position) / cover no-repeat;
+    will-change: scale, translate;
 
     @include from('desktop') {
       z-index: 1;
@@ -199,11 +210,18 @@
 
   &__word {
     @include text('display');
+    @include transition(translate, var(--duration-slower));
 
     font-size: var(--help-routes-word-size);
     font-weight: var(--font-weight-black);
     line-height: var(--help-routes-word-line-height);
     letter-spacing: var(--help-routes-word-tracking);
+    will-change: translate;
+  }
+
+  &__item:hover &__word,
+  &__item:has(:focus-visible) &__word {
+    translate: var(--help-routes-word-nudge) 0;
   }
 
   &__label {
