@@ -91,7 +91,7 @@ final readonly class Herd
     /**
      * The directory Herd already serves under a site name — through a link of
      * that name, or a directory of that name in a parked path — or null when the
-     * name is free. `node scripts/herd.mjs` asks before linking, because `herd link` silently
+     * name is free. `composer herd` asks before linking, because `herd link` silently
      * repoints an existing link and takes another project's site away.
      */
     public function directoryServedAs(string $siteName): ?string

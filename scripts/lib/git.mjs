@@ -14,6 +14,17 @@ export function git(args) {
 }
 
 /**
+ * Clears `core.hooksPath` when it still points at the removed `.githooks/`, so an
+ * older branch that has the folder cannot switch the hooks back on. Returns true
+ * when it changed something. Only ever touches that one value.
+ */
+export function disarmOldHooks() {
+  if (git(['config', '--local', 'core.hooksPath']) !== '.githooks') return false
+  git(['config', '--local', '--unset', 'core.hooksPath'])
+  return git(['config', '--local', 'core.hooksPath']) === ''
+}
+
+/**
  * Every file git knows about or would add: tracked files plus new files that are
  * not gitignored, minus files deleted in the working tree. So the checks see the
  * tree as the next commit will, and vendor/, node_modules/ and anything
