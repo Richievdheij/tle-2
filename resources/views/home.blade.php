@@ -166,4 +166,79 @@
         </div>
 
     </section>
+
+    {{-- Upcoming events: the next three events, then a card to start your own. --}}
+    <section class="upcoming" aria-labelledby="upcoming-heading">
+        <div class="container">
+            <div class="upcoming__intro">
+                <div class="upcoming__text">
+                    <h2 class="upcoming__heading" id="upcoming-heading">Upcoming <span
+                            class="upcoming__highlight">events</span></h2>
+                    <p class="upcoming__lead">Most take a few hours, and everyone is welcome. You don't need an account
+                        or any experience to join.</p>
+                </div>
+
+                <x-arrow-link :href="url('events')">View all events</x-arrow-link>
+            </div>
+
+            <ul class="upcoming__list" role="list">
+                <li>
+                    <x-event-card :href="url('events')" title="Beach cleanup Hoek van Holland" tag="Cleanup"
+                        badge="6 Dec" date="Sun 6 Dec | 10:00–13:00" location="Strandweg, Hoek van Holland"
+                        host="John Doe" going="14" :image="asset('images/home/event-beach.webp')"
+                        alt="A boy in a red cap and a volunteer pick up bottles on the beach" />
+                </li>
+
+                <li>
+                    <x-event-card :href="url('events')" title="Collection drive Rotterdam city centre"
+                        tag="Collection drive"
+                        badge="8 Dec"
+                        date="Tue 8 Dec | 10:00–13:00"
+                        location="Afrikaanderwijk, Rotterdam"
+                        host="OceanCleanse"
+                        going="9"
+                        :image="asset('images/home/event-collection.webp')"
+                        alt="Plastic bottles in the sand next to a volunteer with a bag" />
+                </li>
+
+                <li>
+                    <x-event-card :href="url('events')" title="Cleanup Amsterdam"
+                        tag="Cleanup"
+                        badge="10 Dec"
+                        date="Thu 10 Dec | 10:00–13:00"
+                        location="City centre, Amsterdam"
+                        host="John Doe"
+                        going="22"
+                        :image="asset('images/home/event-river.webp')"
+                        alt="A volunteer and a boy fish litter out of the water with a net" />
+                </li>
+
+                <li class="upcoming__start">
+                    <h3 class="upcoming__start-title">Nothing near you?</h3>
+                    <p class="upcoming__start-text">Start one yourself, it takes three steps. We send you a checklist,
+                        and anyone nearby can join you.</p>
+
+                    <ol class="upcoming__steps" role="list">
+                        <li class="upcoming__step">Pick a spot</li>
+                        <li class="upcoming__step">Choose a date</li>
+                        <li class="upcoming__step">Share your link</li>
+                    </ol>
+
+                    <x-arrow-link class="upcoming__start-link" :href="url('host/events/create')"
+                        stretched>Start an event
+                    </x-arrow-link>
+                </li>
+            </ul>
+
+            <ul class="upcoming__promises" role="list">
+                <li class="upcoming__promise"><x-icon class="upcoming__promise-icon" name="check" />Everything you
+                    need is ready</li>
+                <li class="upcoming__promise"><x-icon class="upcoming__promise-icon" name="check" />All details from
+                    your host beforehand</li>
+                <li class="upcoming__promise"><x-icon class="upcoming__promise-icon" name="check" />Bring a friend,
+                    there's room for everyone</li>
+            </ul>
+        </div>
+
+    </section>
 </x-layouts.app>
