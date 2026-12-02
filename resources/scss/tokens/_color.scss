@@ -33,6 +33,7 @@
   --color-text-primary: var(--toc-navy-900);
   --color-text-secondary: var(--toc-navy-500);
   --color-text-link: var(--toc-cyan-700);
+  --color-text-highlight: color-mix(in srgb, var(--toc-cyan-700), var(--toc-cyan-500) 45%);
   --color-text-disabled: var(--toc-navy-300);
   --color-text-inverse: var(--toc-white);
   --color-text-inverse-subtle: var(--toc-navy-200);

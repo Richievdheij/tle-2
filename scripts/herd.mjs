@@ -1,7 +1,7 @@
 /**
  * Lets Herd serve this folder, so the site is up at https://<folder>.test without
  * anything running in a terminal. `composer run setup` runs it;
- * `node scripts/herd.mjs` runs it alone.
+ * `composer herd` runs it alone.
  *
  * Herd serves a folder only when it is linked, or sits DIRECTLY inside a parked
  * directory. A clone at ~/Herd/development/<folder> is neither, and answers
@@ -18,20 +18,18 @@
  * would silently repoint it and take that project's site away.
  */
 
-import { execFileSync } from 'node:child_process'
 import { pass, warn } from './lib/check.mjs'
+import { run } from './lib/run.mjs'
 import { herdSiteName, site } from './lib/site.mjs'
 
 const HINT = "README.md, 'De site openen'"
 
-/** On Windows `herd` is a .bat shim, which only a shell can run. */
-const shell = process.platform === 'win32'
 const name = herdSiteName()
 const before = site()
 
 const hasHerdCli = () => {
   try {
-    execFileSync('herd', ['--version'], { stdio: 'ignore', shell })
+    run('herd', ['--version'], { stdio: 'ignore' })
     return true
   } catch {
     return false
@@ -57,10 +55,7 @@ if (before === null) {
   })
 } else {
   try {
-    execFileSync('herd', ['link', '--secure', '--no-interaction', name], {
-      stdio: 'inherit',
-      shell,
-    })
+    run('herd', ['link', '--secure', '--no-interaction', name])
   } catch {
     // Reported below: the second look at Herd's configuration is the verdict,
     // not the exit status of a CLI whose output we do not control.

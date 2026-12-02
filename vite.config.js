@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import laravel from 'laravel-vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     laravel({
       input: ['resources/scss/main.scss', 'resources/css/tailwind.css', 'resources/js/app.js'],
@@ -10,6 +10,9 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
+
+  // Lets url('/images/…') in SCSS load from public/ while the dev server runs.
+  publicDir: command === 'serve' ? 'public' : false,
 
   css: {
     preprocessorOptions: {
@@ -28,4 +31,4 @@ export default defineConfig({
     port: Number(process.env.VITE_PORT ?? 5173),
     strictPort: true,
   },
-})
+}))

@@ -3,7 +3,7 @@
 
     <x-event-card :href="route('events.show', $event)" :title="$event->title" :date="$date" :location="$event->location" :image="$event->photo_url" :alt="$event->photo_alt" tag="Cleanup" />
 
-    Props: title (required), href (required), date, location, image, alt (required with image), tag, tagTone (default info), linkLabel, level (default 3).
+    Props: title (required), href (required), date, location, image, alt (required with image), badge (short date on the photo), host, going (number of people), tag, tagTone (default info), linkLabel, level (default 3).
 --}}
 @props([
     'title',
@@ -12,6 +12,9 @@
     'location' => null,
     'image' => null,
     'alt' => null,
+    'badge' => null,
+    'host' => null,
+    'going' => null,
     'tag' => null,
     'tagTone' => 'info',
     'linkLabel' => null,
@@ -26,7 +29,13 @@
 
 <article {{ $attributes->class('event-card') }}>
     <div class="event-card__media">
-        <img class="event-card__photo" src="{{ $image }}" alt="{{ $alt }}" loading="lazy">
+        @if ($image)
+            <img class="event-card__photo" src="{{ $image }}" alt="{{ $alt }}" loading="lazy">
+        @endif
+
+        @if ($badge)
+            <span class="event-card__badge" aria-hidden="true">{{ $badge }}</span>
+        @endif
     </div>
 
     <div class="event-card__content">
@@ -40,15 +49,22 @@
 
         @if ($date)
             <p class="event-card__meta">
-                <x-icon name="calendar" />
+                <x-icon class="event-card__meta-icon" name="calendar" />
                 <span>{{ $date }}</span>
             </p>
         @endif
 
         @if ($location)
             <p class="event-card__meta">
-                <x-icon name="map-pin" />
+                <x-icon class="event-card__meta-icon" name="map-pin" />
                 <span>{{ $location }}</span>
+            </p>
+        @endif
+
+        @if ($host)
+            <p class="event-card__meta">
+                <x-icon class="event-card__meta-icon" name="users" />
+                <span>Hosted by <strong class="event-card__host">{{ $host }}</strong>@if ($going) | {{ $going }} going @endif</span>
             </p>
         @endif
 

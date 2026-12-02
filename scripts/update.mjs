@@ -5,7 +5,7 @@
  *
  *   composer run refresh   anywhere, Windows included
  *
- * The post-merge, post-checkout and post-rewrite hooks run it too.
+ * Run it yourself after a pull or a branch switch.
  *
  * A dependency tree is reinstalled only when its lockfile is newer than what was
  * last installed from it. The marker is touched afterwards, because an install
@@ -17,20 +17,16 @@
  * Written in Node rather than shell so that it runs the same on Windows.
  */
 
-import { execFileSync } from 'node:child_process'
 import { existsSync, rmSync, statSync, utimesSync } from 'node:fs'
+import { disarmOldHooks } from './lib/git.mjs'
 import { HOT_FILE, isFree, projectPorts } from './lib/ports.mjs'
+import { run } from './lib/run.mjs'
 import { php } from './lib/site.mjs'
 
-const isWindows = process.platform === 'win32'
 const c = {
   log: (s) => console.log(`\x1b[1;36m▶\x1b[0m ${s}`),
   ok: (s) => console.log(`\x1b[1;32m✓\x1b[0m ${s}`),
 }
-
-/** composer and npm are .bat/.cmd shims on Windows, which only a shell can run. */
-const run = (command, args) =>
-  execFileSync(command, args, { stdio: 'inherit', shell: isWindows && command !== php })
 
 const isNewer = (file, than) => !existsSync(than) || statSync(file).mtimeMs > statSync(than).mtimeMs
 
@@ -40,6 +36,8 @@ const touch = (file) => {
 }
 
 try {
+  if (disarmOldHooks()) c.log('old git hooks switched off (core.hooksPath removed)')
+
   const installed = 'vendor/composer/installed.json'
   if (!existsSync('vendor/autoload.php') || isNewer('composer.lock', installed)) {
     c.log('composer.lock changed — installing PHP dependencies…')
@@ -68,7 +66,7 @@ try {
 } catch (error) {
   // The failing command has already printed its own output through stdio:'inherit'.
   console.error(
-    `\x1b[1;31m✗\x1b[0m ${[error.path, ...(error.spawnargs ?? []).slice(1)].join(' ') || error.message} failed — fix the above, then run it again`,
+    `\x1b[1;31m✗\x1b[0m ${error.commandLine ?? error.message} failed — fix the above, then run it again`,
   )
   process.exitCode = 1
 }
