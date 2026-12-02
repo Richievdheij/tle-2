@@ -31,9 +31,9 @@
                             :href="$formatted_link"
                             :date="$formatted_date"
                             :location="$event->location"
-                            :image="$event->image_path"
+                            :image="$event->image_path ?? 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVawl2o0LVsuw0zePGk-WgJPyXGx-1B5YPUIvVkWo2_Q&s=10'"
+                            :alt="$event->title"
                             tag="Cleanup"
-                            alt="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVawl2o0LVsuw0zePGk-WgJPyXGx-1B5YPUIvVkWo2_Q&s=10"
                         />
                     </div>
                 @empty
