@@ -15,10 +15,6 @@ class Event extends Model
         'host_id', 'title', 'goal', 'impact', 'location',
         'starts_at', 'ends_at', 'image_path', 'status',
     ];
-    protected static function booted(): void
-    {
-
-    }
 
     public function host(): BelongsTo
     {
@@ -42,7 +38,7 @@ class Event extends Model
 
     public function donations(): HasMany
     {
-        return $this->hasMany(Donations::class);
+        return $this->hasMany(Donation::class);
     }
 
     protected function casts(): array
