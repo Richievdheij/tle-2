@@ -1,8 +1,9 @@
 {{--
     Page shell: <x-layouts.app title="Profile">…</x-layouts.app>.
-    Props: title (prepended to the app name in <title>). Optional $header slot renders a band above the content.
+    Props: title (prepended to the app name in <title>), flush (full-width sections with their own container).
+    Optional $header slot renders a band above the content.
 --}}
-@props(['title' => null])
+@props(['title' => null, 'flush' => false])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -28,11 +29,19 @@
                         </div>
                     @endisset
 
-                    <div class="container site__content">
-                        @include('partials.flash')
+                    @if ($flush)
+                        <div class="container site__flash">
+                            @include('partials.flash')
+                        </div>
 
                         {{ $slot }}
-                    </div>
+                    @else
+                        <div class="container site__content">
+                            @include('partials.flash')
+
+                            {{ $slot }}
+                        </div>
+                    @endif
                 </main>
             </div>
 

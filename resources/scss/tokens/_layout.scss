@@ -1,17 +1,18 @@
 @use '../abstracts/breakpoints' as *;
 
 :root {
-  --container-max: 80rem; // 1280px
-  --form-max: 40rem; //       640px
-  --auth-max: 28rem; //       448px
+  --container-max: 80rem;
+  --form-max: 40rem;
+  --auth-max: 28rem;
 
   --grid-columns: 4;
   --grid-gutter: var(--spacing-md);
   --page-margin: var(--spacing-lg);
 
-  --navbar-height: 5rem; // 80px
-  --menu-width: 15rem; //   240px
-  --search-width: 20rem; // 320px
+  --navbar-height: 5rem;
+  --wave-height: clamp(3rem, 8vw, 7.5rem);
+  --menu-width: 15rem;
+  --search-width: 20rem;
 
   --layer-raised: 1;
   --layer-sticky: 10;
@@ -23,7 +24,6 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
-  // WCAG 2.5.8 minimum target size.
   --target-min: 1.5rem;
 }
 
