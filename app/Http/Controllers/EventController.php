@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Event;
 use Illuminate\Http\Request;
 
 
@@ -14,7 +15,9 @@ class EventController extends Controller
         //
         $allowedFilters = [];
 
-        $events = [];
+        $events = Event::query()
+            ->orderBy('starts_at')
+            ->get();
 
         return view('events.index', [
             'events' => $events,
