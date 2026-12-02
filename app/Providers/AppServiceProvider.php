@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Support\Herd;
 use Illuminate\Foundation\DevCommands;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,6 +25,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->leaveServingToHerd();
+        $this->registerTodayDirective();
+    }
+
+    /**
+     * `@today` prints today's date in the app timezone as a <time> element, in the
+     * format from config('app.date_format'), so a page never needs a date by hand.
+     */
+    private function registerTodayDirective(): void
+    {
+        Blade::directive('today', static fn (): string => '<time datetime="<?php echo now()->toDateString(); ?>">'
+            ."<?php echo e(now()->format(config('app.date_format'))); ?></time>");
     }
 
     /**
