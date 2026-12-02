@@ -241,4 +241,67 @@
         </div>
 
     </section>
+
+    {{-- Your own impact page: how it works on the left, an example result on the right. --}}
+    <section class="impact-page" aria-labelledby="impact-page-heading">
+        <div class="container impact-page__inner">
+            <div class="impact-page__about">
+                <h2 class="impact-page__heading" id="impact-page-heading">Your own <span
+                        class="impact-page__highlight">impact</span> page</h2>
+                <p class="impact-page__lead">Everyone who contributes gets a page that shows what they did, whether
+                    they joined an event, hosted one or donated. Your details are never shown to other
+                    participants, and you decide what you share.</p>
+
+                <ol class="impact-page__steps" role="list">
+                    <li class="impact-page__step">
+                        <h3 class="impact-page__step-title">Every event ends with your contribution</h3>
+                        <p class="impact-page__step-text">Add what you did, with a photo if you like. It appears on the
+                            impact page of everyone who took part, like a small hall of fame.</p>
+                    </li>
+
+                    <li class="impact-page__step">
+                        <h3 class="impact-page__step-title">The host confirms you took part</h3>
+                        <p class="impact-page__step-text">Then it counts as an official contribution, next to any
+                            donations you made. The result, from the goal to the hours, arrives the same day.</p>
+                    </li>
+
+                    <li class="impact-page__step">
+                        <h3 class="impact-page__step-title">Share it if you like</h3>
+                        <p class="impact-page__step-text">Download a report or share the result. Friends who join
+                            through your link count too.</p>
+                    </li>
+                </ol>
+
+                <ul class="impact-page__extras" role="list">
+                    <li class="impact-page__extra">
+                        <x-icon class="impact-page__extra-icon" name="award" />
+                        <p><strong>Badges along the way:</strong> your first event, your first event as a host, a year
+                            of support. Your page also counts every event you joined. No rankings, just your own
+                            story.</p>
+                    </li>
+
+                    <li class="impact-page__extra">
+                        <x-icon class="impact-page__extra-icon" name="heart" />
+                        <p><strong>Hosting an event?</strong> Add a collection for the next one. Your donation link
+                            stays open until you close it, with no minimum and no target unless you set one yourself.
+                        </p>
+                    </li>
+                </ul>
+
+                <div class="impact-page__actions">
+                    <x-button variant="secondary" :href="route('register')">Set up your page</x-button>
+                    <x-arrow-link :href="url('faq')">How impact pages work</x-arrow-link>
+                </div>
+            </div>
+
+            <figure class="impact-page__example">
+                <img class="impact-page__example-image" src="{{ asset('images/home/impact-page-example.webp') }}"
+                    width="1232" height="858" loading="lazy"
+                    alt="Example result for your event: completed, 35% of the goal reached, 38 participants, 114 volunteer hours and 3 hours long, confirmed by your host, with buttons to download a report or share the result.">
+                <figcaption class="impact-page__caption">Example of what every event adds to your page</figcaption>
+            </figure>
+        </div>
+
+        <x-wave-edge to="inverse" />
+    </section>
 </x-layouts.app>
