@@ -26,9 +26,7 @@
 
 <article {{ $attributes->class('event-card') }}>
     <div class="event-card__media">
-        @if ($image)
-            <img class="event-card__photo" src="{{ $image }}" alt="{{ $alt }}" loading="lazy">
-        @endif
+        <img class="event-card__photo" src="{{ $image }}" alt="{{ $alt }}" loading="lazy">
     </div>
 
     <div class="event-card__content">

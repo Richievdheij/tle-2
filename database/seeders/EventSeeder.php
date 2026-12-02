@@ -39,7 +39,7 @@ class EventSeeder extends Seeder
                 'location' => 'City center, Rotterdam',
                 'starts_at' => '2026-12-06 10:00:00',
                 'ends_at' => '2026-12-06 13:00:00',
-                'image_path' => null,
+                'image_path' => "https://rotterdampartners-rp-website-p01.s3.eu-central-1.amazonaws.com/Wijnhaven_in_Rotterdam_header_image_b0d84a3eda.webp",
                 'status' => 'published',
             ],
             [
@@ -49,7 +49,7 @@ class EventSeeder extends Seeder
                 'location' => 'City center, Amsterdam',
                 'starts_at' => '2026-12-10 10:00:00',
                 'ends_at' => '2026-12-10 13:00:00',
-                'image_path' => null,
+                'image_path' => "https://dynamic-media.tacdn.com/media/photo-o/34/27/c4/a7/caption.jpg?f=webp&w=1000&h=700",
                 'status' => 'published',
             ],
             [
@@ -59,7 +59,7 @@ class EventSeeder extends Seeder
                 'location' => 'Maaskade, Rotterdam',
                 'starts_at' => '2026-12-13 09:30:00',
                 'ends_at' => '2026-12-13 12:30:00',
-                'image_path' => null,
+                'image_path' => "https://images.pubble.cloud/worker/jpg/quick/1920/20395/d9f3425a/content/2020/9/757de605-696c-4334-b064-3b1fb2a9e82d",
                 'status' => 'published',
             ],
             [
@@ -79,7 +79,7 @@ class EventSeeder extends Seeder
                 'location' => 'Westduinweg, Scheveningen',
                 'starts_at' => '2027-01-17 10:00:00',
                 'ends_at' => '2027-01-17 13:00:00',
-                'image_path' => null,
+                'image_path' => "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsUz2f-aFrcwfk3XO5P6oSJz5v4tflU_FjPTXx8NZvHJVVMu6maxk9rbw&s=10",
                 'status' => 'draft',
             ],
         ];
