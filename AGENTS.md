@@ -13,8 +13,8 @@ the single list, and CI calls the same scripts one per step.
 | ------------------ | ------------------------------------------------------------- |
 | Set up a clone     | `composer run setup`                                          |
 | Run it             | `composer run dev` · `composer site:status` · `composer stop` |
-| After a pull       | `composer run refresh` (the git hooks run it)                 |
-| Serve through Herd | `node scripts/herd.mjs` (`composer run setup` runs it)        |
+| After a pull       | `composer run refresh`                                        |
+| Serve through Herd | `composer herd` (`composer run setup` runs it)                |
 | Find the site URL  | `composer site:status` — the `site` line                      |
 | Check your work    | `composer verify` (about 7 seconds)                           |
 | Fix formatting     | `composer format`                                             |
@@ -35,9 +35,8 @@ after its issue number: `feature/12` for issue #12, `fix/27` for a defect. See
 
 `type(scope): subject` — lower case, imperative, no full stop, at most 90
 characters. Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore,
-revert. This is the recommended form, not a gate: the commit-msg hook and
-`composer commit-messages` warn about a message written another way and still accept
-it. A commit is never blocked over its wording.
+revert. This is the recommended form, not a gate: `composer commit-messages` warns about a
+message written another way and still accepts it. A commit is never blocked over its wording.
 
 ## Pull requests
 
@@ -49,8 +48,8 @@ itself: the tool, and what it did in this pull request.
 CaspervGameren is requested as reviewer by default
 ([.github/CODEOWNERS](.github/CODEOWNERS)), and a pull request into `develop`
 needs two approvals before it can merge. CI runs only on the release
-pull request from `develop` into `main`; into `develop`, the `pre-push` hook
-runs `composer verify`.
+pull request from `develop` into `main`; into `develop`, run `composer verify`
+yourself before you push. There are no git hooks.
 
 ## Never suppress a gate
 

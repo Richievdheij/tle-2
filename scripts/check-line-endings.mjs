@@ -5,8 +5,6 @@
  * it is worth the most on Windows: git there defaults to core.autocrlf=true, and
  * a CRLF checkout breaks this repository in ways that report the wrong cause.
  *
- *   .githooks/*     a CRLF shebang fails with `bad interpreter: /usr/bin/env sh^M`,
- *                   naming a path that exists.
  *   scripts/*.mjs   `.` in a JavaScript regex excludes \r, so a KEY=value pattern
  *                   matches nothing at all and the env renderer writes a file that
  *                   looks configured and holds no value.

@@ -33,6 +33,12 @@ echo json_encode([
 export const php = process.env.PHP_BINARY || 'php'
 
 /**
+ * The home directory Herd's configuration lives under. On Windows always the OS
+ * answer: Git Bash sets HOME to a /c/Users/... path that PHP cannot open.
+ */
+const home = () => (process.platform === 'win32' ? homedir() : process.env.HOME || homedir())
+
+/**
  * The site name `herd link` gives this folder: its name, in lower case.
  */
 export const herdSiteName = () => basename(process.cwd()).toLowerCase()
@@ -49,7 +55,7 @@ export function site(envFile = '.env') {
   let answer
   try {
     answer = JSON.parse(
-      execFileSync(php, ['-r', ASK_HERD, '--', process.env.HOME || homedir(), herdSiteName()], {
+      execFileSync(php, ['-r', ASK_HERD, '--', home(), herdSiteName()], {
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'ignore'],
       }),

@@ -26,7 +26,7 @@ Five rules adopted with it:
 
 The deadline escape hatch is agreed out loud, in advance: in the last 72 hours,
 working-but-red beats blocked-and-clean, and nobody has to ask permission to say
-so. `git push --no-verify` exists and is documented in the hook itself.
+so. `composer verify` is run by hand, so nothing blocks a push.
 
 ## The gate list
 
@@ -156,15 +156,12 @@ What stays is the part that was never platform-specific: `.gitattributes` pinnin
 `eol=lf`, and `check-line-endings.mjs` catching a CRLF file the moment it is
 committed, from whichever machine committed it.
 
-**Pre-push, not pre-commit.** A gate costing minutes on "I want to save my work"
-teaches people to stop committing, and the granular history is what a reviewer
-reads.
-
-**post-merge, post-checkout and post-rewrite run `composer run refresh`.** Herd serves the
-built assets whenever `composer run dev` is not running, so a pull that changes SCSS
-otherwise shows the old styling with nothing to say why. These hooks are
-conveniences, not gates: they never block, and print `composer run refresh` when
-it fails.
+**No git hooks.** They ran `composer verify` before a push and `composer run refresh`
+after a pull or branch switch, and on Windows they failed in ways that read like
+git errors: Herd's `php.bat`, `node` missing from a git client's PATH, a commit
+refused over a hook. Git now does only git. Run `composer run refresh` after a pull
+or branch switch and `composer verify` before a pull request. `composer run setup`
+and `composer run refresh` switch off the hooks an older clone still has configured.
 
 ## Deliberately not set up
 

@@ -3,8 +3,7 @@ paths:
   - composer.json
   - scripts/**
   - .github/**
-  - .githooks/**
-description: Conventions for the composer scripts, the check harness, the hooks and CI.
+description: Conventions for the composer scripts, the check harness and CI.
 ---
 
 # Toolchain
@@ -42,21 +41,17 @@ output format.
 - **Do not give one opinion two homes.** Larastan already owns `env()` outside
   `config/`, so `check-env-usage.mjs` owns only Blade, which PHPStan cannot see.
 
-## Hooks
+## No git hooks
 
-Tracked in `.githooks/`, armed by `composer run setup` through `core.hooksPath`, so
-the hook that runs is the hook in the diff. A new hook needs mode 100755 in the
-**index**:
+There are none, on purpose: they failed on Windows. Do not add one. Anything that
+should run after a pull belongs in `composer run refresh`, anything before a push
+in `composer verify`.
 
-```bash
-chmod +x .githooks/<name> && git update-index --chmod=+x .githooks/<name>
-```
+## Starting a process
 
-A hook at 644 is found and silently not run.
-
-`core.hooksPath` is local configuration, so a clone that never ran `composer run setup`
-has no hook and is told nothing. Every hook therefore has a second entry point
-that CI calls — that is what actually holds the line.
+Start `composer`, `npm`, `herd` or `php` through `run` in `scripts/lib/run.mjs`, and
+PHP as `php` from `scripts/lib/site.mjs`. On Windows those are .bat/.cmd shims that
+only start through cmd.exe.
 
 ## CI
 

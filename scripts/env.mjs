@@ -15,9 +15,9 @@
  */
 
 import { chmodSync, readFileSync, writeFileSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
 import { readEnvFile, render, unquote } from './lib/dotenv.mjs'
 import { pass, fail } from './lib/check.mjs'
+import { run } from './lib/run.mjs'
 import { php, site } from './lib/site.mjs'
 
 /**
@@ -191,7 +191,7 @@ function undeclaredPorts(values) {
 function generateApplicationKey(env) {
   if (env !== 'local') return false
   try {
-    execFileSync(php, ['artisan', 'key:generate', '--no-interaction'], { stdio: 'pipe' })
+    run(php, ['artisan', 'key:generate', '--no-interaction'], { stdio: 'pipe' })
     // Confirmed by reading the file back, not inferred from a zero exit status.
     // artisan can exit 0 having written nothing, and stdio:'pipe' swallows the
     // diagnostic — so the summary would report "APP_KEY generated" over an empty

@@ -13,6 +13,7 @@
 
 import { execFileSync } from 'node:child_process'
 import { fail, pass } from './lib/check.mjs'
+import { php } from './lib/site.mjs'
 
 const env = {
   connection: process.env.DB_CONNECTION ?? 'mysql',
@@ -63,7 +64,7 @@ try {
 `
 
 try {
-  const version = execFileSync('php', ['-r', probe], {
+  const version = execFileSync(php, ['-r', probe], {
     encoding: 'utf8',
     env: { ...process.env },
     stdio: ['ignore', 'pipe', 'pipe'],
