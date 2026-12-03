@@ -16,6 +16,7 @@ class EventController extends Controller
         $allowedFilters = [];
 
         $events = Event::query()
+            ->where('status', 'published')
             ->orderBy('starts_at')
             ->get();
 
@@ -47,6 +48,7 @@ class EventController extends Controller
     public function show(string $id)
     {
         //
+        return view('events.show', []);
     }
 
     /**
