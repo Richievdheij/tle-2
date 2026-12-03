@@ -46,7 +46,7 @@ use Illuminate\Support\Carbon;
  * the class line below. Registration then mails a verification link, and the
  * `verified` middleware keeps the dashboard closed until it has been followed.
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['first_name', 'last_name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable // implements \Illuminate\Contracts\Auth\MustVerifyEmail
 {
