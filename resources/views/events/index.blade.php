@@ -34,11 +34,6 @@
                 </div>
             @empty
                 <x-skeleton-card/>
-                <x-skeleton-card/>
-                <x-skeleton-card/>
-                <x-skeleton-card/>
-                <x-skeleton-card/>
-                <x-skeleton-card/>
             @endforelse
         </div>
         <section class="flex flex-col items-center gap-3 border-t border-gray-200 pt-8 text-center">
