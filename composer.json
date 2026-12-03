@@ -2,7 +2,7 @@
   "$schema": "https://getcomposer.org/schema.json",
   "name": "richievdheij/laravel-starter-template",
   "type": "project",
-  "description": "Laravel 13 project for TLE2: composer scripts as the front door, one gate list, a checked environment contract. All rights reserved.",
+  "description": "Laravel 13 project for OceanCleanse: composer scripts as the front door, one gate list, a checked environment contract. All rights reserved.",
   "keywords": [
     "laravel",
     "starter",

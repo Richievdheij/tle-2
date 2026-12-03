@@ -267,19 +267,13 @@
 
                     <li class="impact-page__step">
                         <h3 class="impact-page__step-title">Share it if you like</h3>
-                        <p class="impact-page__step-text">Download a report or share the result. Friends who join
-                            through your link count too.</p>
+                        <p class="impact-page__step-text">Copy the link to the event's public impact page, or download
+                            the result as an image for social media or as a PDF report. Other participants' personal
+                            details are never included.</p>
                     </li>
                 </ol>
 
                 <ul class="impact-page__extras" role="list">
-                    <li class="impact-page__extra">
-                        <x-icon class="impact-page__extra-icon" name="award" />
-                        <p><strong>Badges along the way:</strong> your first event, your first event as a host, a year
-                            of support. Your page also counts every event you joined. No rankings, just your own
-                            story.</p>
-                    </li>
-
                     <li class="impact-page__extra">
                         <x-icon class="impact-page__extra-icon" name="heart" />
                         <p><strong>Hosting an event?</strong> Add a collection for the next one. Your donation link

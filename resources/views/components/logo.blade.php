@@ -4,7 +4,7 @@
     <x-logo />
     <x-logo theme="dark" />
 
-    Props: theme: light|dark, name (defaults to config('app.name')), href (defaults to route('home'); false renders no link).
+    Props: theme: light|dark, name (defaults to the OceanCleanse wordmark), href (defaults to route('home'); false renders no link).
 --}}
 @props([
     'theme' => 'light',
@@ -13,7 +13,6 @@
 ])
 
 @php
-    $name ??= config('app.name');
     $href = $href === false ? null : ($href ?? route('home'));
     $tag = $href ? 'a' : 'span';
 @endphp
@@ -27,5 +26,9 @@
             <path d="M9 22C12 18 15 18 18 22C21 26 24 26 27 22C29 19.5 30.5 19 31 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
         </svg>
     </span>
-    <span class="logo__name">{{ $name }}</span>
+    @if ($name)
+        <span class="logo__name">{{ $name }}</span>
+    @else
+        <span class="logo__name"><span aria-hidden="true">OceanCl<span class="logo__accent">e</span>ans<span class="logo__accent">e</span></span><span class="sr-only">OceanCleanse</span></span>
+    @endif
 </{{ $tag }}>
