@@ -1,0 +1,183 @@
+@use '../abstracts' as *;
+
+.together {
+  padding-block-start: var(--spacing-xl);
+  background-color: var(--color-bg-page);
+
+  @include from('desktop') {
+    padding-block-start: var(--spacing-2xl);
+  }
+
+  &__card {
+    --color-focus-ring: var(--color-focus-ring-inverse);
+
+    padding-block: var(--spacing-3xl);
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+
+    @include from('desktop') {
+      padding-block: var(--spacing-4xl);
+    }
+  }
+
+  &__inner {
+    display: grid;
+    gap: var(--spacing-2xl);
+
+    @include from('desktop') {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 0;
+    }
+  }
+
+  &__totals,
+  &__contribution {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xl);
+  }
+
+  &__totals {
+    @include from('desktop') {
+      padding-inline-end: var(--spacing-4xl);
+      border-inline-end: 1px solid var(--color-border-inverse);
+    }
+  }
+
+  &__contribution {
+    padding-block-start: var(--spacing-2xl);
+    border-block-start: 1px solid var(--color-border-inverse);
+
+    @include from('desktop') {
+      padding-block-start: 0;
+      padding-inline-start: var(--spacing-4xl);
+      border-block-start: 0;
+    }
+  }
+
+  &__heading {
+    @include text('heading-1');
+
+    font-weight: var(--font-weight-extrabold);
+  }
+
+  &__highlight {
+    color: var(--color-text-inverse-accent);
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--spacing-xl) var(--spacing-2xl);
+    align-self: stretch;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--spacing-2xs);
+  }
+
+  &__value {
+    @include text('stat');
+
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__label {
+    @include text('body');
+  }
+
+  &__source {
+    @include text('body-small');
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+    color: var(--color-text-inverse-subtle);
+  }
+
+  &__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__question {
+    @include text('heading-5');
+
+    margin-block-end: var(--spacing-md);
+    padding: 0;
+  }
+
+  &__input {
+    @include visually-hidden;
+  }
+
+  &__choice {
+    @include text('body-bold');
+    @include transition((color, background-color, border-color));
+
+    display: inline-flex;
+    align-items: center;
+    min-block-size: calc(var(--target-min) * 2);
+    padding-inline: var(--spacing-sm);
+    border: 1px solid var(--color-border-inverse);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-text-inverse);
+    }
+
+    @include from('tablet') {
+      padding-inline: var(--spacing-md);
+    }
+  }
+
+  &__input:checked + &__choice {
+    border-color: var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+  }
+
+  &__input:focus-visible + &__choice {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  &__answers {
+    flex: 1;
+  }
+
+  &__answer {
+    @include text('heading-3');
+
+    max-inline-size: var(--measure);
+
+    & + & {
+      margin-block-start: var(--spacing-md);
+    }
+  }
+
+  @supports selector(:has(*)) {
+    &__answer {
+      display: none;
+    }
+
+    &__answer + &__answer {
+      margin-block-start: 0;
+    }
+
+    &:has(&__input[value='morning']:checked) &__answer--morning,
+    &:has(&__input[value='10']:checked) &__answer--10,
+    &:has(&__input[value='25']:checked) &__answer--25,
+    &:has(&__input[value='50']:checked) &__answer--50 {
+      display: block;
+    }
+  }
+}

@@ -1,11 +1,11 @@
-# TLE2
+# OceanCleanse
 
 Een website voor een (fictief) non-profit dat zee, stranden en oceanen schoon
 wil krijgen. Op dit moment kun je het goede doel alleen steunen door fysiek mee
 te helpen. Met deze website kan dat ook online: door te doneren, of door zelf
 een cleanup-event te starten of aan te sluiten bij een bestaand event.
 
-Het is een schoolproject (TLE2) in opdracht van **IO**.
+OceanCleanse is een schoolproject in opdracht van **IO**.
 De site draait op dummy data en gebruikt geen echt geld en geen echte betaalgegevens.
 
 ## Snel starten
@@ -31,8 +31,8 @@ Geen Herd? Draai `composer run dev` en open `http://localhost:8000`.
 
 `composer run setup` installeert de PHP- en frontend-dependencies, maakt `.env`
 met een application key, laat Herd de map serveren, maakt de MySQL-database
-`tle_2` aan, migreert en seedt hem, bouwt de CSS en JavaScript en zet de git
-hooks aan. Je kunt het veilig opnieuw draaien.
+`tle_2` aan, migreert en seedt hem en bouwt de CSS en JavaScript. Je kunt het
+veilig opnieuw draaien.
 
 Alleen de site toevoegen in de Herd-app is niet genoeg: zonder
 `composer run setup` zijn er geen `.env`, database en CSS, en krijg je een
@@ -52,20 +52,20 @@ voor Windows of een andere PHP 8.4.
 Alles werkt met de gewone Laravel-commando's (`composer`, `php artisan`, `npm`).
 `composer list` toont alle composer scripts met een korte uitleg.
 
-| Wat                                 | Commando                                        |
-| ----------------------------------- | ----------------------------------------------- |
-| De site openen (Herd)               | niets te draaien, open `https://tle-2.test`     |
-| Zien wat er draait en wat ontbreekt | `composer site:status`                          |
-| Live reload tijdens SCSS/JS/Blade   | `composer run dev`                              |
-| De tests draaien                    | `composer test`                                 |
-| Eén test draaien                    | `php artisan test --filter=<naam>`              |
-| Na een `git pull` of andere branch  | automatisch; met de hand `composer run refresh` |
-| Nieuwe migrations draaien           | `php artisan migrate`                           |
-| De database opnieuw opbouwen        | `php artisan migrate:fresh --seed`              |
-| CSS en JavaScript bouwen            | `npm run build`                                 |
-| Opmaak herstellen                   | `composer format`                               |
-| Alle checks van CI, vóór het pushen | `composer verify`                               |
-| Draaiende processen stoppen         | `composer stop`                                 |
+| Wat                                 | Commando                                    |
+| ----------------------------------- | ------------------------------------------- |
+| De site openen (Herd)               | niets te draaien, open `https://tle-2.test` |
+| Zien wat er draait en wat ontbreekt | `composer site:status`                      |
+| Live reload tijdens SCSS/JS/Blade   | `composer run dev` of `npm run dev`         |
+| De tests draaien                    | `composer test`                             |
+| Eén test draaien                    | `php artisan test --filter=<naam>`          |
+| Na een `git pull` of andere branch  | `composer run refresh`                      |
+| Nieuwe migrations draaien           | `php artisan migrate`                       |
+| De database opnieuw opbouwen        | `php artisan migrate:fresh --seed`          |
+| CSS en JavaScript bouwen            | `npm run build`                             |
+| Opmaak herstellen                   | `composer format`                           |
+| Alle checks van CI, vóór het pushen | `composer verify`                           |
+| Draaiende processen stoppen         | `composer stop`                             |
 
 **Voor de styling heb je `npm run dev` nooit nodig.** Herd serveert de gebouwde
 assets. `composer run dev` is alleen voor live reload: het draait Vite, de queue
@@ -73,10 +73,14 @@ listener en de log tail samen (plus `php artisan serve` als Herd de map niet
 serveert). Stop het met Ctrl-C; de pagina's vallen dan terug op de gebouwde
 assets. Draai per project maar één `composer run dev`.
 
-**Na een pull hoef je niets te onthouden.** De git hooks `post-merge`,
-`post-checkout` en `post-rewrite` draaien `composer run refresh`: nieuwe
-dependencies, nieuwe migrations en opnieuw gebouwde assets, in ongeveer een
-seconde als er niets veranderd is.
+**`npm run dev` of `composer run dev`.** `npm run dev` start alleen Vite, zoals in
+elk Laravel-project. `composer run dev` start alles in één keer: Vite, de queue
+listener en de log tail. Werkt `npm run dev` niet? Check dat `node -v` 24 of hoger
+is, dat de map `tle-2` heet en draai `composer run refresh`.
+
+**Na een pull of andere branch: `composer run refresh`.** Dat installeert nieuwe
+dependencies, draait nieuwe migrations en bouwt de assets opnieuw, in ongeveer een
+seconde als er niets veranderd is. Er zijn geen git hooks: git doet alleen git.
 
 ## Als er iets mis lijkt
 
@@ -152,7 +156,7 @@ in.
 git switch develop && git pull
 git switch -c feature/12 # 12 is het nummer van je issue
 # ... werk ...
-composer verify          # ongeveer zeven seconden; de pre-push hook draait het ook
+composer verify          # ongeveer zeven seconden; draai het zelf vóór het pushen
 git push -u origin feature/12
 ```
 

@@ -8,7 +8,7 @@
 # future `* text=auto` without `eol=lf` — or a contributor with a global
 # core.autocrlf=true — would otherwise reintroduce it:
 #
-#   *.sh, hooks     a CRLF shebang fails with `bad interpreter: /usr/bin/env sh^M`,
+#   *.sh            a CRLF shebang fails with `bad interpreter: /usr/bin/env sh^M`,
 #                   naming a path that exists.
 #   scripts/*.mjs   `.` in a JavaScript regex excludes \r, so a KEY=value pattern
 #                   matches NOTHING on a CRLF checkout, and the env renderer then
@@ -27,7 +27,6 @@
 *.blade.php        text eol=lf
 *.scss             text eol=lf
 *.md               text eol=lf
-.githooks/*        text eol=lf
 .env.example       text eol=lf
 .env.*.example     text eol=lf
 .gitmessage        text eol=lf

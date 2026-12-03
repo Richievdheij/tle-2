@@ -102,7 +102,7 @@ if (kill && pidsOn(vite.port)?.length === 0) {
 if (unprobed.length > 0) {
   fail(
     'stop',
-    'lsof is required to inspect ports and was not found on PATH. Install it, or stop the process by hand.',
+    `${process.platform === 'win32' ? 'netstat' : 'lsof'} is required to inspect ports and was not found on PATH. Install it, or stop the process by hand.`,
     () => {
       for (const { name, port } of unprobed) {
         console.error(

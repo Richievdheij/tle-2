@@ -2,7 +2,7 @@
   "$schema": "https://getcomposer.org/schema.json",
   "name": "richievdheij/laravel-starter-template",
   "type": "project",
-  "description": "Laravel 13 project for TLE2: composer scripts as the front door, one gate list, a checked environment contract. All rights reserved.",
+  "description": "Laravel 13 project for OceanCleanse: composer scripts as the front door, one gate list, a checked environment contract. All rights reserved.",
   "keywords": [
     "laravel",
     "starter",
@@ -50,7 +50,7 @@
       "Composer\\Config::disableProcessTimeout",
       "@composer install --no-interaction --prefer-dist",
       "npm ci",
-      "git config core.hooksPath .githooks",
+      "node scripts/remove-old-hooks.mjs",
       "git config commit.template .gitmessage",
       "node scripts/herd.mjs",
       "node scripts/env.mjs local",
@@ -68,6 +68,7 @@
       "node scripts/update.mjs"
     ],
     "site:status": "node scripts/status.mjs",
+    "herd": "node scripts/herd.mjs",
     "stop": "node scripts/ports.mjs --kill",
     "format": [
       "pint",
@@ -183,6 +184,7 @@
     "test": "Run the Unit, Feature and Arch suites",
     "refresh": "Bring dependencies, database and assets up to date after a pull",
     "site:status": "What is set up and what is running, read-only",
+    "herd": "Let Herd serve this folder at https://<folder>.test",
     "stop": "End this folder's dev session and free the project's ports",
     "format": "Rewrite PHP and frontend formatting in place",
     "format:check": "Check formatting, the manifest and the lockfile",

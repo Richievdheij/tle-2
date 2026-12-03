@@ -5,7 +5,7 @@
     <x-button variant="danger" icon="trash" type="submit">Delete</x-button>
     <x-button :href="route('home')">Back</x-button>
 
-    Props: variant: primary|accent|secondary|danger|ghost|link, href, type: button|submit|reset, icon, iconPosition: end|start, arrow, loading, disabled, block.
+    Props: variant: primary|accent|secondary|inverse|danger|ghost|link, href, type: button|submit|reset, icon, iconPosition: end|start, arrow, loading, disabled, block.
     One accent button per screen. Other attributes (form, command, commandfor, aria-*) land on the element.
 --}}
 @props([

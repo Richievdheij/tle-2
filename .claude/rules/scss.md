@@ -11,7 +11,7 @@ description: Conventions for the design system — tokens, cascade layers, BEM, 
 Dart Sass through `sass-embedded`. No Tailwind, and no utility framework is to be
 added — the tokens are the shared vocabulary that would otherwise be.
 
-The design system is the **TLE2 Styleguide** in Figma (file
+The design system is the **OceanCleanse Styleguide** in Figma (file
 `ZqeL3mWlzYdSCqkm87thcF`): its variables are the tokens, its components are the
 Blade components. When the two disagree, Figma is right and the code is the bug.
 

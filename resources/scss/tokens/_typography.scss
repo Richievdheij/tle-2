@@ -1,7 +1,5 @@
 @use '../abstracts/breakpoints' as *;
 
-// Each text style is five properties: size, line-height, weight, tracking (em) and case.
-
 :root {
   --font-family-sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
   --font-family-mono: 'Roboto Mono', ui-monospace, sfmono-regular, menlo, monospace;
@@ -9,6 +7,8 @@
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
 
   --text-display-size: 4rem;
   --text-display-line-height: 4rem;
@@ -118,11 +118,9 @@
   --text-data-small-tracking: 0;
   --text-data-small-case: none;
 
-  // About 70 characters.
   --measure: 40rem;
 }
 
-// The four largest styles step down on mobile so an uppercase H1 fits 360px.
 @include until('tablet') {
   :root {
     --text-display-size: 2.5rem;
