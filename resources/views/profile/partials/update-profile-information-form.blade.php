@@ -16,9 +16,18 @@
     @method('patch')
 
     <x-field
-        name="name"
-        label="Name"
-        :value="$user->name"
+        name="first_name"
+        label="First name"
+        :value="$user->first_name"
+        required
+        autofocus
+        autocomplete="name"
+    />
+
+    <x-field
+        name="last_name"
+        label="Last name"
+        :value="$user->last_name"
         required
         autofocus
         autocomplete="name"
