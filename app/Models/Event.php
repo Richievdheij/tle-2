@@ -26,12 +26,12 @@ class Event extends Model
         return $this->belongsToMany(Tag::class);
     }
 
-    public function event_participants(): HasMany
+    public function participants(): HasMany
     {
         return $this->hasMany(EventParticipant::class);
     }
 
-    public function event_results(): HasOne
+    public function results(): HasOne
     {
         return $this->hasOne(EventResult::class);
     }

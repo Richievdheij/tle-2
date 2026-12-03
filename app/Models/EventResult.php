@@ -10,10 +10,6 @@ class EventResult extends Model
     //
     protected $fillable = ["event_id", "user_id", "message"];
 
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
 
     public function event(): BelongsTo
     {
