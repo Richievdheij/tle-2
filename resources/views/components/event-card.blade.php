@@ -40,8 +40,8 @@
 
     <div class="event-card__content">
         @if ($tags?->isNotEmpty())
-            @foreach ($tags as $t)
-                <span class="event-card__tag"><x-tag :tone="$tagTone">{{ $t->name }}</x-tag></span>
+            @foreach ($tags as $tag)
+                <span class="event-card__tag"><x-tag :tone="$tagTone">{{ $tag->name }}</x-tag></span>
             @endforeach
         @endif
 
