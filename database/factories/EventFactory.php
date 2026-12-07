@@ -4,9 +4,9 @@ namespace Database\Factories;
 
 use Carbon\Carbon;
 use App\Models\Event;
-use App\Support\Faker\EventDetails;
-use App\Support\Faker\EventImage;
-use App\Support\Faker\EventName;
+use App\Support\Faker\Events\EventDetails;
+use App\Support\Faker\Events\EventImage;
+use App\Support\Faker\Events\EventName;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -45,7 +45,7 @@ class EventFactory extends Factory
             'status' => fake()->randomElement([
                 'review',
                 'accepted',
-                'started',
+                'published',
                 'ended',
             ]),
         ];

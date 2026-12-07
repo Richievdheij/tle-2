@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support\Faker;
+namespace App\Support\Faker\Events;
 
 class EventDetails
 {
