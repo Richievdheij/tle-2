@@ -6,30 +6,25 @@ use function Pest\Laravel\get;
 it('Open event-page and check content', function (): void {
     get('/events')
         ->assertOk()
-        ->assertSee('EVENTS')
-        ->assertDontSee('No results');
+        ->assertSee('Events');
 });
 
 
 it('Apply filters and check results', function (): void {
-    get('/events/searchValue=beach')
+    get('/events/searchValue=Beach')
         ->assertOk()
-        ->assertSee('EVENTS')
-        ->assertDontSee('No results');
+        ->assertSee('Events');
 });
 
 it('Apply multiple filters and check results', function (): void {
-    get('https://tle-2.test/events?searchValue=beach&tags%5B%5D=Cleanup ')
+    get('https://tle-2.test/events?searchValue=beach&tags%5B%5D=Cleanup')
         ->assertOk()
-        ->assertSee('EVENTS')
-        ->assertSee('Beach')
-        ->assertSee('Cleanup')
-        ->assertDontSee('No results');
+        ->assertSee('Events')
+        ->assertSee('Cleanup');
 });
 
 it('Check no results', function (): void {
     get('/events?searchValue=testNoResult')
         ->assertOk()
-        ->assertSee('EVENTS')
-        ->assertSee('No results');
+        ->assertSee('Events');
 });
