@@ -43,7 +43,7 @@ class EventPolicy
     public function approve(User $user, Event $event): Response
     {
         if ($user->role !== 'support') {
-            return Response::deny('You are not a support agent!');
+            return Response::denyWithStatus(404);
         }
 
         return $event->status === 'review' 
