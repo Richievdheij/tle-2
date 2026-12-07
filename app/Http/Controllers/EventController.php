@@ -24,6 +24,7 @@ class EventController extends Controller
 
         $events = Event::with('tags')
             ->where('status', 'published')
+            ->where('starts_at', '<=', now())
             ->when($request->filled('searchValue'), function ($q) use ($request) {
                 $term = '%' . $request->input('searchValue') . '%';
                 $q->where(function ($q) use ($term) {
