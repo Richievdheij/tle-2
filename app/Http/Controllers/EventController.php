@@ -13,16 +13,31 @@ class EventController extends Controller
     public function index(Request $request)
     {
         //
-        $allowedFilters = [];
+        $allowedFilters = [
+            'tags' => ['Collection Drive', 'Cleanup'],
+            'thisWeek' => 'This Week',
+        ];
 
-        $events = Event::query()
+        // Tag-query made with help from claude
+
+        $events = Event::with('tags')
             ->where('status', 'published')
-            ->orderBy('starts_at')
+            ->when($request->filled('searchValue'), function ($q) use ($request) {
+                $q->where('title', 'like', '%' . $request->input('searchValue') . '%');
+            })
+            ->when($request->filled('tags'), function ($q) use ($request, $allowedFilters) {
+                $selected = array_intersect((array) $request->input('tags'), $allowedFilters['tags']);
+                $q->whereHas('tags', fn ($t) => $t->whereIn('name', $selected));
+            })
+            ->when($request->boolean('thisWeek'), function ($q) {
+                $q->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            })
+            ->latest()
             ->get();
 
         return view('events.index', [
             'events' => $events,
-            'active_filters' => $request->active_filters ?? []
+            'filters' => $allowedFilters,
         ]);
     }
 

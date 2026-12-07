@@ -15,7 +15,7 @@
     'badge' => null,
     'host' => null,
     'going' => null,
-    'tag' => null,
+    'tags' => null,
     'tagTone' => 'info',
     'linkLabel' => null,
     'level' => 3,
@@ -39,8 +39,10 @@
     </div>
 
     <div class="event-card__content">
-        @if ($tag)
-            <span class="event-card__tag"><x-tag :tone="$tagTone">{{ $tag }}</x-tag></span>
+        @if ($tags?->isNotEmpty())
+            @foreach ($tags as $t)
+                <span class="event-card__tag"><x-tag :tone="$tagTone">{{ $t->name }}</x-tag></span>
+            @endforeach
         @endif
 
         <h{{ $level }} class="event-card__title">
