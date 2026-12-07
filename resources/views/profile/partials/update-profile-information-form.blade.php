@@ -42,6 +42,91 @@
         autocomplete="username"
     />
 
+    {{--    <x-field--}}
+    {{--        name="address"--}}
+    {{--        type="address"--}}
+    {{--        label="Billing address"--}}
+    {{--        :value="$user->billing_address"--}}
+    {{--        required--}}
+    {{--        autocomplete="address"--}}
+    {{--    />--}}
+
+    {{--    <x-field--}}
+    {{--        name="city"--}}
+    {{--        type="city"--}}
+    {{--        label="City"--}}
+    {{--        :value="$user->city"--}}
+    {{--        required--}}
+    {{--        autocomplete="city"--}}
+    {{--    />--}}
+
+    {{--    <x-field--}}
+    {{--        name="zip-code"--}}
+    {{--        type="zip-code"--}}
+    {{--        label="ZIP code"--}}
+    {{--        :value="$user->zip_code"--}}
+    {{--        required--}}
+    {{--        autocomplete="zip-code"--}}
+    {{--    />--}}
+
+    {{--    <x-field--}}
+    {{--        name="country"--}}
+    {{--        type="country"--}}
+    {{--        label="Country"--}}
+    {{--        :value="$user->country"--}}
+    {{--        required--}}
+    {{--        autocomplete="country"--}}
+    {{--    />--}}
+
+
+    @php
+        $hasAddress = filled($user->billing_address)
+            || filled($user->city)
+            || filled($user->zip_code)
+            || filled($user->country);
+    @endphp
+
+    {{-- Place this after the email field, replacing the existing address fields. --}}
+    <div>
+        <legend>
+            {{ $hasAddress ? 'Edit billing address' : 'Add billing address' }}
+        </legend>
+
+        <p>
+            {{ $hasAddress
+                ? 'Update any of your billing address details.'
+                : 'Billing address details are optional. Fill in any details you have.' }}
+        </p>
+
+        <x-field
+            name="billing_address"
+            label="Billing address"
+            :value="$user->billing_address"
+            autocomplete="address-line1"
+        />
+
+        <x-field
+            name="city"
+            label="City"
+            :value="$user->city"
+            autocomplete="address-level2"
+        />
+
+        <x-field
+            name="zip_code"
+            label="ZIP code"
+            :value="$user->zip_code"
+            autocomplete="postal-code"
+        />
+
+        <x-field
+            name="country"
+            label="Country"
+            :value="$user->country"
+            autocomplete="country-name"
+        />
+    </div>
+
     @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
         <x-alert role="status" :dismissible="false">
             Your email address is unverified.
