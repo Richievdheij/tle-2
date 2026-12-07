@@ -20,7 +20,8 @@ it('registers a new user, logs them in and announces it', function (): void {
     Event::fake([Registered::class]);
 
     $response = post('/register', [
-        'name' => 'Test User',
+        'first_name' => 'Test',
+        'last_name' => 'User',
         'email' => 'test@example.com',
         'password' => 'password',
         'password_confirmation' => 'password',
@@ -37,7 +38,8 @@ it('refuses an email address that already has an account', function (): void {
     User::factory()->create(['email' => 'taken@example.com']);
 
     $response = post('/register', [
-        'name' => 'Test User',
+        'first_name' => 'Test',
+        'last_name' => 'User',
         'email' => 'taken@example.com',
         'password' => 'password',
         'password_confirmation' => 'password',
@@ -50,7 +52,8 @@ it('refuses an email address that already has an account', function (): void {
 
 it('refuses a password that was not confirmed', function (): void {
     $response = post('/register', [
-        'name' => 'Test User',
+        'first_name' => 'Test',
+        'last_name' => 'User',
         'email' => 'test@example.com',
         'password' => 'password',
         'password_confirmation' => 'something-else',
@@ -63,7 +66,8 @@ it('refuses a password that was not confirmed', function (): void {
 
 it('refuses an email address with capitals', function (): void {
     $response = post('/register', [
-        'name' => 'Test User',
+        'first_name' => 'Test',
+        'last_name' => 'User',
         'email' => 'Test@Example.com',
         'password' => 'password',
         'password_confirmation' => 'password',

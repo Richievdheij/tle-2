@@ -18,6 +18,10 @@ class EventSeeder extends Seeder
      */
     public function run(): void
     {
+        if (DB::table('events')->exists()) {
+            return;
+        }
+
         $host = User::query()->first() ?? User::factory()->create();
         $now = now();
 

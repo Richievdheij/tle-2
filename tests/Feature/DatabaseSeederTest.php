@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Event;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 
@@ -14,7 +15,11 @@ use Database\Seeders\DatabaseSeeder;
 
 it('can seed a database that has already been seeded', function (): void {
     $this->seed(DatabaseSeeder::class);
+    $events = Event::query()->count();
+
     $this->seed(DatabaseSeeder::class);
 
-    expect(User::query()->where('email', 'test@example.com')->count())->toBe(1);
+    expect(User::query()->where('email', 'test@example.com')->count())->toBe(1)
+        ->and($events)->toBeGreaterThan(0)
+        ->and(Event::query()->count())->toBe($events);
 });
