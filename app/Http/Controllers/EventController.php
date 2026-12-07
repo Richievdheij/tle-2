@@ -39,7 +39,7 @@ class EventController extends Controller
             ->when($request->boolean('thisWeek'), function ($q) {
                 $q->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
             })
-            ->latest()
+            ->orderBy('starts_at', 'desc')
             ->get();
 
         return view('events.index', [
