@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\Event;
 use App\Models\User;
-use Database\Factories\EventFactory;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +25,7 @@ class EventSeeder extends Seeder
 
         $host = User::query()->first() ?? User::factory()->create();
 
-        EventFactory::new()
+        Event::factory()
             ->count(10)
             ->create([
                 'host_id' => $host->id,
