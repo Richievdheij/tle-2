@@ -23,7 +23,11 @@ class EventController extends Controller
         $events = Event::with('tags')
             ->where('status', 'published')
             ->when($request->filled('searchValue'), function ($q) use ($request) {
-                $q->where('title', 'like', '%' . $request->input('searchValue') . '%');
+                $term = '%' . $request->input('searchValue') . '%';
+                $q->where(function ($q) use ($term) {
+                    $q->where('title', 'like', $term)
+                        ->orWhere('location', 'like', $term);
+                });
             })
             ->when($request->filled('tags'), function ($q) use ($request, $allowedFilters) {
                 $selected = array_intersect((array) $request->input('tags'), $allowedFilters['tags']);
