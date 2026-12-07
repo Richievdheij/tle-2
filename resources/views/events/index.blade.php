@@ -8,13 +8,10 @@
     <div class="container flex flex-col gap-8 pb-10">
         <div class="-mt-8 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
             <form method="GET" action="{{ url()->current() }}" class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex gap-2">
+                <div class="flex w-full gap-2 md:max-w-md">
                     <input type="text" name="searchValue" value="{{ request('searchValue') }}" placeholder="Search for event-title or location"
-                           class="rounded-sm border border-[#003B5C]/30 bg-white px-3 py-2 text-xs text-[#003B5C] placeholder:text-[#003B5C]/50 focus:border-[#003B5C] focus:outline-none focus:ring-1 focus:ring-[#00C8E0]">
-                    <button type="submit"
-                            class="rounded-sm bg-[#003B5C] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-[#00506f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8E0] focus-visible:ring-offset-1">
-                        Zoek
-                    </button>
+                           class="min-w-0 flex-1 rounded-sm border border-[#003B5C]/30 bg-white px-3 py-2 text-xs text-[#003B5C] placeholder:text-[#003B5C]/50 focus:border-[#003B5C] focus:outline-none focus:ring-1 focus:ring-[#00C8E0]">
+                    <x-button variant="primary" type="submit">Zoek</x-button>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     @foreach ($filters as $key => $value)
