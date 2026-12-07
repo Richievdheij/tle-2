@@ -21,7 +21,7 @@ class EventController extends Controller
 
     public function store(Request $request) {
         request()->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255'],
             'location' => ['required', 'string', 'max:255'],
             'date' => ['required', 'date'],
             'starts_at' => ['required'],
@@ -36,7 +36,7 @@ class EventController extends Controller
 
         $event = new Event();
         $event->host_id = Auth::user()->id;
-        $event->name = $request->input('name');
+        $event->title = $request->input('title');
         $event->starts_at = $starting_dateTime;
         $event->ends_at = $ending_dateTime;
         $event->title = $request->input('title');
@@ -45,12 +45,12 @@ class EventController extends Controller
         $event->impact = $request->input('impact');
         $event->status = 1;    ## still need to decide what number means what.
 
-        $nameOfFile = $request->file('img_link')->storePublicly('public/entree_images', 'public');
+        $nameOfFile = $request->file('img_link')->storePublicly('public/event_images', 'public');
         $event->image_path = $nameOfFile; //to store the link to the image in the DB
 
 //        dd($event);
 
-//        $event->save();
+        $event->save();
 
 //        dd($request->input('tags'));
         if ($request->input('tags') != null) {
