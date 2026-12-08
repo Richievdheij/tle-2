@@ -42,13 +42,12 @@ class EventFactory extends Factory
                 fake()->numberBetween(2, 5)
             ),
             'image_path' => (new EventImage())->imagePath() ?? null,
-            // 'status' => fake()->randomElement([
-            //     'review',
-            //     'accepted',
-            //     'published',
-            //     'ended',
-            // ]),
+            'status' => fake()->randomElement([
+                'review',
+                'accepted',
+                'published',
+                'ended',
+            ]),
         ];
     }
 }
-// Database query op alle statussen, ales behalve published? rest word published
