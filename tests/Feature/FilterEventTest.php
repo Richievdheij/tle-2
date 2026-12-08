@@ -20,7 +20,8 @@ it('Apply multiple filters and check results', function (): void {
     get('https://tle-2.test/events?searchValue=beach&tags%5B%5D=Cleanup')
         ->assertOk()
         ->assertSee('Events')
-        ->assertSee('Cleanup');
+        ->assertSee('Cleanup')
+        ->assertDontSee('Beach');
 });
 
 it('Check no results', function (): void {
