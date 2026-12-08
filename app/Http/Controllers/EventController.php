@@ -24,7 +24,7 @@ class EventController extends Controller
 
         $events = Event::with('tags')
             ->where('status', 'published')
-            ->where('starts_at', '<=', now())
+            ->where('starts_at', '>=', now())
             ->when($request->filled('searchValue'), function ($q) use ($request) {
                 $term = '%' . $request->input('searchValue') . '%';
                 $q->where(function ($q) use ($term) {
@@ -39,7 +39,7 @@ class EventController extends Controller
             ->when($request->boolean('thisWeek'), function ($q) {
                 $q->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
             })
-            ->orderBy('starts_at', 'desc')
+            >orderBy('starts_at', 'asc')
             ->get();
 
         return view('events.index', [
