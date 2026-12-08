@@ -41,13 +41,14 @@ class EventFactory extends Factory
             'ends_at' => $startsAt->copy()->addHours(
                 fake()->numberBetween(2, 5)
             ),
-            'image_path' => (new EventImage())->imagePath(),
-            'status' => fake()->randomElement([
-                'review',
-                'accepted',
-                'published',
-                'ended',
-            ]),
+            'image_path' => (new EventImage())->imagePath() ?? null,
+            // 'status' => fake()->randomElement([
+            //     'review',
+            //     'accepted',
+            //     'published',
+            //     'ended',
+            // ]),
         ];
     }
 }
+// Database query op alle statussen, ales behalve published? rest word published
