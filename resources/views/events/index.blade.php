@@ -1,3 +1,8 @@
+@vite(['resources/scss/main.scss', 'resources/css/tailwind.css', 'resources/js/app.js'])
+@props([
+    'filters',
+    'events',
+])
 <x-layouts.app flush>
     <x-page-header
         title="Events"
