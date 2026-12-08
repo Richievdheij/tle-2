@@ -3,5 +3,3 @@
  * rule here always wins over the design system. Every token (var(--spacing-md))
  * and every class (.button, .text-heading-1) is available; native nesting works.
  */
-@import "tailwindcss";
-@source "../views/**/*.blade.php";

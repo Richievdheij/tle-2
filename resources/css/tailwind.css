@@ -1,4 +1,15 @@
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
-@source "../views/**/*.blade.php";
+/* Tailwind, only for classes that start with tw: — see docs/tailwind.md. No Preflight and no layers, on purpose. */
+@import 'tailwindcss/theme.css' prefix(tw);
+@import 'tailwindcss/utilities.css' prefix(tw) source(none);
+
+@source '../views';
+@source '../js';
+
+@theme {
+  --color-*: initial;
+
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 80rem;
+  --breakpoint-wide: 120rem;
+}
