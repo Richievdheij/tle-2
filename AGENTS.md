@@ -1,6 +1,7 @@
 # Agent guide
 
-Laravel 13 on PHP 8.4. Blade + Vite + SCSS, no Tailwind, no frontend framework.
+Laravel 13 on PHP 8.4. Blade + Vite + SCSS, no frontend framework.
+Tailwind is opt-in: only classes that start with `tw:` work, see [docs/tailwind.md](docs/tailwind.md).
 Pest 5, Larastan level 9, Pint for PHP layout, Prettier for everything else.
 
 ## Composer is the front door
