@@ -8,15 +8,20 @@ use Illuminate\Database\Seeder;
 
 class TagSeeder extends Seeder
 {
+    /**
+     * Run the database seeds.
+     */
     public function run(): void
     {
-        $tags = collect(['Collection Drive', 'Cleanup'])
-            ->map(fn (string $name) => Tag::firstOrCreate(['name' => $name]));
+        $names = [
+            'Clean up',
+            'Collection',
+        ];
 
-        Event::all()->each(function (Event $event) use ($tags) {
-            $event->tags()->syncWithoutDetaching([
-                $tags->random()->id,
-            ]);
-        });
+        foreach ($names as $name) {
+            Tag::firstOrCreate(['name' => $name]);
+        }
+
+        // Tag::factory()->count(2)->create();
     }
 }
