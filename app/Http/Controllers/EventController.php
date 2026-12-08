@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 use App\Models\Event;
 use Illuminate\Http\Request;
@@ -13,16 +15,36 @@ class EventController extends Controller
     public function index(Request $request)
     {
         //
-        $allowedFilters = [];
+        $allowedFilters = [
+            'tags' => ['Collection Drive', 'Cleanup'],
+            'thisWeek' => 'This Week',
+        ];
 
-        $events = Event::query()
+        // Tag-query made with help from claude
+
+        $events = Event::with('tags')
             ->where('status', 'published')
-            ->orderBy('starts_at')
+            ->where('starts_at', '>=', now())
+            ->when($request->filled('searchValue'), function ($q) use ($request) {
+                $term = '%' . $request->input('searchValue') . '%';
+                $q->where(function ($q) use ($term) {
+                    $q->where('title', 'like', $term)
+                        ->orWhere('location', 'like', $term);
+                });
+            })
+            ->when($request->filled('tags'), function ($q) use ($request, $allowedFilters) {
+                $selected = array_intersect((array) $request->input('tags'), $allowedFilters['tags']);
+                $q->whereHas('tags', fn ($t) => $t->whereIn('name', $selected));
+            })
+            ->when($request->boolean('thisWeek'), function ($q) {
+                $q->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            })
+            ->orderBy('starts_at', 'asc')
             ->get();
 
         return view('events.index', [
             'events' => $events,
-            'active_filters' => $request->active_filters ?? []
+            'filters' => $allowedFilters,
         ]);
     }
 

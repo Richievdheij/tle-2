@@ -7,12 +7,42 @@
     />
     <div class="container flex flex-col gap-8 pb-10">
         <div class="-mt-8 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
-            <div class="order-1 w-full min-w-0 md:max-w-sm md:flex-1">
-                <x-search-bar open="true" for="event-search"/>
-            </div>
-            <div class="order-2 flex flex-wrap items-center gap-2">
-                <x-quick-filters :filters="$active_filters" label="test"/>
-            </div>
+            <form method="GET" action="{{ url()->current() }}" class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex w-full gap-2 md:max-w-md">
+                    <label class="sr-only" for="event-search">Search events by title or location</label>
+                    <input id="event-search" type="text" name="searchValue" value="{{ request('searchValue') }}" placeholder="Search for event-title or location"
+                           class="min-w-0 flex-1 rounded-sm border border-[#003B5C]/30 bg-white px-3 py-2 text-xs text-[#003B5C] placeholder:text-[#003B5C]/50 focus:border-[#003B5C] focus:outline-none focus:ring-1 focus:ring-[#00C8E0]">
+                    <x-button variant="primary" type="submit">Zoek</x-button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    @foreach ($filters as $key => $value)
+                        @if (is_array($value))
+                            @foreach ($value as $tagName)
+                                <label class="cursor-pointer rounded-sm border border-[#003B5C]/20 bg-white px-3 py-2 text-xs font-semibold uppercase tracking-wide text-[#003B5C] transition
+                          hover:border-[#00C8E0] hover:bg-[#00C8E0]/10
+                          has-[:checked]:border-[#003B5C] has-[:checked]:bg-[#003B5C] has-[:checked]:text-white
+                          has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#00C8E0] has-[:focus-visible]:ring-offset-1">
+                                    <input type="checkbox" name="{{ $key }}[]" value="{{ $tagName }}" class="sr-only"
+                                           @checked(in_array($tagName, (array) request($key, []))) onchange="this.form.submit()">
+                                    {{ $tagName }}
+                                </label>
+                            @endforeach
+                        @else
+                            <label class="cursor-pointer rounded-sm border border-[#003B5C]/20 bg-white px-3 py-2 text-xs font-semibold uppercase tracking-wide text-[#003B5C] transition
+                      hover:border-[#00C8E0] hover:bg-[#00C8E0]/10
+                      has-[:checked]:border-[#003B5C] has-[:checked]:bg-[#003B5C] has-[:checked]:text-white
+                      has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#00C8E0] has-[:focus-visible]:ring-offset-1">
+                                <input type="checkbox" name="{{ $key }}" value="1" class="sr-only"
+                                       @checked(request()->boolean($key)) onchange="this.form.submit()">
+                                {{ $value }}
+                            </label>
+                        @endif
+                    @endforeach
+                        <x-button variant="secondary" :href="url()->current()">
+                            Clear filters
+                        </x-button>
+                </div>
+            </form>
         </div>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
             @forelse($events as $event)
@@ -29,11 +59,16 @@
                         :location="$event->location"
                         :image="$event->image_path ?? 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVawl2o0LVsuw0zePGk-WgJPyXGx-1B5YPUIvVkWo2_Q&s=10'"
                         :alt="$event->title"
-                        tag="Cleanup"
+                        :tags="$event->tags"
                     />
                 </div>
             @empty
-                <x-skeleton-card/>
+                <div class="col-span-full flex flex-col items-center gap-4 text-center">
+                    <x-alert tone="warning" title="No results">No events found</x-alert>
+                    <x-button variant="secondary" :href="url()->current()">
+                        Refresh without filters
+                    </x-button>
+                </div>
             @endforelse
         </div>
         <section class="flex flex-col items-center gap-3 border-t border-gray-200 pt-8 text-center">

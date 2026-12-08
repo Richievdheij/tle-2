@@ -24,6 +24,19 @@ class DatabaseSeeder extends Seeder
                 'email' => 'test@example.com',
             ]);
         }
-        $this->call(EventSeeder::class);
+
+        if (!User::query()->where('email', 'support@example.com')->exists()) {
+            User::factory()->create([
+                'role' => 'support',
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'email' => 'support@example.com',
+            ]);
+        }
+
+        $this->call([
+            EventSeeder::class,
+            TagSeeder::class,
+        ]);
     }
 }
