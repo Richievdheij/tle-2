@@ -89,6 +89,7 @@
         </div>
         <div>
             <div>
+{{--                Shows image in input field--}}
                 <script lang="js">
                     function readURL(input) {
                         if (input.files && input.files[0]) {
