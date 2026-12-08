@@ -37,9 +37,9 @@
                             </label>
                         @endif
                     @endforeach
-                    <x-button variant="secondary">
-                        <a href="{{ url()->current() }}">Clear filters</a>
-                    </x-button>
+                        <x-button variant="secondary" :href="url()->current()">
+                            Clear filters
+                        </x-button>
                 </div>
             </form>
         </div>
@@ -64,8 +64,8 @@
             @empty
                 <div class="col-span-full flex flex-col items-center gap-4 text-center">
                     <x-alert tone="warning" title="No results">No events found</x-alert>
-                    <x-button variant="secondary">
-                        <a href="{{ url()->current() }}">Refresh without filters</a>
+                    <x-button variant="secondary" :href="url()->current()">
+                        Refresh without filters
                     </x-button>
                 </div>
             @endforelse
