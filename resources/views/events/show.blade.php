@@ -10,7 +10,7 @@
     <x-page-header
         title="Events"
         :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events', 'href' => route('events.index')], ['label' => $event->title, 'href' => url()->current()]]"
-        class="tw:-mt-20 tw:-mb-10"
+        class="-mt-20"
         details="Everything you need to kow about the event."
     />
     <div class="container tw:grid tw:items-start tw:gap-6 tw:pb-10 tw:lg:grid-cols-[1fr_16rem]">
