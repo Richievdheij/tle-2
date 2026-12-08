@@ -70,10 +70,7 @@ class EventController extends Controller
     public function show(string $id)
     {
         //
-        $event = Event::with(['tags', 'participants'])
-            ->findOrFail($id);
-
-        return view('events.show', ['event' => $event]);
+        return view('events.show', []);
     }
 
     /**
