@@ -1,3 +1,8 @@
+@vite(['resources/scss/main.scss', 'resources/css/tailwind.css', 'resources/js/app.js'])
+@props([
+    'filters',
+    'events',
+])
 <x-layouts.app flush>
     <x-page-header
         title="Events"
@@ -36,9 +41,9 @@
                             </label>
                         @endif
                     @endforeach
-                        <x-button variant="secondary" :href="url()->current()">
-                            Clear filters
-                        </x-button>
+                    <x-button variant="secondary" :href="url()->current()">
+                        Clear filters
+                    </x-button>
                 </div>
             </form>
         </div>
