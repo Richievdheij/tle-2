@@ -11,7 +11,7 @@ it('Open event-page and check content', function (): void {
 
 
 it('Apply filters and check results', function (): void {
-    get('/events/searchValue=Beach')
+    get('/events?searchValue=Beach')
         ->assertOk()
         ->assertSee('Events');
 });

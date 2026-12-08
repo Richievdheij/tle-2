@@ -9,7 +9,8 @@
         <div class="-mt-8 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
             <form method="GET" action="{{ url()->current() }}" class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex w-full gap-2 md:max-w-md">
-                    <input type="text" name="searchValue" value="{{ request('searchValue') }}" placeholder="Search for event-title or location"
+                    <label class="sr-only" for="event-search">Search events by title or location</label>
+                    <input id="event-search" type="text" name="searchValue" value="{{ request('searchValue') }}" placeholder="Search for event-title or location"
                            class="min-w-0 flex-1 rounded-sm border border-[#003B5C]/30 bg-white px-3 py-2 text-xs text-[#003B5C] placeholder:text-[#003B5C]/50 focus:border-[#003B5C] focus:outline-none focus:ring-1 focus:ring-[#00C8E0]">
                     <x-button variant="primary" type="submit">Zoek</x-button>
                 </div>
