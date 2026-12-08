@@ -1,16 +1,18 @@
 /**
  * Port probing, in Node rather than shell so `composer run dev`, `composer stop` and
- * `composer site:status` behave the same on macOS and Linux — and under WSL2, which is
+ * `composer site:status` behave the same on macOS, Linux and Windows. WSL2 is
  * Linux and therefore not a special case.
  *
- * Everything that shells out is confined to `pidsOn`; nothing else here has to
- * know how a platform lists its listeners.
+ * macOS and Linux list listeners with `lsof`, Windows with `netstat`. Nothing
+ * outside this file has to know which.
  */
 
 import net from 'node:net'
 import { execFileSync } from 'node:child_process'
 import { realpathSync } from 'node:fs'
 import { readEnvFile, unquote } from './dotenv.mjs'
+
+const isWindows = process.platform === 'win32'
 
 /** Written by laravel-vite-plugin while Vite runs; Laravel serves assets from it. */
 export const HOT_FILE = 'public/hot'
@@ -57,6 +59,8 @@ export function isFree(port, host = '127.0.0.1') {
  * working when the system is in a bad state.
  */
 export function pidsOn(port) {
+  if (isWindows) return windowsPidsOn(port)
+
   try {
     // -sTCP:LISTEN is not optional. Without it this also matches the script's own
     // outbound connection to the port, and `composer stop` kills itself.
@@ -71,6 +75,32 @@ export function pidsOn(port) {
     // is a normal, empty answer rather than a broken probe.
     return error.code === 'ENOENT' ? null : []
   }
+}
+
+/**
+ * `netstat -ano` on Windows. A listening socket is recognised by its foreign
+ * address (`0.0.0.0:0` or `[::]:0`) rather than by the word LISTENING, which
+ * Windows translates into the system language.
+ */
+function windowsPidsOn(port) {
+  let output
+  try {
+    output = execFileSync('netstat', ['-ano'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+  } catch (error) {
+    return error.code === 'ENOENT' ? null : []
+  }
+
+  const pids = new Set()
+  for (const line of output.split(/\r?\n/)) {
+    const [protocol, local, foreign, ...rest] = line.trim().split(/\s+/)
+    const pid = rest.at(-1)
+    if (protocol !== 'TCP' || !/^(0\.0\.0\.0|\[::\]):0$/.test(foreign ?? '')) continue
+    if (local?.endsWith(`:${port}`) && pid && pid !== '0') pids.add(pid)
+  }
+  return [...pids]
 }
 
 /**
@@ -98,8 +128,16 @@ export function isReachable(host, port, timeout = 1500) {
   })
 }
 
+/**
+ * Stops a process. On Windows with `taskkill /T`, so the children it started go
+ * too: Vite under npm, or the processes under `php artisan dev`.
+ */
 export function killPid(pid) {
   try {
+    if (isWindows) {
+      execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' })
+      return true
+    }
     process.kill(Number(pid), 'SIGTERM')
     return true
   } catch {
@@ -119,9 +157,13 @@ export function killPid(pid) {
  * in the bin. Matching on the working directory keeps another project's session,
  * started from the same template, out of reach.
  *
- * Returns null when `ps` or `lsof` is missing, for the same reason pidsOn does.
+ * Returns null when `ps` or `lsof` is missing, for the same reason pidsOn does —
+ * and always on Windows, which cannot tell a process's working directory.
+ * `composer stop` then stops the session through its ports.
  */
 export function devSessionPids(root = process.cwd()) {
+  if (isWindows) return null
+
   let table
   try {
     table = execFileSync('ps', ['-A', '-o', 'pid=,ppid=,command='], {
@@ -141,7 +183,7 @@ export function devSessionPids(root = process.cwd()) {
   const project = realpathSync(root)
   const roots = []
   for (const { pid, command } of processes) {
-    if (!/\bphp artisan dev\b/.test(command)) continue
+    if (!DEV_SESSION.test(command)) continue
     const cwd = cwdOf(pid)
     if (cwd === null) return null
     if (cwd === project) roots.push(pid)
@@ -163,6 +205,15 @@ export function devSessionPids(root = process.cwd()) {
 
   return [...session]
 }
+
+/**
+ * The process a `composer run dev` session hangs from: `php artisan dev` itself,
+ * or what Laravel replaces it with on macOS and Linux, keeping its pid:
+ * `npm exec @laravel/multiplex --title artisan dev …`. Narrow on purpose — a shell
+ * whose command merely mentions "artisan dev" must not be stopped.
+ */
+const DEV_SESSION =
+  /(^|\/)php[\d.]*\s+artisan dev(\s|$)|^npm exec @laravel\/multiplex --title artisan dev\b/
 
 /** A process's working directory, '' when it has gone, null when lsof is missing. */
 function cwdOf(pid) {

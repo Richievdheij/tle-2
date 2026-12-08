@@ -7,8 +7,8 @@ name: CI
 
 on:
   # Only the release pull request, develop into main, runs the gates here. A
-  # feature branch into develop is checked by the pre-push hook, which runs
-  # `composer verify`, and by the review.
+  # feature branch into develop is checked by `composer verify`, run before the
+  # push, and by the review.
   pull_request:
     branches: [main]
 

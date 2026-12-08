@@ -120,7 +120,9 @@ row(
   'composer run dev',
   session === null ? mark.warn : session.length ? mark.yes : c.dim('○'),
   session === null
-    ? 'unknown — ps or lsof is not on PATH'
+    ? process.platform === 'win32'
+      ? "unknown on Windows — 'composer stop' stops it through its ports"
+      : 'unknown — ps or lsof is not on PATH'
     : session.length
       ? `running, ${session.length} process(es) — 'composer stop' ends it`
       : 'not running',
@@ -164,12 +166,9 @@ if (existsSync(HOT_FILE) && (await isFree(vitePort))) {
 }
 
 // ─── Git ────────────────────────────────────────────────────────────────────
-const hooksPath = git(['config', 'core.hooksPath'])
-row(
-  'git hooks',
-  hooksPath === '.githooks' ? mark.yes : mark.no,
-  hooksPath === '.githooks' ? '.githooks armed' : "not armed — run 'composer run setup'",
-)
+if (git(['config', '--local', 'core.hooksPath']) === '.githooks') {
+  row('git hooks', mark.warn, "old hooks still configured — run 'composer run refresh'")
+}
 
 const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']) || 'unknown'
 const dirty = git(['status', '--porcelain']).split('\n').filter(Boolean).length

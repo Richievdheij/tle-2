@@ -17,11 +17,26 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        if (! User::query()->where('email', 'test@example.com')->exists()) {
+        if (!User::query()->where('email', 'test@example.com')->exists()) {
             User::factory()->create([
                 'first_name' => 'Test',
                 'last_name' => 'User',
                 'email' => 'test@example.com',
             ]);
         }
-    }}
+
+        if (!User::query()->where('email', 'support@example.com')->exists()) {
+            User::factory()->create([
+                'role' => 'support',
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'email' => 'support@example.com',
+            ]);
+        }
+
+        $this->call([
+            EventSeeder::class,
+            TagSeeder::class,
+        ]);
+    }
+}

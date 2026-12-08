@@ -3,7 +3,7 @@
 
     <x-icon name="search" size="24" label="Search" />
 
-    Props: name (required): arrow-right|arrow-left|check|close|download|search|chevron-down|user|log-out|calendar|map-pin|menu|spinner|share|clock|edit|trash|plus|more|mail|filter|sort|arrow-up|arrow-down|chart-bars|chart-line, size: 16|24, label.
+    Props: name (required): arrow-right|arrow-left|check|close|download|search|chevron-down|user|users|log-out|calendar|map-pin|menu|spinner|share|clock|edit|trash|plus|more|mail|filter|sort|arrow-up|arrow-down|chart-bars|chart-line|award|heart, size: 16|24, label.
 --}}
 @props([
     'name',
@@ -49,6 +49,9 @@
         @break
     @case('user')
         <path d="M2.5 14.5C3.2 11.8 5.4 10.5 8 10.5C10.6 10.5 12.8 11.8 13.5 14.5M11 5.5C11 7.15685 9.65685 8.5 8 8.5C6.34315 8.5 5 7.15685 5 5.5C5 3.84315 6.34315 2.5 8 2.5C9.65685 2.5 11 3.84315 11 5.5Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        @break
+    @case('users')
+        <path d="M1.5 14C2.1 11.7 3.9 10.5 6 10.5C8.1 10.5 9.9 11.7 10.5 14M8.5 5.5C8.5 6.88 7.38 8 6 8C4.62 8 3.5 6.88 3.5 5.5C3.5 4.12 4.62 3 6 3C7.38 3 8.5 4.12 8.5 5.5ZM10.5 3.2C11.6 3.5 12.4 4.4 12.4 5.5C12.4 6.6 11.6 7.5 10.5 7.8M12 10.7C13.3 11.1 14.2 12.3 14.5 14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
         @break
     @case('log-out')
         <path d="M6 2.5H3.5V13.5H6M7.5 8H14M11 11L14 8L11 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
@@ -108,6 +111,12 @@
         @break
     @case('chart-line')
         <path d="M2 12L6 7L9 10L14 3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        @break
+    @case('award')
+        <path d="M5.5 8.7L4.5 14.5L8 12.5L11.5 14.5L10.5 8.7M12 5.5C12 7.70914 10.2091 9.5 8 9.5C5.79086 9.5 4 7.70914 4 5.5C4 3.29086 5.79086 1.5 8 1.5C10.2091 1.5 12 3.29086 12 5.5Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        @break
+    @case('heart')
+        <path d="M8 13.5C8 13.5 2 10 2 5.75C2 4 3.4 2.5 5.1 2.5C6.3 2.5 7.4 3.2 8 4.2C8.6 3.2 9.7 2.5 10.9 2.5C12.6 2.5 14 4 14 5.75C14 10 8 13.5 8 13.5Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
         @break
     @default
         @php

@@ -38,7 +38,7 @@ return [
             ['label' => 'My profile', 'route' => 'profile.edit'],
         ],
         'About us' => [
-            ['label' => 'About TLE2', 'route' => 'about'],
+            ['label' => 'About OceanCleanse', 'route' => 'about'],
             ['label' => 'Contact', 'route' => 'contact'],
             ['label' => 'FAQ', 'route' => 'faq'],
         ],

@@ -131,5 +131,5 @@
         </div>
     </div>
 
-</x-layouts.app>
-
+</body>
+</html>

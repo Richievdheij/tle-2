@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+.wave-edge {
+  --wave-edge-back-opacity: 0.08;
+  --wave-edge-middle-opacity: 0.16;
+
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  inline-size: 100%;
+  block-size: var(--wave-height);
+  pointer-events: none;
+
+  &__back,
+  &__middle {
+    fill: var(--color-bg-accent);
+  }
+
+  &__back {
+    fill-opacity: var(--wave-edge-back-opacity);
+  }
+
+  &__middle {
+    fill-opacity: var(--wave-edge-middle-opacity);
+  }
+
+  &__front {
+    fill: var(--wave-edge-to);
+  }
+
+  &--to-page {
+    --wave-edge-to: var(--color-bg-page);
+  }
+
+  &--to-accent {
+    --wave-edge-to: var(--color-bg-accent-subtle);
+  }
+
+  &--to-inverse {
+    --wave-edge-to: var(--color-bg-inverse);
+  }
+}

@@ -69,13 +69,13 @@ for three weeks stops being a branch and becomes a second project.
 
 ## How this connects to the toolchain
 
-- **`composer verify` before every push.** The `pre-push` hook runs it for you; it
-  takes about five seconds.
+- **`composer verify` before every push.** Run it yourself; it takes about five
+  seconds. There are no git hooks.
 - **`composer commit-messages` judges what your branch adds.** It resolves the range
   against `origin/develop` or `origin/main`, so it reports on your commits and not
   on everybody else's.
 - **CI runs only on pull requests into `main`**, which is the release from
-  `develop`. A feature branch into `develop` is covered by the `pre-push` hook and
+  `develop`. A feature branch into `develop` is covered by `composer verify` and
   the review.
 - **Merging keeps the merge commit.** `Merge` subjects are exempt from the commit
   grammar, deliberately: refusing a merge message would fail _after_ the merge, with

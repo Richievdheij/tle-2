@@ -70,6 +70,12 @@ return [
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
     /*
+    | How a date reads in a page, for example "2 December 2026". @today uses it.
+    */
+
+    'date_format' => 'j F Y',
+
+    /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------

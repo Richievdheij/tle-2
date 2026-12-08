@@ -27,6 +27,10 @@
     white-space: nowrap;
   }
 
+  &__accent {
+    color: var(--color-text-brand);
+  }
+
   &--dark {
     background-color: var(--color-bg-inverse);
     color: var(--color-text-inverse);

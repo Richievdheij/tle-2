@@ -10,7 +10,7 @@ Issue: #
 
 <!-- Steps for the tester, based on the acceptance criteria of the issue. -->
 
-1. `git switch <this branch> && git pull` (the git hooks run `composer run refresh`)
+1. `git switch <this branch> && git pull && composer run refresh`
 2. Open the site (`composer site:status` shows the URL) and …
 3.
 

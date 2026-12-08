@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+declare(strict_types=1);
 
+namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\EventTag;
 use App\Models\Tag;
@@ -11,12 +12,51 @@ use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        //
+        $allowedFilters = [
+            'tags' => ['Collection Drive', 'Cleanup'],
+            'thisWeek' => 'This Week',
+        ];
 
-    public function create() {
-        $tags = Tag::all();
+        // Tag-query made with help from claude
 
-        return view('events.create', compact('tags'));
+        $events = Event::with('tags')
+            ->where('status', 'published')
+            ->where('starts_at', '>=', now())
+            ->when($request->filled('searchValue'), function ($q) use ($request) {
+                $term = '%' . $request->input('searchValue') . '%';
+                $q->where(function ($q) use ($term) {
+                    $q->where('title', 'like', $term)
+                        ->orWhere('location', 'like', $term);
+                });
+            })
+            ->when($request->filled('tags'), function ($q) use ($request, $allowedFilters) {
+                $selected = array_intersect((array) $request->input('tags'), $allowedFilters['tags']);
+                $q->whereHas('tags', fn ($t) => $t->whereIn('name', $selected));
+            })
+            ->when($request->boolean('thisWeek'), function ($q) {
+                $q->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            })
+            ->orderBy('starts_at', 'asc')
+            ->get();
 
+        return view('events.index', [
+            'events' => $events,
+            'filters' => $allowedFilters,
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
     }
 
     public function store(Request $request) {
@@ -64,6 +104,39 @@ class EventController extends Controller
 
 
         return view('events.varification-que');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+        return view('events.show', []);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
     }
 
 

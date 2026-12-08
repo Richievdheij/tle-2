@@ -1,7 +1,5 @@
 @use '../abstracts' as *;
 
-// Variants only set the --button-* properties; the base rule reads them.
-
 .button {
   --button-bg: transparent;
   --button-bg-hover: var(--button-bg);
@@ -25,7 +23,6 @@
   text-decoration: none;
   white-space: nowrap;
 
-  // The border sits inside the box, so take it off the padding.
   padding-block: calc(var(--spacing-md) - 1px);
   padding-inline: calc(var(--spacing-xl) - 1px);
 
@@ -67,6 +64,16 @@
     --button-border: var(--color-border-primary);
   }
 
+  &--inverse {
+    --button-bg-hover: var(--color-bg-surface);
+    --button-fg: var(--color-text-inverse);
+    --button-border: var(--color-text-inverse);
+
+    &:hover {
+      --button-fg: var(--color-text-primary);
+    }
+  }
+
   &--danger {
     --button-bg: var(--color-bg-danger);
     --button-bg-hover: var(--color-bg-danger-hover);
@@ -77,7 +84,6 @@
     --button-bg-hover: var(--color-bg-subtle);
   }
 
-  // An action inside running text: looks like a link.
   &--link {
     --button-fg: var(--color-text-link);
 

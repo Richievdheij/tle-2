@@ -29,5 +29,10 @@
   },
   "overrides": {
     "shell-quote": "^1.11.0"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }

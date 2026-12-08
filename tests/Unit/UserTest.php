@@ -15,7 +15,7 @@ use App\Models\User;
  */
 
 it('keeps the password and remember token out of serialisation', function (): void {
-    $user = new User(['name' => 'Test User', 'email' => 'test@example.com']);
+    $user = new User(['first_name' => 'Test', 'last_name' => 'User', 'email' => 'test@example.com']);
     $user->password = 'a-plain-password';
     $user->remember_token = 'a-token';
 

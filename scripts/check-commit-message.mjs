@@ -5,14 +5,10 @@
  * and is still accepted, because the developer decided a commit must never be
  * blocked over its wording.
  *
- * Two entry points, and the second is not optional:
+ * Two entry points:
  *
- *   node scripts/check-commit-message.mjs <file>       the commit-msg hook
+ *   node scripts/check-commit-message.mjs <file>       one message, from a file
  *   node scripts/check-commit-message.mjs --range [r]  CI, and `composer commit-messages`
- *
- * core.hooksPath is LOCAL git configuration. A clone that never ran `composer run setup`
- * has no hook armed and is told nothing, so the range form is what actually holds
- * the line — the hook is only the fast feedback.
  *
  * Without a range the branch's own commits are judged; CI passes one in through
  * COMMIT_RANGE.
