@@ -183,7 +183,7 @@
 
             <ul class="upcoming__list" role="list">
                 <li>
-                    <x-event-card :href="url('events')" title="Beach cleanup Hoek van Holland" tag="Cleanup"
+                    <x-event-card :href="url('events')" title="Beach cleanup Hoek van Holland"
                         badge="6 Dec" date="Sun 6 Dec | 10:00–13:00" location="Strandweg, Hoek van Holland"
                         host="John Doe" going="14" :image="asset('images/home/event-beach.webp')"
                         alt="A boy in a red cap and a volunteer pick up bottles on the beach" />
@@ -191,7 +191,6 @@
 
                 <li>
                     <x-event-card :href="url('events')" title="Collection drive Rotterdam city centre"
-                        tag="Collection drive"
                         badge="8 Dec"
                         date="Tue 8 Dec | 10:00–13:00"
                         location="Afrikaanderwijk, Rotterdam"
@@ -203,7 +202,6 @@
 
                 <li>
                     <x-event-card :href="url('events')" title="Cleanup Amsterdam"
-                        tag="Cleanup"
                         badge="10 Dec"
                         date="Thu 10 Dec | 10:00–13:00"
                         location="City centre, Amsterdam"

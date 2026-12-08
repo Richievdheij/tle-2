@@ -1,7 +1,8 @@
 <?php
-
+// Tag seeder made with claude
 namespace Database\Seeders;
 
+use App\Models\Event;
 use App\Models\Tag;
 use Illuminate\Database\Seeder;
 
