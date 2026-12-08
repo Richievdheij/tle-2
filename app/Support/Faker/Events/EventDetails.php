@@ -4,9 +4,9 @@ namespace App\Support\Faker\Events;
 
 class EventDetails
 {
-    public function generate(): array
+    public function all(): array
     {
-        $events = [
+        return [
             [
                 'type' => 'Beach Clean-up',
                 'place' => 'Hoek van Holland',
@@ -36,7 +36,10 @@ class EventDetails
                 'location' => 'Zuiderpark, The Hague',
             ],
         ];
+    }
 
-        return fake()->randomElement($events);
+    public function generate(): array
+    {
+        return fake()->randomElement($this->all());
     }
 }
