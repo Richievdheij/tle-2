@@ -149,7 +149,7 @@
                     @if ($isPublished)
                         <x-button class="wrap-up__button" variant="accent" type="submit" name="action" value="publish">Save changes</x-button>
                     @else
-                        <p class="wrap-up__hint wrap-up__note">Publishing puts the impact page live and sends your thank-you right away.</p>
+                        <p class="wrap-up__hint wrap-up__note">Publishing ends your event. You can still change everything afterwards.</p>
                         <x-button class="wrap-up__button wrap-up__draft" variant="secondary" type="submit" name="action" value="draft" formnovalidate>Save as draft</x-button>
                         <x-button class="wrap-up__button" variant="accent" type="submit" name="action" value="publish" arrow>Publish</x-button>
                     @endif
@@ -170,7 +170,7 @@
             @endif
 
             @unless ($isPublished)
-                <x-modal name="confirm-publish" stack title="End and publish your event?" :text="($event->isOngoing() ? 'Your event is planned until '.$event->ends_at->format('H:i').'. Publishing ends it now' : 'This ends your event').' and puts your story, photos and results on the impact page for everyone.'" :show="session('confirm-publish', false)">
+                <x-modal name="confirm-publish" stack title="End and publish your event?" :text="($event->isOngoing() ? 'Your event is planned until '.$event->ends_at->format('H:i').'. Publishing ends it now.' : 'This ends your event.').' You can still change your story, photos and results afterwards.'" :show="session('confirm-publish', false)">
                     <x-slot:actions>
                         <x-button variant="secondary" command="close" commandfor="confirm-publish">Cancel</x-button>
                         <x-button variant="primary" type="submit" form="wrap-up" name="action" value="confirm">Yes, publish</x-button>
