@@ -87,7 +87,7 @@ class EventController extends Controller
         $event->location = $request->input('location');
         $event->goal = $request->input('goal');
         $event->impact = $request->input('impact');
-        $event->status = 1;    ## still need to decide what number means what.
+        $event->status = "in_review";
 
         $nameOfFile = $request->file('img_link')->storePublicly('public/event_images', 'public');
         $event->image_path = $nameOfFile; //to store the link to the image in the DB
