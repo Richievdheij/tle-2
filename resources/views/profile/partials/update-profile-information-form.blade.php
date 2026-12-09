@@ -42,45 +42,42 @@
         autocomplete="username"
     />
 
-    @if(!$user->billing_address)
-        <span>We are still missing some information! Fill this in whenever you want to, and if you dont, dont!</span>
-    @endif
-    <x-field
-        name="billing_address"
-        label="Billing address"
-        :value="$user->billing_address"
-        autocomplete="address"
-    />
+    <fieldset>
+        <h2 class="card__title" id="profile-information-title">Billing address</h2>
 
-    @if(!$user->city)
-        <span>We are still missing some information! Fill this in whenever you want to, and if you dont, dont!</span>
-    @endif
-    <x-field
-        name="city"
-        label="City"
-        :value="$user->city"
-        autocomplete="city"
-    />
+        <p class="card__intro">
+            Here you can leave your address information, but only if you want to! You can remove this information at any
+            time.
+        </p>
 
-    @if(!$user->zip_code)
-        <span>We are still missing some information! Fill this in whenever you want to, and if you dont, dont!</span>
-    @endif
-    <x-field
-        name="zip_code"
-        label="ZIP code"
-        :value="$user->zip_code"
-        autocomplete="postal-code"
-    />
+        <x-field
+            name="billing_address"
+            label="Billing address"
+            :value="$user->billing_address"
+            autocomplete="address"
+        />
 
-    @if(!$user->country)
-        <span>We are still missing some information! Fill this in whenever you want to, and if you dont, dont!</span>
-    @endif
-    <x-field
-        name="country"
-        label="Country"
-        :value="$user->country"
-        autocomplete="country"
-    />
+        <x-field
+            name="city"
+            label="City"
+            :value="$user->city"
+            autocomplete="city"
+        />
+
+        <x-field
+            name="zip_code"
+            label="ZIP code"
+            :value="$user->zip_code"
+            autocomplete="postal-code"
+        />
+
+        <x-field
+            name="country"
+            label="Country"
+            :value="$user->country"
+            autocomplete="country"
+        />
+    </fieldset>
 
     @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
         <x-alert role="status" :dismissible="false">
