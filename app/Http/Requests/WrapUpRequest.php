@@ -48,9 +48,9 @@ class WrapUpRequest extends FormRequest
             'recipients' => ['array'],
             'recipients.*' => ['integer'],
             'own_results' => ['array', 'max:'.EventResult::MAX_OWN_RESULTS],
-            'own_results.*.name' => ['required', 'string', 'min:3', 'max:'.EventResult::MAX_NAME],
+            'own_results.*.name' => [$presence, 'string', 'min:3', 'max:'.EventResult::MAX_NAME],
             'own_results.*.type' => ['required', Rule::enum(ResultType::class)],
-            'own_results.*.amount' => ['bail', 'required', 'numeric', 'decimal:0,1', 'gt:0', $this->withinTypeLimit()],
+            'own_results.*.amount' => ['bail', $presence, 'numeric', 'decimal:0,1', 'gt:0', $this->withinTypeLimit()],
         ];
     }
 

@@ -111,15 +111,17 @@ it('works out the results from sign-ups and paid donations', function (): void {
 
 it('saves an unfinished draft without ending the event', function (): void {
     $event = overEvent();
+    $halfResult = ['name' => 'bags of litter', 'type' => 'number', 'amount' => null];
 
     actingAs($event->host)
-        ->put(route('host.events.wrap-up.update', $event), ['action' => 'draft', 'summary' => str_repeat('a', 400)])
+        ->put(route('host.events.wrap-up.update', $event), ['action' => 'draft', 'summary' => str_repeat('a', 400), 'own_results' => [$halfResult]])
         ->assertSessionHasNoErrors()
         ->assertRedirect(route('host.events.wrap-up.edit', $event));
 
     $result = $event->results()->sole();
     expect($result->summary)->toHaveLength(400)
         ->and($result->message)->toBeNull()
+        ->and($result->own_results)->toBe([$halfResult])
         ->and($result->donations_open)->toBeFalse()
         ->and($result->published_at)->toBeNull()
         ->and($event->refresh()->status)->toBe('published');
@@ -162,6 +164,7 @@ it('refuses to publish what does not fit', function (array $overrides, string $f
 })->with([
     'no thank-you' => [['message' => ''], 'message'],
     'summary too long' => [['summary' => str_repeat('a', 301)], 'summary'],
+    'result without amount' => [['own_results' => [['name' => 'bags of litter', 'type' => 'number', 'amount' => '']]], 'own_results.0.amount'],
     'description too long' => [['own_results' => [['name' => str_repeat('a', 51), 'type' => 'euro', 'amount' => '1']]], 'own_results.0.name'],
     'negative result' => [['own_results' => [['name' => 'bags', 'type' => 'number', 'amount' => '-1']]], 'own_results.0.amount'],
     'unlikely percentage' => [['own_results' => [['name' => 'recycled', 'type' => 'percent', 'amount' => '102049']]], 'own_results.0.amount'],

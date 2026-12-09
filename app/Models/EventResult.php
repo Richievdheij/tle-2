@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
- * @property list<array{name: string, type: string, amount: float|int|string}>|null $own_results
+ * @property list<array{name: string|null, type: string, amount: float|int|string|null}>|null $own_results
  * @property Carbon|null $recipients_chosen_at
  * @property Carbon|null $published_at
  */
