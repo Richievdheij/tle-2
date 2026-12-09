@@ -14,7 +14,7 @@
 
                 <div class="flex flex-col">
                     <label for="title">Event name:</label>
-                    <input type="text" id="title" name="title" value="{{ old('title') }}">
+                    <input type="text" id="title" name="title" placeholder="Beach clean-up" value="{{ old('title') }}">
                     @error('title')
                     <span>{{ $message }}</span>
                     @enderror
@@ -31,7 +31,7 @@
 
                     <div class="flex flex-col w-full flex-1">
                         <label for="location">Location:</label>
-                        <input class="w-full" type="text" id="location" name="location" value="{{ old('location') }}">
+                        <input class="w-full" type="text" id="location" name="location" placeholder="Beach Amsterdam" value="{{ old('location') }}">
                         @error('location')
                         <span>{{ $message }}</span>
                         @enderror
@@ -41,7 +41,7 @@
                 <div class="flex justify-between gap-3">
                     <div class="flex flex-col w-fit flex-1">
                         <label for="starts_at">Time:</label>
-                        <div class="flex border rounded-md p-0.5 w-fill">
+                        <div class="flex border rounded-sm p-0.5 w-fill">
                             <input class="border-0" type="time" id="starts_at" name="starts_at" value="{{ old('starts_at') }}">
                             @error('starts_at')
                             <span>{{ $message }}</span>
@@ -57,7 +57,7 @@
                     </div>
                     <div class="flex flex-col w-fit flex-1">
                         <label for="tags">Tags:</label>
-                        <select class="" name="tags[]" id="tags" multiple>
+                        <select class="max-h-8" name="tags[]" id="tags" multiple>
                             @foreach($tags as $tag)
                                 <option value="{{ $tag->id }}">{{ $tag->name }}</option>
                             @endforeach
@@ -67,7 +67,10 @@
 
                 <div class="flex flex-col">
                     <label for="img_link">Upload Image:</label>
-                    <input type="file" name="img_link" id="img_link">
+                    <div class="min-h-20 rounded-sm border">
+                        <input class="w-full opacity-0 bg-gray-100 min-h-20" type="file" name="img_link" id="img_link">
+                    </div>
+                    <p class="-translate-y-12.5 mx-auto">Upload cover image</p>
                     @error('img_link')
                     <span>{{ $message }}</span>
                     @enderror
@@ -75,7 +78,7 @@
 
                 <div class="flex flex-col">
                     <label for="goal">Goal:</label>
-                    <input type="text" id="goal" name="goal" value="{{ old('goal') }}">
+                    <input type="text" id="goal" name="goal" placeholder="Collect 20KG’s plastic waste" value="{{ old('goal') }}">
                     @error('goal')
                     <span>{{ $message }}</span>
                     @enderror
@@ -83,7 +86,8 @@
 
                 <div class="flex flex-col">
                     <label for="impact">Impact:</label>
-                    <input class="pb-15 resize-y" type="text" id="impact" name="impact" value="{{ old('impact') }}">
+                    <input class="pb-15 resize-y" type="text" id="impact" name="impact" maxlength="500" oninput="document.getElementById('char-count').textContent = this.value.length + '/500'" placeholder="Cleaner oceans that give underwater animals better living conditions." value="{{ old('impact') }}">
+                    <span class="self-end" id="char-count">0/500</span>
                     @error('impact')
                     <span>{{ $message }}</span>
                     @enderror

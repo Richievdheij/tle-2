@@ -107,7 +107,7 @@ class EventController extends Controller
         }
 
 
-        return view('events.varification-que');
+        return view('events.verification-queue');
     }
 
     /**
