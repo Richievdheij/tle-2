@@ -55,6 +55,7 @@
       "node scripts/herd.mjs",
       "node scripts/env.mjs local",
       "@php artisan migrate --seed --force",
+      "@php artisan storage:link --force",
       "npm run build",
       "node scripts/site.mjs"
     ],
