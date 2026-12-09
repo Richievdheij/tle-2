@@ -7,12 +7,9 @@
 </header>
 
 {{-- Separate form (forms cannot nest), submitted by a button in the profile form via the `form` attribute. --}}
-<form id="send-verification" method="POST" action="{{ route('verification.send') }}">
-    @csrf
-</form>
+<form id="send-verification" method="POST" action="{{ route('verification.send') }}"></form>
 
 <form class="form" method="POST" action="{{ route('profile.update') }}" novalidate>
-    @csrf
     @method('patch')
 
     <x-field
@@ -43,12 +40,34 @@
     />
 
     <fieldset>
-        <h2 class="card__title" id="profile-information-title">Billing address</h2>
+        <h2 class="card__title" id="profile-billing-address-title">Billing address</h2>
 
         <p class="card__intro">
             Here you can leave your address information, but only if you want to! You can remove this information at any
-            time.
+            time. Below you can see the status of your profile:
         </p>
+
+        @php
+            $missingFields = collect([
+                'Billing address' => $user->billing_address,
+                'City' => $user->city,
+                'ZIP code' => $user->zip_code,
+                'Country' => $user->country,
+            ])
+                ->filter(fn ($value) => blank($value))
+                ->keys();
+        @endphp
+
+        @if ($missingFields->isNotEmpty())
+            <p class="card__intro">
+                Some information you may want us to have to make some processes faster
+                later: {{ $missingFields->join(', ') }}.
+            </p>
+        @else
+            <p class="card__intro">
+                You already submitted all the information we may need!
+            </p>
+        @endif
 
         <x-field
             name="billing_address"
