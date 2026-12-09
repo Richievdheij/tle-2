@@ -39,8 +39,8 @@
         autocomplete="username"
     />
 
-    <fieldset>
-        <h2 class="card__title" id="profile-billing-address-title">Billing address</h2>
+    <fieldset aria-labelledby="profile-billing-address-title">
+        <h3 class="card__title" id="profile-billing-address-title">Billing address</h3>
 
         <p class="card__intro">
             Here you can leave your address information, but only if you want to! You can remove this information at any
@@ -73,14 +73,14 @@
             name="billing_address"
             label="Billing address"
             :value="$user->billing_address"
-            autocomplete="address"
+            autocomplete="street-address"
         />
 
         <x-field
             name="city"
             label="City"
             :value="$user->city"
-            autocomplete="city"
+            autocomplete="address-level2"
         />
 
         <x-field
@@ -94,7 +94,7 @@
             name="country"
             label="Country"
             :value="$user->country"
-            autocomplete="country"
+            autocomplete="country-name"
         />
     </fieldset>
 
