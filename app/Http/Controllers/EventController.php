@@ -56,10 +56,14 @@ class EventController extends Controller
      */
     public function create()
     {
-        //
+
+        $tags = Tag::all();
+
+        return view('events.create', compact('tags'));
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         request()->validate([
             'title' => ['required', 'string', 'max:255'],
             'location' => ['required', 'string', 'max:255'],
