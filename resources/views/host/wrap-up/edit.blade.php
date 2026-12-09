@@ -170,10 +170,10 @@
             @endif
 
             @unless ($isPublished)
-                <x-modal name="confirm-publish" stack title="End and publish your event?" :text="($event->isOngoing() ? 'Your event is planned until '.$event->ends_at->format('H:i').'. Publishing ends it now' : 'This ends your event').' and puts your story, photos and results on the impact page for everyone.'">
+                <x-modal name="confirm-publish" stack title="End and publish your event?" :text="($event->isOngoing() ? 'Your event is planned until '.$event->ends_at->format('H:i').'. Publishing ends it now' : 'This ends your event').' and puts your story, photos and results on the impact page for everyone.'" :show="session('confirm-publish', false)">
                     <x-slot:actions>
                         <x-button variant="secondary" command="close" commandfor="confirm-publish">Cancel</x-button>
-                        <x-button variant="primary" type="submit" form="wrap-up" name="action" value="publish">Yes, publish</x-button>
+                        <x-button variant="primary" type="submit" form="wrap-up" name="action" value="confirm">Yes, publish</x-button>
                     </x-slot:actions>
                 </x-modal>
             @endunless

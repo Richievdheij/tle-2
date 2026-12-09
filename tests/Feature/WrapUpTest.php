@@ -35,7 +35,7 @@ function overEvent(array $attributes = []): Event
 function wrapUpInput(array $overrides = []): array
 {
     return [
-        'action' => 'publish',
+        'action' => 'confirm',
         'summary' => 'We cleared the beach.',
         'message' => 'Thank you all!',
         'donations_open' => '1',
@@ -125,6 +125,25 @@ it('saves an unfinished draft without ending the event', function (): void {
         ->and($result->donations_open)->toBeFalse()
         ->and($result->published_at)->toBeNull()
         ->and($event->refresh()->status)->toBe('published');
+});
+
+it('asks to confirm before publishing, also without JavaScript', function (): void {
+    $event = overEvent();
+    $url = route('host.events.wrap-up.update', $event);
+
+    actingAs($event->host)->put($url, wrapUpInput(['action' => 'publish']))
+        ->assertRedirect(route('host.events.wrap-up.edit', $event).'#confirm-publish')
+        ->assertSessionHas('confirm-publish');
+
+    expect($event->results()->sole()->published_at)->toBeNull()
+        ->and($event->refresh()->status)->toBe('published');
+
+    actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertSee('data-modal-show', false);
+
+    actingAs($event->host)->put($url, wrapUpInput())->assertSessionMissing('confirm-publish');
+    actingAs($event->host)->put($url, wrapUpInput(['action' => 'publish']))->assertSessionMissing('confirm-publish');
+
+    expect($event->results()->sole()->published_at)->not->toBeNull();
 });
 
 it('publishes the results and ends the event, also before its planned end', function (): void {

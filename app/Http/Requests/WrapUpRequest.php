@@ -15,9 +15,17 @@ class WrapUpRequest extends FormRequest
 {
     private const int MAX_DRAFT = 10000;
 
+    /**
+     * The Publish button sends "publish", the "Yes, publish" button in the confirmation sends "confirm".
+     */
     public function isPublishing(): bool
     {
-        return $this->input('action') === 'publish';
+        return in_array($this->input('action'), ['publish', 'confirm'], true);
+    }
+
+    public function isConfirmed(): bool
+    {
+        return $this->input('action') === 'confirm';
     }
 
     /**
@@ -40,7 +48,7 @@ class WrapUpRequest extends FormRequest
         $presence = $isPublishing ? 'required' : 'nullable';
 
         return [
-            'action' => ['required', Rule::in(['draft', 'publish'])],
+            'action' => ['required', Rule::in(['draft', 'publish', 'confirm'])],
             'summary' => [$presence, 'string', 'max:'.($isPublishing ? EventResult::MAX_SUMMARY : self::MAX_DRAFT)],
             'message' => [$presence, 'string', 'max:'.($isPublishing ? EventResult::MAX_MESSAGE : self::MAX_DRAFT)],
             'donations_open' => ['boolean'],

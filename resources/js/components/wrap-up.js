@@ -1,4 +1,4 @@
-// Publishing asks for confirmation first; without JavaScript it publishes right away.
+// Publishing asks for confirmation first; without JavaScript the server asks after saving the draft.
 export function initialiseWrapUp() {
   const form = document.querySelector('[data-wrap-up]')
   const dialog = document.getElementById('confirm-publish')
@@ -8,7 +8,7 @@ export function initialiseWrapUp() {
   }
 
   form.addEventListener('submit', (event) => {
-    if (event.submitter?.value === 'publish' && !dialog.contains(event.submitter)) {
+    if (event.submitter?.value === 'publish') {
       event.preventDefault()
       dialog.showModal()
     }
