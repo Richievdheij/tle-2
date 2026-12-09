@@ -1,0 +1,118 @@
+@use '../abstracts' as *;
+
+.results {
+  --results-swatch: 0.625rem;
+  --wave-height: 3.5rem;
+  --color-text-secondary: var(--color-text-inverse-subtle);
+  --color-border-subtle: var(--color-border-inverse);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl) var(--spacing-xl) calc(var(--spacing-sm) + var(--wave-height));
+  background: linear-gradient(var(--color-bg-surface) 0 0) 0 100% / 100%
+    calc(var(--wave-height) * 0.1) no-repeat var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+
+  &__raised {
+    @include text('stat');
+  }
+
+  &__sources {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  &__bar {
+    --results-bar-rest: var(--color-bg-accent);
+
+    inline-size: 100%;
+    block-size: var(--results-swatch);
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--results-bar-rest);
+    appearance: none;
+
+    &::-webkit-progress-bar {
+      background-color: var(--results-bar-rest);
+    }
+
+    &::-webkit-progress-value {
+      background-color: var(--color-bg-surface);
+    }
+
+    &::-moz-progress-bar {
+      background-color: var(--color-bg-surface);
+    }
+
+    &--empty {
+      --results-bar-rest: var(--color-border-inverse);
+    }
+  }
+
+  &__legend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  &__source {
+    @include text('body-small');
+
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+
+    &::before {
+      content: '';
+      inline-size: var(--results-swatch);
+      block-size: var(--results-swatch);
+      border-radius: var(--radius-xs);
+    }
+
+    &--participants::before {
+      background-color: var(--color-bg-surface);
+    }
+
+    &--visitors::before {
+      background-color: var(--color-bg-accent);
+    }
+  }
+
+  &__amount {
+    margin-inline-start: auto;
+    font-family: var(--font-family-mono);
+  }
+
+  &__tiles {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding-block-start: var(--spacing-md);
+    border-block-start: 1px solid var(--color-border-subtle);
+    text-align: center;
+  }
+
+  &__tile {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+
+    & + & {
+      border-inline-start: 1px solid var(--color-border-subtle);
+    }
+  }
+
+  &__value {
+    @include text('heading-4');
+  }
+
+  &__label {
+    @include text('caption');
+
+    color: var(--color-text-secondary);
+  }
+}

@@ -4,7 +4,11 @@ import { initialiseCharacterCounts } from './components/character-count.js'
 import { initialiseFieldErrors } from './components/field-errors.js'
 import { initialiseHostRows } from './components/host-row.js'
 import { initialiseHostTables } from './components/host-table.js'
+import { initialiseOwnResults } from './components/own-results.js'
+import { initialisePhotoPickers } from './components/photo-upload.js'
+import { initialiseRecipients } from './components/recipients.js'
 import { initialiseTooltips } from './components/tooltip.js'
+import { initialiseWrapUp } from './components/wrap-up.js'
 
 // Dismiss a flash message.
 function initialiseDismissibleAlerts() {
@@ -125,4 +129,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initialiseTooltips()
   initialiseFieldErrors()
   initialiseCharacterCounts()
+  initialiseOwnResults()
+  initialisePhotoPickers()
+  initialiseRecipients()
+  initialiseWrapUp()
 })
