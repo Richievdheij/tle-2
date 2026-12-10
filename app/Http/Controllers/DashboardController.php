@@ -14,10 +14,8 @@ class DashboardController extends Controller
     {
         $reviewEvents = Gate::allows('reviewAny', Event::class)
             ? Event::query()
-                ->where('status', 'review')
-                ->where('starts_at', '>=', now())
-                ->orderBy('starts_at')
-                ->orderByDesc('created_at')
+                ->awaitingReview()
+                ->latest()
                 ->limit(3)
                 ->get()
             : null;

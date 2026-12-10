@@ -15,15 +15,17 @@ beforeEach(function (): void {
     Storage::fake('public');
 });
 
-it('allows support and admins to see only events in review', function (string $role): void {
+it('allows support and admins to see only upcoming events in review', function (string $role): void {
     $user = User::factory()->create(['role' => $role]);
     $review = Event::factory()->create(['host_id' => $user->id, 'title' => 'Review event', 'status' => 'review']);
     Event::factory()->create(['host_id' => $user->id, 'title' => 'Published event', 'status' => 'published']);
+    Event::factory()->create(['host_id' => $user->id, 'title' => 'Past event', 'status' => 'review', 'starts_at' => now()->subDay()]);
 
     actingAs($user)->get(route('support.events.index'))
         ->assertOk()
         ->assertSee('Review event')
         ->assertDontSee('Published event')
+        ->assertDontSee('Past event')
         ->assertSeeHtml(route('events.show', $review));
 })->with(['support', 'admin']);
 
@@ -38,7 +40,7 @@ it('shows the review link in both account menus only to support and admins', fun
     $response = actingAs(User::factory()->create(['role' => $role]))->get('/');
     $response->assertOk();
 
-    expect(substr_count($response->getContent(), 'href="'.route('support.events.index').'"'))
+    expect(substr_count($response->content(), 'href="'.route('support.events.index').'"'))
         ->toBe($visible ? 2 : 0);
 })->with([['support', true], ['admin', true], ['supporter', false]]);
 
@@ -53,7 +55,7 @@ it('allows support and admins to approve or reject review events', function (str
     actingAs($user)->patch(route('support.events.'.$action, $event))
         ->assertRedirect(route('support.events.index'));
 
-    expect($event->fresh()->status)->toBe($status);
+    expect($event->refresh()->status)->toBe($status);
 })->with([
     ['support', 'approve', 'accepted'],
     ['admin', 'approve', 'accepted'],
@@ -68,7 +70,7 @@ it('blocks guests and other users from review actions', function (string $action
 
     $this->patch($url)->assertRedirect(route('login'));
     actingAs($host)->patch($url)->assertForbidden();
-    expect($event->fresh()->status)->toBe('review');
+    expect($event->refresh()->status)->toBe('review');
 })->with(['approve', 'reject']);
 
 it('does not allow actions on events that are no longer in review', function (string $action): void {
@@ -76,7 +78,7 @@ it('does not allow actions on events that are no longer in review', function (st
     $event = Event::factory()->create(['host_id' => $user->id, 'status' => 'published']);
 
     actingAs($user)->patch(route('support.events.'.$action, $event))->assertForbidden();
-    expect($event->fresh()->status)->toBe('published');
+    expect($event->refresh()->status)->toBe('published');
 })->with(['approve', 'reject']);
 
 it('shows an empty state when no events need review', function (): void {

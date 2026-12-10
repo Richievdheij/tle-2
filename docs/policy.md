@@ -1,8 +1,9 @@
 # Policies
 
-Policies are written a a way to implement deepend authentification, bellow is information on all of the written policies
+Policies decide who may do what. Below is what each policy allows.
 
 ## EventPolicy
 
-This policy runs to allow hosts to update their own events,
-meanwhile it allows for support agents to approve events using the `approve()` method
+- `update`: a host updates their own event.
+- `reviewAny`, `approve`, `reject`: support and admins review events that are in review.
+- `wrapUp`: the host wraps up their event once it has started.

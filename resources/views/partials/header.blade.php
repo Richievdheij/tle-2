@@ -1,6 +1,6 @@
 {{-- Site navbar; below 768px everything moves into the hamburger menu. Links come from config/navigation.php. --}}
 @php
-    $link = static fn(array $item): array => [
+    $link = static fn (array $item): array => [
         'label' => $item['label'],
         'href' => Route::has($item['route']) ? route($item['route']) : null,
         'active' => request()->routeIs($item['active'] ?? $item['route']),
@@ -9,8 +9,9 @@
 
     $mainLinks = array_map($link, config('navigation.main', []));
     $user = auth()->user();
-    $accountLinks = array_map($link, array_filter(config('navigation.account', []),
-        static fn (array $item): bool => ! isset($item['roles']) || ($user && in_array($user->role, $item['roles'], true))
+    $accountLinks = array_map($link, array_filter(
+        config('navigation.account', []),
+        static fn (array $item): bool => ! isset($item['roles']) || ($user && in_array($user->role, $item['roles'], true)),
     ));
     $searchAction = Route::has('search') ? route('search') : null;
 @endphp
@@ -39,8 +40,12 @@
                 @if ($user)
                     <x-user-menu :user="$user">
                         @foreach ($accountLinks as $item)
-                            <x-menu-item :href="$item['href']" :placeholder="$item['href'] === null" :icon="$item['icon']"
-                                :active="$item['active']">{{ $item['label'] }}</x-menu-item>
+                            <x-menu-item
+                                :href="$item['href']"
+                                :placeholder="$item['href'] === null"
+                                :icon="$item['icon']"
+                                :active="$item['active']"
+                            >{{ $item['label'] }}</x-menu-item>
                         @endforeach
 
                         <x-slot:footer>
@@ -71,8 +76,12 @@
                             <ul class="mobile-menu__list" role="list">
                                 @foreach ($mainLinks as $item)
                                     <li>
-                                        <x-menu-item :href="$item['href']" :placeholder="$item['href'] === null"
-                                            :active="$item['active']" strong>{{ $item['label'] }}</x-menu-item>
+                                        <x-menu-item
+                                            :href="$item['href']"
+                                            :placeholder="$item['href'] === null"
+                                            :active="$item['active']"
+                                            strong
+                                        >{{ $item['label'] }}</x-menu-item>
                                     </li>
                                 @endforeach
                             </ul>
@@ -92,8 +101,12 @@
                             <ul class="mobile-menu__list" role="list">
                                 @foreach ($accountLinks as $item)
                                     <li>
-                                        <x-menu-item :href="$item['href']" :placeholder="$item['href'] === null"
-                                            :icon="$item['icon']" :active="$item['active']">{{ $item['label'] }}</x-menu-item>
+                                        <x-menu-item
+                                            :href="$item['href']"
+                                            :placeholder="$item['href'] === null"
+                                            :icon="$item['icon']"
+                                            :active="$item['active']"
+                                        >{{ $item['label'] }}</x-menu-item>
                                     </li>
                                 @endforeach
                                 <li>

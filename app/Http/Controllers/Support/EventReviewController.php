@@ -17,7 +17,7 @@ class EventReviewController extends Controller
         Gate::authorize('reviewAny', Event::class);
 
         return view('support.events.index', [
-            'events' => Event::query()->where('status', 'review')->orderBy('starts_at')->get(),
+            'events' => Event::query()->awaitingReview()->get(),
         ]);
     }
 

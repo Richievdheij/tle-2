@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Navigation for the navbar, mobile menu and footer. Each entry: `label`,
  * `route` (a route name; a missing route renders as a placeholder link), `active` (route pattern
  * for aria-current, defaults to the route), `icon` (an <x-icon> name), `guest` / `auth` (show only
- * to signed-out / signed-in visitors).
+ * to signed-out / signed-in visitors), `roles` (show only to users with one of these roles).
  */
 
 return [

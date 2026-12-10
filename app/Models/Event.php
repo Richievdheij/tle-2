@@ -116,6 +116,17 @@ class Event extends Model
     }
 
     /**
+     * Events still waiting for support that have not started yet, the soonest first.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function awaitingReview(Builder $query): void
+    {
+        $query->where('status', 'review')->where('starts_at', '>=', now())->oldest('starts_at');
+    }
+
+    /**
      * Null when there is no photo or its file is gone, so the page can show another one.
      *
      * @return Attribute<string|null, never>
