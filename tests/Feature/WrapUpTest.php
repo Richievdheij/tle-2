@@ -56,7 +56,7 @@ it('shows the photo of the event, or the ocean when there is none', function (?s
     Storage::fake('public')->put('banners/beach.jpg', 'photo');
     $event = overEvent(['image_path' => $path]);
 
-    actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertOk()->assertSee($shown, false);
+    actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertOk()->assertSeeHtml($shown);
 })->with([
     'stored photo' => ['banners/beach.jpg', 'storage/banners/beach.jpg"'],
     'file is gone' => ['banners/gone.jpg', 'images/home/hero-ocean.webp"'],
@@ -138,7 +138,7 @@ it('asks to confirm before publishing, also without JavaScript', function (): vo
     expect($event->results()->sole()->published_at)->toBeNull()
         ->and($event->refresh()->status)->toBe('published');
 
-    actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertSee('data-modal-show', false);
+    actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertSeeHtml('data-modal-show');
 
     actingAs($event->host)->put($url, wrapUpInput())->assertSessionMissing('confirm-publish');
     actingAs($event->host)->put($url, wrapUpInput(['action' => 'publish']))->assertSessionMissing('confirm-publish');

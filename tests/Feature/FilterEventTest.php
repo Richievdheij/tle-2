@@ -1,6 +1,7 @@
 <?php
 
-use function Pest\Laravel\actingAs;
+declare(strict_types=1);
+
 use function Pest\Laravel\get;
 
 it('Open event-page and check content', function (): void {
@@ -8,7 +9,6 @@ it('Open event-page and check content', function (): void {
         ->assertOk()
         ->assertSee('Events');
 });
-
 
 it('Apply filters and check results', function (): void {
     get('/events?searchValue=Beach')

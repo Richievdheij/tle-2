@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,7 +15,7 @@ return new class extends Migration
     {
         Schema::disableForeignKeyConstraints();
 
-        Schema::create('event_result_images', function (Blueprint $table) {
+        Schema::create('event_result_images', function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('event_result_id');
             $table->foreign('event_result_id')->references('id')->on('event_results');

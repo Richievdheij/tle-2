@@ -183,6 +183,10 @@ erDiagram
         string remember_token "nullable"
         datetime created_at "nullable"
         datetime updated_at "nullable"
+        string billing_address "nullable"
+        string city "nullable"
+        string zip_code "nullable"
+        string country "nullable"
     }
     "event_results" ||--o{ "event_result_images" : "event_result_id"
     "events" |o--o{ "donations" : "event_id"
