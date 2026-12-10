@@ -30,9 +30,9 @@ enum ResultType: string
     public function explanation(): string
     {
         return match ($this) {
-            self::Number => 'Something you counted yourself, like bags or nets. People who took part are already counted.',
+            self::Number => 'Something you counted yourself. People who took part are already counted.',
             self::Hours => 'Time spent on one task. Volunteer hours and the length of the event are already counted.',
-            self::Euro => 'Euros that came in another way, like deposit back for bottles. Donations are already counted.',
+            self::Euro => 'Euros that came in another way than donations. Donations are already counted.',
             self::Percent => 'A share of something you checked yourself.',
         };
     }
@@ -45,10 +45,10 @@ enum ResultType: string
     public function example(): array
     {
         return match ($this) {
-            self::Number => ['amount' => 120, 'name' => 'bags of litter filled'],
-            self::Hours => ['amount' => 6, 'name' => 'sorting litter after the cleanup'],
-            self::Euro => ['amount' => 40, 'name' => 'deposit back for bottles'],
-            self::Percent => ['amount' => 85, 'name' => 'of the litter was recycled'],
+            self::Number => ['amount' => 10, 'name' => 'bags of waste collected'],
+            self::Hours => ['amount' => 2, 'name' => 'of extra work after the event'],
+            self::Euro => ['amount' => 25, 'name' => 'collected on the day'],
+            self::Percent => ['amount' => 50, 'name' => 'of the waste recycled'],
         };
     }
 

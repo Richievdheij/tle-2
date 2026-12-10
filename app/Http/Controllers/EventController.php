@@ -85,7 +85,7 @@ class EventController extends Controller
     {
         Gate::authorize('view', $event);
 
-        $event->load(['tags', 'participants']);
+        $event->load(['host', 'tags', 'participants']);
         $email = $request->user()?->email;
 
         return view('events.show', [

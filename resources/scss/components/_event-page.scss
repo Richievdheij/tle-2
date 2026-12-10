@@ -1,0 +1,197 @@
+@use '../abstracts' as *;
+
+.event-page {
+  --event-page-signup-water: 3rem;
+  --event-page-bar-height: 0.625rem;
+
+  position: relative;
+  flex: 1;
+  padding-block-end: var(--spacing-4xl);
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg) var(--spacing-xl);
+    align-items: start;
+    padding-block-start: var(--spacing-md);
+
+    @include from('desktop') {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    }
+  }
+
+  &__main,
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  &__aside {
+    @include from('desktop') {
+      position: sticky;
+      inset-block-start: var(--spacing-xl);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-surface);
+    box-shadow: var(--shadow-ring);
+
+    @include from('tablet') {
+      padding: var(--spacing-2xl);
+    }
+  }
+
+  &__section + &__section {
+    padding-block-start: var(--spacing-xl);
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  &__title {
+    @include text('heading-4');
+  }
+
+  &__text {
+    @include text('body-large');
+  }
+
+  &__hint {
+    @include text('body-small');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  &__person {
+    @include text('body');
+
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  &__signup {
+    --color-text-secondary: var(--color-text-inverse-subtle);
+    --wave-height: var(--event-page-signup-water);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    overflow: clip;
+    padding: var(--spacing-xl) var(--spacing-xl) calc(var(--spacing-xl) + var(--wave-height));
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  &__signup-top {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+
+  &__signup-title {
+    @include text('heading-4');
+  }
+
+  &__signup-text {
+    @include text('body-small');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__spots {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  &__count {
+    @include text('body');
+
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-xs);
+  }
+
+  &__number {
+    @include text('stat');
+  }
+
+  &__bar {
+    inline-size: 100%;
+    block-size: var(--event-page-bar-height);
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-border-inverse);
+    appearance: none;
+
+    &::-webkit-progress-bar {
+      background-color: var(--color-border-inverse);
+    }
+
+    &::-webkit-progress-value {
+      background-color: var(--color-bg-accent);
+    }
+
+    &::-moz-progress-bar {
+      background-color: var(--color-bg-accent);
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  &__checklist {
+    @include text('body-small');
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+    padding-inline-start: var(--spacing-lg);
+    list-style: disc;
+    color: var(--color-text-secondary);
+  }
+
+  &__status {
+    @include text('body-bold');
+
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+}

@@ -1,82 +1,118 @@
+@php
+    $count = $event->participantCount();
+    $named = $event->participants->filter(fn ($participant) => $participant->status->tookPart() && $participant->show_name);
+    $anonymous = $count - $named->count();
+    $isPublic = in_array($event->status, ['published', 'ended'], true);
+@endphp
+
 <x-layouts.app :title="$event->title" flush>
-    <x-page-header
-        title="Events"
-        intro="Everything you need to know about the event."
-        :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events', 'href' => route('events.index')], ['label' => $event->title]]"
-    />
-    <div class="container tw:grid tw:items-start tw:gap-4 tw:pb-10 tw:desktop:grid-cols-[1fr_16rem]">
-        <div class="tw:rounded-(--radius-sm) tw:bg-(--color-bg-surface) tw:p-4 tw:shadow-sm">
-            <h1 class="tw:mb-4 tw:text-sm tw:font-semibold tw:text-(--color-text-primary)">{{ $event->title }}</h1>
-            @if (! in_array($event->status, ['published', 'ended'], true))
-                <x-tag :tone="$event->status === 'rejected' ? 'error' : 'warning'" class="tw:mb-4">{{ ucfirst($event->status) }}</x-tag>
-            @endif
-            @php($canWrapUp = auth()->user()?->can('wrapUp', $event) ?? false)
-            @if ($canWrapUp || $event->status === 'ended')
-                <div class="tw:mb-4 tw:flex tw:flex-wrap tw:gap-3">
-                    @if ($canWrapUp)
-                        <x-button variant="primary" :href="route('host.events.wrap-up.edit', $event)">Wrap up your event</x-button>
+    <div class="event-page">
+        <x-event-header
+            :event="$event"
+            :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events', 'href' => route('events.index')], ['label' => $event->title]]"
+            :back="route('events.index')"
+        >
+            <x-slot:tags>
+                @unless ($isPublic)
+                    <x-tag :tone="$event->status === 'rejected' ? 'error' : 'warning'">{{ $event->status === 'review' ? 'In review' : ucfirst($event->status) }}</x-tag>
+                @endunless
+                @if ($event->isOngoing())
+                    <x-tag tone="info">Going on now</x-tag>
+                @elseif ($event->status === 'ended')
+                    <x-tag tone="success" icon="check">Completed</x-tag>
+                @endif
+                @foreach ($event->tags as $tag)
+                    <x-tag tone="accent">{{ $tag->name }}</x-tag>
+                @endforeach
+            </x-slot:tags>
+        </x-event-header>
+
+        <div class="container event-page__body">
+            <div class="event-page__main">
+                <section class="event-page__card" aria-labelledby="goal-title">
+                    <div class="event-page__section">
+                        <h2 class="event-page__title" id="goal-title">The goal</h2>
+                        <p class="event-page__text">{{ $event->goal }}</p>
+                    </div>
+
+                    <div class="event-page__section">
+                        <h2 class="event-page__title">Why it matters</h2>
+                        <p class="event-page__text">{{ $event->impact }}</p>
+                    </div>
+                </section>
+
+                <section class="event-page__card" aria-labelledby="people-title">
+                    <h2 class="event-page__title" id="people-title">{{ $event->hasStarted() ? 'Who took part' : 'Who is joining' }}</h2>
+
+                    @if ($count === 0)
+                        <p class="event-page__hint">Nobody has joined yet.</p>
+                    @else
+                        <p class="event-page__hint">
+                            {{ $count === 1 ? '1 person joined' : $count.' people joined' }}{{ $anonymous > 0 ? ', '.$anonymous.' of them anonymously' : '' }}. You only see the names people chose to show.
+                        </p>
+
+                        @if ($named->isNotEmpty())
+                            <ul class="event-page__people" role="list">
+                                @foreach ($named as $participant)
+                                    <li class="event-page__person">
+                                        <x-avatar :name="$participant->public_name" size="sm" :tone="['accent', 'primary', 'subtle'][$loop->index % 3]" />
+                                        {{ $participant->public_name }}
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
                     @endif
-                    @if ($event->status === 'ended')
-                        <x-button variant="secondary" :href="route('events.impact', $event)" arrow>See what we achieved</x-button>
-                    @endif
-                </div>
-            @endif
-            <div class="tw:grid tw:gap-4 tw:tablet:grid-cols-2">
-                <div class="tw:flex tw:flex-wrap tw:gap-3 tw:justify-between">
-                    <div class="tw:flex tw:flex-col tw:flex-wrap tw:gap-3 tw:gap-y-5 tw:mr-5">
-                        <div class="tw:flex tw:flex-wrap tw:items-center tw:gap-x-6 tw:gap-y-2">
-                            <div class="tw:flex tw:items-center tw:gap-2">
-                                <x-icon name="calendar" size="18" label="Date" />
-                                <p class="tw:text-xs">{{ $event->starts_at->format('Y-m-d') }}</p>
-                            </div>
-                            <div class="tw:flex tw:items-center tw:gap-2">
-                                <x-icon name="clock" size="18" label="Time" />
-                                <p class="tw:text-xs">{{ $event->starts_at->format('H:i') }}@if ($event->ends_at) - {{ $event->ends_at->format('H:i') }}@endif</p>
-                            </div>
-                        </div>
-                        <p class="tw:text-xs">{{ $event->location }}</p>
-                        <div class="tw:flex tw:flex-wrap tw:gap-2">
-                            @foreach ($event->tags as $tag)
-                                <x-tag tone="success" icon="check">{{ $tag->name }}</x-tag>
-                            @endforeach
+                </section>
+            </div>
+
+            <aside class="event-page__aside" aria-label="Taking part">
+                <section class="event-page__signup" aria-labelledby="signup-title">
+                    <div class="event-page__signup-top">
+                        <x-date-block :date="$event->starts_at" />
+                        <div>
+                            <h2 class="event-page__signup-title" id="signup-title">{{ $event->hasStarted() ? 'When and where' : 'Take part' }}</h2>
+                            <p class="event-page__signup-text">{{ $event->starts_at->format('H:i') }}@if ($event->ends_at) – {{ $event->ends_at->format('H:i') }}@endif | {{ $event->location }}</p>
                         </div>
                     </div>
-                    @if ($event->image_url)
-                        <img class="tw:self-end tw:h-60 tw:w-fit tw:shrink-0 tw:rounded-(--radius-sm) tw:object-cover tw:tablet:w-1/2" src="{{ $event->image_url }}" alt="{{ $event->title }}">
+
+                    <div class="event-page__spots">
+                        <p class="event-page__count">
+                            <strong class="event-page__number">{{ $count }}</strong>
+                            {{ $event->capacity ? 'of '.$event->capacity.' spots taken' : ($count === 1 ? 'person joined' : 'people joined') }}
+                        </p>
+                        @if ($event->capacity)
+                            <progress class="event-page__bar" max="{{ $event->capacity }}" value="{{ min($count, $event->capacity) }}" aria-hidden="true"></progress>
+                        @endif
+                    </div>
+
+                    @if ($hasJoined)
+                        <p class="event-page__status"><x-icon name="check" /> You're signed up. See you there!</p>
+                    @elseif ($event->isOpenForSignUp())
+                        <x-button variant="accent" :href="route('events.participants.create', $event)" arrow block>Join event</x-button>
+                        <p class="event-page__signup-text">Free to join. Donating is not required.</p>
+                    @elseif ($event->status === 'ended')
+                        <x-button variant="inverse" :href="route('events.impact', $event)" arrow block>See what we achieved</x-button>
+                    @elseif ($event->hasStarted())
+                        <p class="event-page__status">This event has started, so sign-up is closed.</p>
+                    @elseif ($event->isFull())
+                        <p class="event-page__status">This event is full.</p>
+                    @else
+                        <p class="event-page__status">Sign-up opens once the event is approved.</p>
                     @endif
-                </div>
-                <div class="tw:tablet:col-span-2">
-                    <h2 class="tw:mb-1 tw:text-xs tw:font-semibold tw:text-(--color-text-primary)">Goal:</h2>
-                    <p class="tw:text-xs">{{ $event->goal }}</p>
-                </div>
-                <div class="tw:tablet:col-span-2">
-                    <h2 class="tw:mb-1 tw:text-xs tw:font-semibold tw:text-(--color-text-primary)">Impact:</h2>
-                    <p class="tw:text-xs">{{ $event->impact }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="tw:rounded-(--radius-sm) tw:bg-(--color-bg-surface) tw:p-4 tw:shadow-sm">
-            <h2 class="tw:text-center tw:text-xs tw:font-normal tw:uppercase tw:text-(--color-text-primary)">Participants</h2>
-            <hr class="tw:my-2 tw:border-(--color-border-subtle)">
-            <div class="tw:mb-3 tw:flex tw:flex-col tw:items-center tw:gap-3 tw:text-center">
-                @php($count = $event->participantCount())
-                @php($countText = $event->capacity ? $count.' of '.$event->capacity.' participants' : $count)
-                @if ($event->status === 'published' && $event->starts_at->isFuture())
-                    <x-participants :count="$countText" :full="$event->isFull()" />
-                @else
-                    <p class="tw:text-xs">{{ $count }} {{ $count === 1 ? 'participant' : 'participants' }}</p>
-                @endif
-                @if ($hasJoined)
-                    <x-tag tone="success" icon="check">You're signed up</x-tag>
-                @elseif ($event->isOpenForSignUp())
-                    <x-button variant="accent" :href="route('events.participants.create', $event)" arrow block>Join event</x-button>
-                @endif
-            </div>
-            {{-- Only the first name and an initial, and only for participants who chose to show their name. --}}
-            @foreach ($event->participants as $participant)
-                @continue(! $participant->status->tookPart())
-                <p class="tw:text-xs">- {{ $participant->show_name ? $participant->public_name : 'Anonymous participant' }}</p>
-            @endforeach
+
+                    <x-wave-edge to="water" />
+                </section>
+
+                <x-organizer-card :name="$event->host->name" fact="Organizer" />
+
+                @can('wrapUp', $event)
+                    <section class="event-page__card" aria-labelledby="host-title">
+                        <h2 class="event-page__title" id="host-title">Your event</h2>
+                        <p class="event-page__hint">Say thank you and show what you achieved together.</p>
+                        <x-button :href="route('host.events.wrap-up.edit', $event)" block>Wrap up your event</x-button>
+                    </section>
+                @endcan
+            </aside>
         </div>
     </div>
 </x-layouts.app>

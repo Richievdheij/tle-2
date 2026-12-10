@@ -64,7 +64,7 @@ Every account has the password `password`.
 
 - an empty event (0 of 20), a half-full one (10 of 20) and a full one (15 of 15);
 - one that started an hour ago, ready to wrap up;
-- one that ended last Saturday, with participants, donations and a draft thank-you;
+- one that ended last Saturday, with participants, donations and a published impact page;
 - one in review and one rejected.
 
 `admin@example.com` hosts one event that started two hours ago, ready to wrap up, and one upcoming.

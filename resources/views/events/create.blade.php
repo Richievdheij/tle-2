@@ -68,11 +68,11 @@
                 </div>
                 <div class="tw:flex tw:flex-col tw:gap-2">
                     <p class="tw:font-medium">Step 2: The review itself</p>
-                    <p>An administrator will review your event within 4 days to check if it complies with all the guidelines</p>
+                    <p>Support reviews your event within 72 hours to check that it follows the guidelines</p>
                 </div>
                 <div class="tw:flex tw:flex-col tw:gap-2">
                     <p class="tw:font-medium">Step 3: The result</p>
-                    <p>When the review is complete, you will get a message. Either the event is approved, rejected or changes are suggested.</p>
+                    <p>You see the result on your dashboard. An approved event goes on the events page right away.</p>
                 </div>
             </div>
             <div class="tw:ml-auto tw:flex tw:items-end tw:gap-3">
