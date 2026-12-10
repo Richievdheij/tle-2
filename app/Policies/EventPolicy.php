@@ -19,6 +19,19 @@ class EventPolicy
     }
 
     /**
+     * Everyone sees a published or ended event; the host and support also see it before that.
+     */
+    public function view(?User $user, Event $event): Response
+    {
+        $isPublic = in_array($event->status, ['published', 'ended'], true);
+        $isHost = $user?->id === $event->host_id;
+
+        return $isPublic || $isHost || ($user instanceof User && $this->reviewAny($user))
+            ? Response::allow()
+            : Response::denyAsNotFound();
+    }
+
+    /**
      * Only the host updates their own event.
      */
     public function update(User $user, Event $event): bool

@@ -4,8 +4,6 @@
         <p>Approve or reject events submitted for review.</p>
     </x-slot:header>
 
-    <p>Event details are not yet available.</p>
-
     @if ($events->isEmpty())
         <p>There are no events awaiting review.</p>
     @else
