@@ -2,7 +2,11 @@
     <x-page-header
         title="Events"
         :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events', 'href' => route('events.index')]]"
-    />
+    >
+        <x-slot:actions>
+            <x-button variant="accent" icon="plus" iconPosition="start" :href="route('host.events.create')">Host an event</x-button>
+        </x-slot:actions>
+    </x-page-header>
     <div class="container tw:flex tw:flex-col tw:gap-8 tw:pb-10">
         <div class="tw:-mt-4 tw:desktop:-mt-8 tw:flex tw:flex-col tw:gap-2 tw:tablet:flex-row tw:tablet:items-center tw:tablet:gap-3">
             <form method="GET" action="{{ url()->current() }}" class="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3">

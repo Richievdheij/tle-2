@@ -76,6 +76,17 @@
     }
   }
 
+  &__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    @include from('desktop') {
+      align-self: flex-start;
+    }
+  }
+
   &__aside {
     flex: none;
 
