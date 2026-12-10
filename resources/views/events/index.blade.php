@@ -36,9 +36,9 @@
                             </label>
                         @endif
                     @endforeach
-                        <x-button variant="secondary" :href="url()->current()">
-                            Clear filters
-                        </x-button>
+                    <x-button variant="secondary" :href="url()->current()">
+                        Clear filters
+                    </x-button>
                 </div>
             </form>
         </div>

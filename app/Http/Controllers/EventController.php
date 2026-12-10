@@ -3,43 +3,44 @@
 declare(strict_types=1);
 
 namespace App\Http\Controllers;
-use App\Models\Event;
-use Illuminate\Http\Request;
 
+use App\Models\Event;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class EventController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Published events that have not started yet, filtered by search term, tag and week.
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
-        //
         $allowedFilters = [
             'tags' => ['Collection Drive', 'Cleanup'],
             'thisWeek' => 'This Week',
         ];
 
         // Tag-query made with help from claude
-
         $events = Event::with('tags')
             ->where('status', 'published')
             ->where('starts_at', '>=', now())
-            ->when($request->filled('searchValue'), function ($q) use ($request) {
-                $term = '%' . $request->input('searchValue') . '%';
-                $q->where(function ($q) use ($term) {
-                    $q->where('title', 'like', $term)
+            ->when($request->filled('searchValue'), function (Builder $query) use ($request): void {
+                $term = '%'.$request->string('searchValue').'%';
+                $query->where(function (Builder $query) use ($term): void {
+                    $query->where('title', 'like', $term)
                         ->orWhere('location', 'like', $term);
                 });
             })
-            ->when($request->filled('tags'), function ($q) use ($request, $allowedFilters) {
-                $selected = array_intersect((array) $request->input('tags'), $allowedFilters['tags']);
-                $q->whereHas('tags', fn ($t) => $t->whereIn('name', $selected));
+            ->when($request->filled('tags'), function (Builder $query) use ($request, $allowedFilters): void {
+                $selected = $request->collect('tags')->intersect($allowedFilters['tags'])->all();
+                $query->whereHas('tags', fn (Builder $tags): Builder => $tags->whereIn('name', $selected));
             })
-            ->when($request->boolean('thisWeek'), function ($q) {
-                $q->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            ->when($request->boolean('thisWeek'), function (Builder $query): void {
+                $query->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
             })
-            ->orderBy('starts_at', 'asc')
+            ->oldest('starts_at')
             ->get();
 
         return view('events.index', [
@@ -51,53 +52,37 @@ class EventController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
-    }
+    public function create(): void {}
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        //
-    }
+    public function store(): void {}
 
     /**
-     * Display the specified resource.
+     * One event; a 404 when it is not public and the viewer is not its host or support.
      */
-    public function show(string $id)
+    public function show(Event $event): View
     {
-        //
-        return view('events.show', []);
+        Gate::authorize('view', $event);
+
+        $event->load(['tags', 'participants']);
+
+        return view('events.show', ['event' => $event]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        //
-    }
+    public function edit(): void {}
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+    public function update(): void {}
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        //
-    }
-
-
+    public function destroy(): void {}
 }
-
-
