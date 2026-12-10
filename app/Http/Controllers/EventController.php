@@ -82,12 +82,16 @@ class EventController extends Controller
     /**
      * One event; a 404 when it is not public and the viewer is not its host or support.
      */
-    public function show(Event $event): View
+    public function show(Request $request, Event $event): View
     {
         Gate::authorize('view', $event);
 
         $event->load(['tags', 'participants']);
+        $email = $request->user()?->email;
 
-        return view('events.show', ['event' => $event]);
+        return view('events.show', [
+            'event' => $event,
+            'hasJoined' => $email !== null && $event->hasParticipant($email),
+        ]);
     }
 }

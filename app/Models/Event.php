@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\ParticipantStatus;
 use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -92,6 +93,38 @@ class Event extends Model
     public function donations(): HasMany
     {
         return $this->hasMany(Donation::class);
+    }
+
+    /**
+     * Signs someone up, or signs them up again after they cancelled.
+     */
+    public function signUp(string $name, string $email, bool $showName, ?User $user = null): EventParticipant
+    {
+        return $this->participants()->updateOrCreate(['email' => $email], [
+            'user_id' => $user?->id,
+            'name' => $name,
+            'status' => ParticipantStatus::Registered,
+            'show_name' => $showName,
+            'cancelled_at' => null,
+        ]);
+    }
+
+    /**
+     * Whether this email is signed up and has not cancelled.
+     */
+    public function hasParticipant(string $email): bool
+    {
+        return $this->participants->contains(
+            fn (EventParticipant $participant): bool => $participant->email === $email && $participant->status->tookPart(),
+        );
+    }
+
+    /**
+     * Sign-up is open while the event is published and has not started.
+     */
+    public function isOpenForSignUp(): bool
+    {
+        return $this->status === 'published' && $this->starts_at->isFuture();
     }
 
     public function hasStarted(): bool

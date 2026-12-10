@@ -44,10 +44,23 @@
         <div class="tw:rounded-(--radius-sm) tw:bg-(--color-bg-surface) tw:p-4 tw:shadow-sm">
             <h2 class="tw:text-center tw:text-xs tw:font-normal tw:uppercase tw:text-(--color-text-primary)">Participants</h2>
             <hr class="tw:my-2 tw:border-(--color-border-subtle)">
+            <div class="tw:mb-3 tw:flex tw:flex-col tw:items-center tw:gap-3 tw:text-center">
+                @php($participantCount = $event->participants->filter(fn ($participant) => $participant->status->tookPart())->count())
+                @if ($event->isOpenForSignUp())
+                    <x-participants :count="$participantCount" />
+                @else
+                    <p class="tw:text-xs">{{ $participantCount }} {{ $participantCount === 1 ? 'participant' : 'participants' }}</p>
+                @endif
+                @if ($hasJoined)
+                    <x-tag tone="success" icon="check">You're signed up</x-tag>
+                @elseif ($event->isOpenForSignUp())
+                    <x-button variant="accent" :href="route('events.participants.create', $event)" arrow block>Join event</x-button>
+                @endif
+            </div>
             {{-- Only the first name and an initial, and only for participants who chose to show their name. --}}
             @foreach ($event->participants as $participant)
                 @continue(! $participant->status->tookPart())
-                <p class="tw:text-xs">- {{ $participant->show_name ? $participant->public_name : 'Anonymous' }}</p>
+                <p class="tw:text-xs">- {{ $participant->show_name ? $participant->public_name : 'Anonymous participant' }}</p>
             @endforeach
         </div>
     </div>
