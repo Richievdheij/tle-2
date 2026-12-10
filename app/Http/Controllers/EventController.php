@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreEventRequest;
 use App\Models\Event;
+use App\Models\Tag;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -50,14 +53,31 @@ class EventController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * The form a host fills in to submit an event for review.
      */
-    public function create(): void {}
+    public function create(): View
+    {
+        return view('events.create', ['tags' => Tag::query()->orderBy('name')->get()]);
+    }
 
     /**
-     * Store a newly created resource in storage.
+     * Saves the event in review, so support can approve it before it goes public.
      */
-    public function store(): void {}
+    public function store(StoreEventRequest $request): RedirectResponse
+    {
+        $event = Event::create([
+            ...$request->safe()->only(['title', 'location', 'goal', 'impact']),
+            'host_id' => $request->user()?->id,
+            'starts_at' => $request->startsAt(),
+            'ends_at' => $request->endsAt(),
+            'image_path' => $request->coverImage()->store('event_images', 'public'),
+            'status' => 'review',
+        ]);
+
+        $event->tags()->attach($request->validated('tags', []));
+
+        return to_route('events.submitted');
+    }
 
     /**
      * One event; a 404 when it is not public and the viewer is not its host or support.
@@ -70,19 +90,4 @@ class EventController extends Controller
 
         return view('events.show', ['event' => $event]);
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(): void {}
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(): void {}
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(): void {}
 }
