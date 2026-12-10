@@ -67,7 +67,7 @@
                     <div class="help-routes__body">
                         <p class="help-routes__text">A clean-up, a collection drive or something of your own? Pick
                             a cause and a date, and invite others to join you.</p>
-                        <x-arrow-link :href="url('host/events/create')" inverse stretched>Host an event</x-arrow-link>
+                        <x-arrow-link :href="route('host.events.create')" inverse stretched>Host an event</x-arrow-link>
                     </div>
                 </div>
             </li>
@@ -222,7 +222,7 @@
                         <li class="upcoming__step">Share your link</li>
                     </ol>
 
-                    <x-arrow-link class="upcoming__start-link" :href="url('host/events/create')"
+                    <x-arrow-link class="upcoming__start-link" :href="route('host.events.create')"
                         stretched>Start an event
                     </x-arrow-link>
                 </li>

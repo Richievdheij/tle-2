@@ -64,7 +64,7 @@
             </div>
 
             @if ($inReview)
-                <p class="card__intro">Approve the event when everything is correct and fits the guidelines; the host can then publish it. Reject it when something is wrong.</p>
+                <p class="card__intro">Approve the event when everything is correct and fits the guidelines; it then goes on the events page right away. Reject it when something is wrong.</p>
 
                 <div class="tw:flex tw:flex-col tw:gap-3">
                     <x-button icon="check" iconPosition="start" command="show-modal" commandfor="approve-event" block>Approve event</x-button>
@@ -87,7 +87,7 @@
     </div>
 
     @if ($inReview)
-        <x-modal name="approve-event" stack title="Approve this event?" :text="$event->title.' on '.$date.'. The host can then publish it on the events page.'">
+        <x-modal name="approve-event" stack title="Approve this event?" :text="$event->title.' on '.$date.'. It goes on the events page right away, and anyone can join.'">
             <form class="modal__actions" method="POST" action="{{ route('support.events.approve', $event) }}">
                 @csrf
                 @method('PATCH')

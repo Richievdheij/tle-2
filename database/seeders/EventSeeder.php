@@ -19,7 +19,8 @@ class EventSeeder extends Seeder
 
     /**
      * Events in every state: test@example.com hosts an empty, a half-full and a full event, one that is
-     * running, one that ended, one in review and one rejected. Other hosts fill the events page and the review queue.
+     * running, one that ended, one in review and one rejected. admin@example.com hosts a running event to wrap up.
+     * Other hosts fill the events page and the review queue.
      */
     public function run(): void
     {
@@ -31,6 +32,10 @@ class EventSeeder extends Seeder
         $sanne = User::query()->where('email', 'sanne@example.com')->sole();
         $mo = User::query()->where('email', 'mo@example.com')->sole();
         $lotte = User::query()->where('email', 'lotte@example.com')->sole();
+        $admin = User::query()->where('email', 'admin@example.com')->sole();
+
+        $this->event($admin, 'Harbour cleanup Scheveningen', 'Dr. Lelykade, Scheveningen', now()->subHours(2)->startOfHour(), 'published', capacity: 30, participants: 18);
+        $this->event($admin, 'Beach cleanup Kijkduin', 'Deltaplein, Kijkduin', $this->day(13), 'published', capacity: 25, participants: 9);
 
         $this->event($test, 'Beach cleanup Scheveningen', 'Noordboulevard, Scheveningen', $this->day(5), 'published', capacity: 20, participants: 0);
         $this->event($test, 'Park cleanup Zuiderpark', 'Zuiderpark, The Hague', $this->day(9), 'published', capacity: 20, participants: 10);
@@ -45,7 +50,7 @@ class EventSeeder extends Seeder
         $this->event($mo, 'Plastic collection drive Utrecht', 'Neude, Utrecht', $this->day(4), 'published', capacity: 10, participants: 10, tag: 'Collection Drive');
         $this->event($lotte, 'Beach cleanup Katwijk', 'Boulevard, Katwijk', $this->day(10), 'published', participants: 6);
         $this->event($mo, 'Riverbank cleanup Nijmegen', 'Waalkade, Nijmegen', $this->day(16), 'published', capacity: 25);
-        $this->event($lotte, 'Lake cleanup Kralingse Plas', 'Kralingse Plas, Rotterdam', $this->day(18), 'accepted', capacity: 20);
+        $this->event($lotte, 'Lake cleanup Kralingse Plas', 'Kralingse Plas, Rotterdam', $this->day(18), 'published', capacity: 20);
 
         $this->event($sanne, 'Beach cleanup Zandvoort', 'Boulevard Paulus Loot, Zandvoort', $this->day(6), 'review', capacity: 40);
         $this->event($mo, 'Canal cleanup Leiden', 'Rapenburg, Leiden', $this->day(8), 'review');

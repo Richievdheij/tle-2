@@ -8,6 +8,7 @@ use App\Enums\ParticipantStatus;
 use App\Models\Event;
 use App\Models\EventParticipant;
 use App\Support\Events\EventFigures;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -20,6 +21,8 @@ class EventImpactController extends Controller
      */
     public function show(Event $event): View
     {
+        Gate::authorize('view', $event);
+
         $result = $event->results?->published_at === null ? null : $event->results;
         $hostsNextEvent = Event::query()->upcoming()->whereBelongsTo($event->host, 'host')->whereKeyNot($event->id)->first();
         $nextEvent = $hostsNextEvent ?? Event::query()->upcoming()->whereKeyNot($event->id)->first();

@@ -8,7 +8,7 @@
 
     <div class="tw:mt-20 tw:flex tw:flex-col tw:justify-between tw:gap-5 tw:rounded-(--radius-sm) tw:bg-(--color-bg-surface) tw:p-5 tw:tablet:flex-row">
         <div class="tw:flex-3">
-            <form class="tw:flex tw:flex-col tw:gap-3" action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data">
+            <form class="tw:flex tw:flex-col tw:gap-3" action="{{ route('host.events.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <x-field name="title" label="Event name:" placeholder="Beach clean-up" required />

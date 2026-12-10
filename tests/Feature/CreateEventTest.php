@@ -32,8 +32,8 @@ function eventInput(array $overrides = []): array
 }
 
 it('asks a guest to log in before creating an event', function (): void {
-    get(route('events.create'))->assertRedirect(route('login'));
-    post(route('events.store'), eventInput())->assertRedirect(route('login'));
+    get(route('host.events.create'))->assertRedirect(route('login'));
+    post(route('host.events.store'), eventInput())->assertRedirect(route('login'));
 
     expect(Event::query()->count())->toBe(0);
 });
@@ -43,8 +43,8 @@ it('saves the event in review with its host, tags and cover image', function ():
     $host = User::factory()->create();
     $tags = Tag::factory()->count(2)->create();
 
-    actingAs($host)->post(route('events.store'), eventInput(['tags' => $tags->modelKeys()]))
-        ->assertRedirect(route('events.submitted'));
+    actingAs($host)->post(route('host.events.store'), eventInput(['tags' => $tags->modelKeys()]))
+        ->assertRedirect(route('host.events.submitted'));
 
     $event = Event::query()->sole();
     expect($event->status)->toBe('review')
@@ -55,7 +55,7 @@ it('saves the event in review with its host, tags and cover image', function ():
 });
 
 it('refuses an event in the past or one that ends before it starts', function (): void {
-    actingAs(User::factory()->create())->post(route('events.store'), eventInput([
+    actingAs(User::factory()->create())->post(route('host.events.store'), eventInput([
         'date' => now()->subDay()->format('Y-m-d'),
         'ends_at' => '09:00',
         'tags' => [999],

@@ -71,7 +71,7 @@
         </div>
         <section class="tw:flex tw:flex-col tw:items-center tw:gap-3 tw:border-t tw:border-(--color-border-subtle) tw:pt-8 tw:text-center">
             <p class="field__label">Haven't found a suitable event? Make your own</p>
-            <x-button variant="secondary" :href="route('events.create')">here</x-button>
+            <x-button variant="secondary" :href="route('host.events.create')">here</x-button>
         </section>
     </div>
 </x-layouts.app>

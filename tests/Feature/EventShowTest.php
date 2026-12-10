@@ -15,6 +15,7 @@ it('shows a published event to everyone and hides an event that is not public ye
 
     get(route('events.show', $published))->assertOk()->assertSee($published->title);
     get(route('events.show', $inReview))->assertNotFound();
+    get(route('events.impact', $inReview))->assertNotFound();
     actingAs(User::factory()->create())->get(route('events.show', $inReview))->assertNotFound();
 });
 

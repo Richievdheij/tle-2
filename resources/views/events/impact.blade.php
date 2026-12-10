@@ -275,7 +275,7 @@
                         <article class="impact__card">
                             <h3 class="impact__subtitle">Host the next one</h3>
                             <p class="impact__small">No new event is planned yet. Pick a spot and a date, and anyone nearby can join you.</p>
-                            <x-button class="impact__card-button" variant="secondary" :href="route('events.create')">Start your own event</x-button>
+                            <x-button class="impact__card-button" variant="secondary" :href="route('host.events.create')">Start your own event</x-button>
                         </article>
                     @endif
 
@@ -343,7 +343,7 @@
                         <li class="upcoming__start">
                             <h3 class="upcoming__start-title">Want to organize your own?</h3>
                             <p class="upcoming__start-text">Pick a spot, choose a date and share your link. Anyone nearby can join you.</p>
-                            <x-arrow-link class="upcoming__start-link" :href="route('events.create')" stretched>Start your own event</x-arrow-link>
+                            <x-arrow-link class="upcoming__start-link" :href="route('host.events.create')" stretched>Start your own event</x-arrow-link>
                         </li>
                     </ul>
                 </div>

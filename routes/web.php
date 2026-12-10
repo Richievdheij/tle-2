@@ -34,8 +34,11 @@ Route::middleware('auth')->group(function (): void {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::resource('/events', EventController::class)->only(['create', 'store']);
-    Route::view('/events/submitted', 'events.verification-queue')->name('events.submitted');
+    Route::prefix('host/events')->name('host.events.')->group(function (): void {
+        Route::get('/create', [EventController::class, 'create'])->name('create');
+        Route::post('/', [EventController::class, 'store'])->name('store');
+        Route::view('/submitted', 'events.verification-queue')->name('submitted');
+    });
 
     Route::get('/support/events', [EventReviewController::class, 'index'])->name('support.events.index');
     Route::get('/support/events/{event}', [EventReviewController::class, 'show'])->name('support.events.show');
@@ -59,6 +62,7 @@ Route::middleware('auth')->group(function (): void {
 
 Route::get('/events/{event}/impact', [EventImpactController::class, 'show'])->name('events.impact');
 Route::get('/events/{event}/impact/report', [EventImpactController::class, 'report'])->name('events.impact.report');
+Route::redirect('/events/create', '/host/events/create');
 Route::resource('/events', EventController::class)->only(['index', 'show']);
 
 Route::prefix('events/{event}/join')
