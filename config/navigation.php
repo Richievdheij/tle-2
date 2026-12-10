@@ -23,6 +23,7 @@ return [
         ['label' => 'My profile', 'route' => 'profile.edit', 'active' => 'profile.*', 'icon' => 'user'],
         ['label' => 'My donations', 'route' => 'donations.index', 'active' => 'donations.*', 'icon' => 'download'],
         ['label' => 'My events', 'route' => 'my-events.index', 'active' => 'my-events.*', 'icon' => 'calendar'],
+        ['label' => 'Review events', 'route' => 'support.events.index', 'active' => 'support.events.*', 'icon' => 'calendar', 'roles' => ['support', 'admin']],
     ],
 
     // The footer's link columns, keyed by heading.

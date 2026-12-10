@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Policies;
 
 use App\Models\Event;
@@ -8,6 +10,11 @@ use Illuminate\Auth\Access\Response;
 
 class EventPolicy
 {
+    public function reviewAny(User $user): bool
+    {
+        return in_array($user->role, ['support', 'admin'], true);
+    }
+
     /**
      * Determine whether the user can view any models.
      */
@@ -42,13 +49,18 @@ class EventPolicy
 
     public function approve(User $user, Event $event): Response
     {
-        if ($user->role !== 'support') {
-            return Response::denyWithStatus(404);
+        if (! $this->reviewAny($user)) {
+            return Response::deny();
         }
 
-        return $event->status === 'review' 
+        return $event->status === 'review'
             ? Response::allow()
             : Response::deny('This event is not in review');
+    }
+
+    public function reject(User $user, Event $event): Response
+    {
+        return $this->approve($user, $event);
     }
 
     /**
