@@ -4,6 +4,7 @@ import { initialiseCharacterCounts } from './components/character-count.js'
 import { initialiseFieldErrors } from './components/field-errors.js'
 import { initialiseHostRows } from './components/host-row.js'
 import { initialiseHostTables } from './components/host-table.js'
+import { initialiseImagePreviews } from './components/image-preview.js'
 import { initialiseOwnResults } from './components/own-results.js'
 import { initialisePhotoPickers } from './components/photo-upload.js'
 import { initialisePhotoViewers } from './components/photo-viewer.js'
@@ -135,4 +136,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initialisePhotoViewers()
   initialiseRecipients()
   initialiseWrapUp()
+  initialiseImagePreviews()
 })

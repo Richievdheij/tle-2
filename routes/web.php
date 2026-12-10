@@ -33,6 +33,9 @@ Route::middleware('auth')->group(function (): void {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::resource('/events', EventController::class)->only(['create', 'store']);
+    Route::view('/events/submitted', 'events.verification-queue')->name('events.submitted');
+
     Route::get('/support/events', [EventReviewController::class, 'index'])->name('support.events.index');
     Route::patch('/support/events/{event}/approve', [EventReviewController::class, 'approve'])->name('support.events.approve');
     Route::patch('/support/events/{event}/reject', [EventReviewController::class, 'reject'])->name('support.events.reject');
@@ -54,6 +57,6 @@ Route::middleware('auth')->group(function (): void {
 
 Route::get('/events/{event}/impact', [EventImpactController::class, 'show'])->name('events.impact');
 Route::get('/events/{event}/impact/report', [EventImpactController::class, 'report'])->name('events.impact.report');
-Route::resource('/events', EventController::class);
+Route::resource('/events', EventController::class)->only(['index', 'show']);
 
 require __DIR__.'/auth.php';
