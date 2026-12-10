@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
-use Carbon\Carbon;
 use App\Models\Event;
 use App\Support\Faker\Events\EventDetails;
 use App\Support\Faker\Events\EventImage;
 use App\Support\Faker\Events\EventName;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
 
 /**
  * @extends Factory<Event>
@@ -19,18 +21,16 @@ class EventFactory extends Factory
      *
      * @return array<string, mixed>
      */
-
-
     public function definition(): array
     {
 
-        $event = (new EventDetails())->generate();
-        $startsAt = Carbon::instance(
+        $event = new EventDetails()->generate();
+        $startsAt = Date::instance(
             fake()->dateTimeBetween('now', '+6 months')
         );
 
         return [
-            'title' => (new EventName())->eventName(
+            'title' => new EventName()->eventName(
                 $event['type'],
                 $event['place'],
             ),
@@ -41,7 +41,7 @@ class EventFactory extends Factory
             'ends_at' => $startsAt->copy()->addHours(
                 fake()->numberBetween(2, 5)
             ),
-            'image_path' => (new EventImage())->imagePath() ?? null,
+            'image_path' => new EventImage()->imagePath(),
             'status' => fake()->randomElement([
                 'review',
                 'accepted',

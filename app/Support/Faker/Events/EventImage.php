@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Support\Faker\Events;
 
 use Illuminate\Support\Facades\Http;
@@ -14,7 +16,7 @@ class EventImage
             ->get('https://picsum.photos/1200/600')
             ->throw();
 
-        $path = 'banners/' . Str::uuid() . '.jpg';
+        $path = 'banners/'.Str::uuid().'.jpg';
 
         Storage::disk('public')->put($path, $response->body());
 

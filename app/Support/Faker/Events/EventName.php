@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Support\Faker\Events;
 
 class EventName
@@ -10,7 +12,7 @@ class EventName
 
         return sprintf(
             '%s %s in %s',
-            fake()->randomElement($adjectives),
+            $adjectives[random_int(0, count($adjectives) - 1)],
             $type,
             $place,
         );

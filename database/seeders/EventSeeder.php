@@ -1,5 +1,6 @@
 <?php
-# source: Claude
+
+// source: Claude
 declare(strict_types=1);
 
 namespace Database\Seeders;
@@ -29,7 +30,7 @@ class EventSeeder extends Seeder
         Event::factory()
             ->count(10)
             ->state(new Sequence(
-                fn(Sequence $sequence) => [
+                fn (Sequence $sequence): array => [
                     'status' => match ($sequence->index) {
                         0 => 'review',
                         1 => 'accepted',

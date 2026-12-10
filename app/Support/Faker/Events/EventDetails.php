@@ -1,9 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Support\Faker\Events;
 
 class EventDetails
 {
+    /**
+     * @return list<array{type: string, place: string, goal: string, impact: string, location: string}>
+     */
     public function all(): array
     {
         return [
@@ -38,8 +43,13 @@ class EventDetails
         ];
     }
 
+    /**
+     * @return array{type: string, place: string, goal: string, impact: string, location: string}
+     */
     public function generate(): array
     {
-        return fake()->randomElement($this->all());
+        $all = $this->all();
+
+        return $all[random_int(0, count($all) - 1)];
     }
 }

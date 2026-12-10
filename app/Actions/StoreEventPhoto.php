@@ -16,7 +16,7 @@ class StoreEventPhoto
 {
     private const int MAX_EDGE = 2400;
 
-    public function __construct(private CropEventPhoto $cropPhoto) {}
+    public function __construct(private readonly CropEventPhoto $cropPhoto) {}
 
     /**
      * Saves a smaller JPG copy of the original and the part the host chose. Redrawing it also drops the location a phone stores in a photo.
