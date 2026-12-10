@@ -13,7 +13,7 @@
   "require": {
     "php": "^8.4",
     "ext-gd": "*",
-    "laravel/framework": "^13.0",
+    "laravel/framework": "^13.27",
     "laravel/tinker": "^3.0"
   },
   "require-dev": {
@@ -31,8 +31,7 @@
     "pestphp/pest-plugin-browser": "^5.0",
     "pestphp/pest-plugin-laravel": "^5.0",
     "pestphp/pest-plugin-phpstan": "^5.2",
-    "rector/rector": "^2.6",
-    "roave/security-advisories": "dev-latest"
+    "rector/rector": "^2.6"
   },
   "autoload": {
     "psr-4": {
@@ -171,7 +170,11 @@
     "preferred-install": "dist",
     "sort-packages": true,
     "audit": {
-      "abandoned": "report"
+      "abandoned": "report",
+      "ignore": {
+        "PKSA-4hy6-m98j-dz9f": "False positive: Packagist lost the comma in GHSA-5wcm-3v2w-8362, so every version matches. Fixed in 13.27.0, which laravel/framework ^13.27 requires.",
+        "PKSA-8qx3-n5y5-vvnd": "False positive: Packagist lost the comma in GHSA-78fx-h6xr-vch4, so every version matches. Only 10.x, 11.x and 12.0 are affected."
+      }
     },
     "allow-plugins": {
       "pestphp/pest-plugin": true,

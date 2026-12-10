@@ -17,16 +17,14 @@
                     ]"
                 />
 
-                @if (auth()->id() === $event->host_id)
+                @can('wrapUp', $event)
                     <x-more-menu label="Manage event" labelled>
-                        @can('wrapUp', $event)
-                            <x-menu-item icon="edit" :href="route('host.events.wrap-up.edit', $event)">Edit event</x-menu-item>
-                        @endcan
+                        <x-menu-item icon="edit" :href="route('host.events.wrap-up.edit', $event)">Edit event</x-menu-item>
                         <x-slot:footer>
                             <x-menu-item tone="danger" icon="trash" placeholder>Delete event</x-menu-item>
                         </x-slot:footer>
                     </x-more-menu>
-                @endif
+                @endcan
             </div>
 
             <div class="container impact__hero-inner">

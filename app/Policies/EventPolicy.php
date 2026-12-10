@@ -50,11 +50,11 @@ class EventPolicy
     }
 
     /**
-     * Only the host updates their own event.
+     * The host updates their own event; an admin updates any event.
      */
     public function update(User $user, Event $event): bool
     {
-        return $event->host_id === $user->id;
+        return $event->host_id === $user->id || $this->isAdmin($user);
     }
 
     public function approve(User $user, Event $event): Response
@@ -74,10 +74,14 @@ class EventPolicy
     }
 
     /**
-     * Only the host wraps up an event, and only once it has started.
+     * An admin wraps up any event at any time; the host only their own, once it has started.
      */
     public function wrapUp(User $user, Event $event): Response
     {
+        if ($this->isAdmin($user)) {
+            return Response::allow();
+        }
+
         if ($event->host_id !== $user->id) {
             return Response::deny('Only the host can wrap up this event.');
         }
@@ -85,5 +89,10 @@ class EventPolicy
         return $event->hasStarted()
             ? Response::allow()
             : Response::deny('You can end your event once it has started.');
+    }
+
+    private function isAdmin(User $user): bool
+    {
+        return $user->role === 'admin';
     }
 }
