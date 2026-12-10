@@ -21,7 +21,7 @@
                 <div class="wrap-up__crumbs">
                     <x-breadcrumb
                         :crumbs="[
-                            ['label' => 'My events'],
+                            ['label' => 'My events', 'href' => route('dashboard')],
                             ['label' => $event->title],
                         ]"
                         :back="route('events.show', $event)"

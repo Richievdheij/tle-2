@@ -76,7 +76,7 @@
         @endif
 
         <div>
-            <x-button variant="accent" :href="route('events.create')" arrow>Create an event</x-button>
+            <x-button variant="accent" :href="route('host.events.create')" arrow>Create an event</x-button>
         </div>
     </section>
 </x-layouts.app>

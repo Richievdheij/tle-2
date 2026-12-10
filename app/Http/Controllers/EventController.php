@@ -75,7 +75,7 @@ class EventController extends Controller
 
         $event->tags()->attach($request->validated('tags', []));
 
-        return to_route('events.submitted');
+        return to_route('host.events.submitted');
     }
 
     /**

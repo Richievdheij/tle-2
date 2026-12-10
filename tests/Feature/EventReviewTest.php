@@ -59,8 +59,8 @@ it('allows support and admins to approve or reject review events', function (str
 
     expect($event->refresh()->status)->toBe($status);
 })->with([
-    ['support', 'approve', 'accepted'],
-    ['admin', 'approve', 'accepted'],
+    ['support', 'approve', 'published'],
+    ['admin', 'approve', 'published'],
     ['support', 'reject', 'rejected'],
     ['admin', 'reject', 'rejected'],
 ]);

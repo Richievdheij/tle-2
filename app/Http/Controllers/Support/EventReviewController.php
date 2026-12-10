@@ -38,7 +38,7 @@ class EventReviewController extends Controller
     {
         Gate::authorize('approve', $event);
 
-        return $this->transition($event, 'accepted', "{$event->title} is approved. The host can now publish it.");
+        return $this->transition($event, 'published', "{$event->title} is approved and now on the events page.");
     }
 
     public function reject(Event $event): RedirectResponse

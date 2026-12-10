@@ -10,9 +10,17 @@
             @if (! in_array($event->status, ['published', 'ended'], true))
                 <x-tag :tone="$event->status === 'rejected' ? 'error' : 'warning'" class="tw:mb-4">{{ ucfirst($event->status) }}</x-tag>
             @endif
-            @can('wrapUp', $event)
-                <x-button class="tw:mb-4" variant="primary" :href="route('host.events.wrap-up.edit', $event)">Wrap up your event</x-button>
-            @endcan
+            @php($canWrapUp = auth()->user()?->can('wrapUp', $event) ?? false)
+            @if ($canWrapUp || $event->status === 'ended')
+                <div class="tw:mb-4 tw:flex tw:flex-wrap tw:gap-3">
+                    @if ($canWrapUp)
+                        <x-button variant="primary" :href="route('host.events.wrap-up.edit', $event)">Wrap up your event</x-button>
+                    @endif
+                    @if ($event->status === 'ended')
+                        <x-button variant="secondary" :href="route('events.impact', $event)" arrow>See what we achieved</x-button>
+                    @endif
+                </div>
+            @endif
             <div class="tw:grid tw:gap-4 tw:tablet:grid-cols-2">
                 <div class="tw:flex tw:flex-wrap tw:gap-3 tw:justify-between">
                     <div class="tw:flex tw:flex-col tw:flex-wrap tw:gap-3 tw:gap-y-5 tw:mr-5">
