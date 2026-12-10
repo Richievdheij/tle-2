@@ -158,7 +158,7 @@ it('publishes the results and ends the event, also before its planned end', func
             ['name' => '', 'type' => 'number', 'amount' => ''],
             ['name' => 'of our goal reached', 'type' => 'percent', 'amount' => '1000'],
         ],
-    ]))->assertSessionHasNoErrors();
+    ]))->assertSessionHasNoErrors()->assertRedirect(route('events.impact', $event));
 
     $result = $event->results()->sole();
     expect($result->published_at)->not->toBeNull()

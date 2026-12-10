@@ -6,6 +6,8 @@ namespace App\Models;
 
 use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -100,6 +102,17 @@ class Event extends Model
     public function isOngoing(): bool
     {
         return $this->status === 'published' && $this->starts_at->isPast() && $this->ends_at?->isFuture();
+    }
+
+    /**
+     * Approved events that have not started yet, the soonest first.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function upcoming(Builder $query): void
+    {
+        $query->where('status', 'published')->where('starts_at', '>', now())->oldest('starts_at');
     }
 
     /**
