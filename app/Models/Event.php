@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\ParticipantStatus;
 use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -23,12 +24,13 @@ use Illuminate\Support\Str;
 /**
  * @property Carbon $starts_at
  * @property Carbon|null $ends_at
+ * @property int|null $capacity
  * @property-read User $host
  * @property-read string|null $image_url
  */
 #[Fillable([
     'host_id', 'title', 'goal', 'impact', 'location',
-    'starts_at', 'ends_at', 'image_path', 'status',
+    'starts_at', 'ends_at', 'capacity', 'image_path', 'status',
 ])]
 class Event extends Model
 {
@@ -94,6 +96,51 @@ class Event extends Model
         return $this->hasMany(Donation::class);
     }
 
+    /**
+     * Signs someone up, or signs them up again after they cancelled.
+     */
+    public function signUp(string $name, string $email, bool $showName, ?User $user = null): EventParticipant
+    {
+        return $this->participants()->updateOrCreate(['email' => $email], [
+            'user_id' => $user?->id,
+            'name' => $name,
+            'status' => ParticipantStatus::Registered,
+            'show_name' => $showName,
+            'cancelled_at' => null,
+        ]);
+    }
+
+    /**
+     * Whether this email is signed up and has not cancelled.
+     */
+    public function hasParticipant(string $email): bool
+    {
+        return $this->participants->contains(
+            fn (EventParticipant $participant): bool => $participant->email === $email && $participant->status->tookPart(),
+        );
+    }
+
+    /**
+     * Everyone who is signed up and has not cancelled.
+     */
+    public function participantCount(): int
+    {
+        return $this->participants->filter(fn (EventParticipant $participant): bool => $participant->status->tookPart())->count();
+    }
+
+    public function isFull(): bool
+    {
+        return $this->capacity !== null && $this->participantCount() >= $this->capacity;
+    }
+
+    /**
+     * Sign-up is open while the event is published, has not started and still has room.
+     */
+    public function isOpenForSignUp(): bool
+    {
+        return $this->status === 'published' && $this->starts_at->isFuture() && ! $this->isFull();
+    }
+
     public function hasStarted(): bool
     {
         return $this->status === 'ended' || ($this->status === 'published' && $this->starts_at->isPast());
@@ -146,6 +193,7 @@ class Event extends Model
         return [
             'starts_at' => 'datetime',
             'ends_at' => 'datetime',
+            'capacity' => 'integer',
         ];
     }
 }

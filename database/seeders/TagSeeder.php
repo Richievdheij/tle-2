@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-// Tag seeder made with claude
 
 namespace Database\Seeders;
 
@@ -11,19 +10,12 @@ use Illuminate\Database\Seeder;
 class TagSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * The tags the events page filters on.
      */
     public function run(): void
     {
-        $names = [
-            'Clean up',
-            'Collection',
-        ];
-
-        foreach ($names as $name) {
-            Tag::firstOrCreate(['name' => $name]);
+        foreach (['Cleanup', 'Collection Drive'] as $name) {
+            Tag::query()->firstOrCreate(['name' => $name]);
         }
-
-        // Tag::factory()->count(2)->create();
     }
 }

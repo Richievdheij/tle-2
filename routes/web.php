@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventImpactController;
+use App\Http\Controllers\EventParticipantController;
 use App\Http\Controllers\Host\EventPhotoController;
 use App\Http\Controllers\Host\RecipientController;
 use App\Http\Controllers\Host\WrapUpController;
@@ -58,5 +59,13 @@ Route::middleware('auth')->group(function (): void {
 Route::get('/events/{event}/impact', [EventImpactController::class, 'show'])->name('events.impact');
 Route::get('/events/{event}/impact/report', [EventImpactController::class, 'report'])->name('events.impact.report');
 Route::resource('/events', EventController::class)->only(['index', 'show']);
+
+Route::prefix('events/{event}/join')
+    ->name('events.participants.')
+    ->middleware('can:join,event')
+    ->group(function (): void {
+        Route::get('/', [EventParticipantController::class, 'create'])->name('create');
+        Route::post('/', [EventParticipantController::class, 'store'])->middleware('throttle:6,1')->name('store');
+    });
 
 require __DIR__.'/auth.php';

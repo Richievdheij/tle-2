@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 use App\Models\Event;
 use App\Models\User;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 
 beforeEach(function (): void {
-    Http::fake(['picsum.photos/*' => Http::response('image')]);
     Storage::fake('public');
 });
 
@@ -98,9 +96,9 @@ it('shows the next three review events on the dashboard in order', function (str
     ];
 
     foreach ($events as $event) {
-        Event::factory()->create([...$event, 'host_id' => $user->id, 'status' => 'review']);
+        Event::factory()->create([...$event, 'status' => 'review']);
     }
-    Event::factory()->create(['host_id' => $user->id, 'title' => 'Published event', 'status' => 'published']);
+    Event::factory()->create(['title' => 'Published event', 'status' => 'published']);
 
     actingAs($user)->get(route('dashboard'))
         ->assertOk()
@@ -113,7 +111,7 @@ it('shows the next three review events on the dashboard in order', function (str
 
 it('does not show the dashboard review overview to other users', function (): void {
     $user = User::factory()->create(['role' => 'supporter']);
-    Event::factory()->create(['host_id' => $user->id, 'title' => 'Private review event', 'status' => 'review']);
+    Event::factory()->create(['title' => 'Private review event', 'status' => 'review']);
 
     actingAs($user)->get(route('dashboard'))
         ->assertOk()

@@ -16,8 +16,8 @@ class TagFactory extends Factory
     {
         return [
             'name' => fake()->unique()->randomElement([
-                'Clean up',
-                'Collection',
+                'Cleanup',
+                'Collection Drive',
             ]),
             'created_at' => now(),
             'updated_at' => now(),

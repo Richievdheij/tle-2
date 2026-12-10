@@ -21,7 +21,7 @@ class EventParticipantFactory extends Factory
     {
         return [
             'event_id' => Event::factory(),
-            'name' => fake()->name(),
+            'name' => fake()->firstName().' '.fake()->lastName(),
             'email' => fake()->unique()->safeEmail(),
             'status' => ParticipantStatus::Registered,
             'show_name' => true,

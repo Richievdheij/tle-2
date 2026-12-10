@@ -23,6 +23,8 @@
                     <x-field name="ends_at" type="time" label="End time:" required />
                 </div>
 
+                <x-field name="capacity" type="number" label="Maximum participants:" hint="Leave empty for no limit." min="1" />
+
                 <div @class(['field', 'field--invalid' => $errors->has('tags.*')])>
                     <label class="field__label" for="tags">Tags:</label>
                     <select class="field__control" name="tags[]" id="tags" multiple>

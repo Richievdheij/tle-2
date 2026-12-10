@@ -113,6 +113,7 @@ erDiagram
         string status
         datetime created_at "nullable"
         datetime updated_at "nullable"
+        int capacity "nullable"
     }
     "failed_jobs" {
         int id PK

@@ -14,11 +14,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property string $name
+ * @property string $email
  * @property bool $show_name
  * @property ParticipantStatus $status
  * @property-read string $public_name
  */
-#[Fillable(['event_id', 'user_id', 'name', 'email', 'status', 'show_name', 'gets_thank_you'])]
+#[Fillable(['event_id', 'user_id', 'name', 'email', 'status', 'show_name', 'gets_thank_you', 'cancelled_at'])]
 class EventParticipant extends Model
 {
     /** @use HasFactory<EventParticipantFactory> */
