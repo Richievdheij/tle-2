@@ -195,8 +195,10 @@ Specific omissions with their reasons:
   Actions minutes from a metered quota, and an update nobody reviews is worse than
   no update at all. This is NOT the same as being unprotected: `composer audit:deps` runs
   `composer audit --locked` and `npm audit --audit-level=high` on every CI run and
-  fails on a vulnerable dependency, and `roave/security-advisories` stops a known
-  vulnerable version from resolving in the first place. What is absent is the
+  fails on a vulnerable dependency, and Composer itself refuses a known
+  vulnerable version during `composer update`. `roave/security-advisories` used to
+  do that job; it was removed because it also lists PHP itself, so a server one
+  PHP patch behind could not run `composer install` at all. What is absent is the
   robot that opens the bump, not the gate that catches the problem. Upgrade with
   `composer update` and `npm update`, deliberately, and read the diff.
 - **No `typecheck` script.** There is no TypeScript here, so there is no frontend
