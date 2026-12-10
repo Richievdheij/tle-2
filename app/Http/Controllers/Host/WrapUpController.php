@@ -44,7 +44,11 @@ class WrapUpController extends Controller
                 ->withFragment('confirm-publish');
         }
 
-        return to_route('host.events.wrap-up.edit', $event)
-            ->with('status', $publish ? 'Your event is published.' : 'Your draft is saved.');
+        if ($publish) {
+            return to_route('events.impact', $event)
+                ->with('status', $isPublished ? 'Your changes are saved.' : 'Your event is published. This is what everyone sees now.');
+        }
+
+        return to_route('host.events.wrap-up.edit', $event)->with('status', 'Your draft is saved.');
     }
 }
