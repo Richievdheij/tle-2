@@ -72,6 +72,7 @@ erDiagram
         datetime cancelled_at "nullable"
         datetime created_at "nullable"
         datetime updated_at "nullable"
+        bool gets_thank_you
     }
     "event_result_images" {
         int id PK
@@ -80,13 +81,20 @@ erDiagram
         int position
         datetime created_at "nullable"
         datetime updated_at "nullable"
+        string original_path "nullable"
+        text crop "nullable"
     }
     "event_results" {
         int id PK
         int event_id FK, UK
-        text message
+        text message "nullable"
         datetime created_at "nullable"
         datetime updated_at "nullable"
+        text summary "nullable"
+        text own_results "nullable"
+        bool donations_open
+        datetime recipients_chosen_at "nullable"
+        datetime published_at "nullable"
     }
     "event_tag" {
         int event_id PK, FK

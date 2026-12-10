@@ -1,0 +1,290 @@
+@use '../abstracts' as *;
+
+.photo-picker {
+  --photo-picker-ring: 3px;
+  --photo-picker-drop-height: 12rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+
+  &__water {
+    @include transition(block-size, var(--duration-slower));
+
+    z-index: -1;
+  }
+
+  &__zone {
+    --wave-height: 1.25rem;
+
+    @include text('body-small');
+    @include transition((background-color, border-color));
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    overflow: clip;
+    min-block-size: var(--photo-picker-drop-height);
+    padding: var(--spacing-md) var(--spacing-md) var(--spacing-3xl);
+    border: 2px dashed var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+
+    &:has(.photo-picker__add:hover) {
+      --wave-height: 1.75rem;
+
+      border-color: var(--color-border-primary);
+    }
+
+    &.is-dragging {
+      --wave-height: 2.5rem;
+
+      border-color: var(--color-border-primary);
+      background-color: var(--color-bg-accent-subtle);
+    }
+
+    &:has(.photo-picker__input:focus-visible) {
+      outline: var(--focus-ring-width) solid var(--color-focus-ring);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    &:has(.photo-picker__input:disabled) {
+      border-color: var(--color-border-subtle);
+      background-color: var(--color-bg-subtle);
+    }
+  }
+
+  &__summary {
+    @include text('label');
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--spacing-2xs) var(--spacing-md);
+    color: var(--color-text-primary);
+
+    > :first-child {
+      flex: 1 1 auto;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: var(--spacing-sm);
+
+    @include from('tablet') {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__list {
+    display: contents;
+  }
+
+  &__item,
+  &__remove-all {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__choice {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-disabled);
+    cursor: pointer;
+
+    &:has(:checked) {
+      box-shadow: 0 0 0 var(--photo-picker-ring) var(--color-border-primary);
+    }
+
+    &:has(:focus-visible) {
+      outline: var(--focus-ring-width) solid var(--color-focus-ring);
+      outline-offset: calc(var(--photo-picker-ring) + var(--focus-ring-offset));
+    }
+  }
+
+  &__image {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  &__badge {
+    @include text('caption');
+
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2xs);
+    padding-block: var(--spacing-2xs);
+    font-weight: var(--font-weight-semibold);
+
+    &--cover {
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-inverse);
+    }
+
+    &--edit {
+      background-color: var(--color-bg-surface);
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__choice:has(:checked) &__badge--cover,
+  &__edit:is(:hover, :focus-visible) &__badge--edit {
+    display: flex;
+  }
+
+  &__edit {
+    @include button-reset;
+
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+
+    &:focus-visible {
+      outline: var(--focus-ring-width) solid var(--color-focus-ring);
+      outline-offset: calc(var(--photo-picker-ring) + var(--focus-ring-offset));
+    }
+  }
+
+  @media (hover: none) {
+    &__badge--edit {
+      display: flex;
+    }
+
+    &__item:has(:checked) &__badge--edit {
+      display: none;
+    }
+  }
+
+  &__remove {
+    @include button-reset;
+    @include transition(background-color);
+
+    position: absolute;
+    inset-block-start: var(--spacing-2xs);
+    inset-inline-end: var(--spacing-2xs);
+    display: grid;
+    place-items: center;
+    inline-size: var(--target-min);
+    block-size: var(--target-min);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+
+    &:hover {
+      background-color: var(--color-bg-accent-subtle);
+    }
+  }
+
+  &__add {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2xs);
+    aspect-ratio: 3 / 2;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &__more {
+    @include text('label');
+
+    color: var(--color-text-link);
+  }
+
+  &__zone:not(:has(&__item)) {
+    text-align: center;
+  }
+
+  &__zone:not(:has(&__item)) &__grid {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__zone:not(:has(&__item)) &__add {
+    gap: var(--spacing-sm);
+    aspect-ratio: auto;
+  }
+
+  &__zone:not(:has(&__item)) &__summary,
+  &__zone:not(:has(&__item)) &__more,
+  &__zone:has(&__item) &__intro,
+  &__zone:has(&__input:disabled) &__add,
+  &__zone:not(:has(&__input:disabled)) &__full {
+    display: none;
+  }
+
+  &__icon {
+    @include transition((background-color, transform));
+
+    display: grid;
+    place-items: center;
+    inline-size: var(--spacing-4xl);
+    block-size: var(--spacing-4xl);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-accent-subtle);
+    color: var(--color-text-link);
+  }
+
+  &__zone.is-dragging &__icon {
+    background-color: var(--color-bg-surface);
+    transform: translateY(calc(-1 * var(--spacing-2xs)));
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+  }
+
+  &__title {
+    @include text('body-bold');
+
+    color: var(--color-text-primary);
+  }
+
+  &__browse {
+    display: inline-block;
+    color: var(--color-text-link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  @media (hover: none) {
+    &__drag {
+      display: none;
+    }
+
+    &__browse::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  &__status {
+    @include text('body-small');
+
+    &:empty {
+      display: none;
+    }
+  }
+}

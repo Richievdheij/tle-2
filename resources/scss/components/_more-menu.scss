@@ -35,4 +35,83 @@
   &--start &__panel {
     inset-inline: 0 auto;
   }
+
+  &--labelled &__trigger {
+    @include text('body-bold');
+    @include focus-ring;
+
+    display: inline-flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+    inline-size: auto;
+    padding: var(--spacing-2xs) var(--spacing-xs) var(--spacing-2xs) var(--spacing-2xs);
+
+    &:hover {
+      background-color: transparent;
+    }
+  }
+
+  &--labelled[open] &__trigger {
+    background-color: transparent;
+  }
+
+  &__bubble {
+    --more-menu-water: 68%;
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--spacing-2xl);
+    block-size: var(--spacing-2xl);
+    overflow: clip;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-accent-subtle);
+    color: var(--color-text-on-accent);
+
+    // A turning rounded square is the water; its corners make the waves.
+    &::before {
+      @include transition(inset-block-start, var(--duration-slow));
+
+      position: absolute;
+      inset-block-start: var(--more-menu-water);
+      inset-inline-start: -50%;
+      z-index: -1;
+      inline-size: 200%;
+      aspect-ratio: 1;
+      border-radius: 42%;
+      background-color: var(--color-bg-accent);
+      content: '';
+    }
+  }
+
+  &__trigger:hover &__bubble {
+    --more-menu-water: 22%;
+  }
+
+  &[open] &__bubble {
+    --more-menu-water: 4%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &__trigger:hover &__bubble::before,
+    &[open] &__bubble::before {
+      animation: more-menu-swell 4s linear infinite;
+    }
+  }
+
+  &__dots {
+    @include transition(transform, var(--duration-base));
+  }
+
+  &[open] &__dots {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes more-menu-swell {
+  to {
+    rotate: 1turn;
+  }
 }

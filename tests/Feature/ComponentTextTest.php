@@ -19,3 +19,19 @@ it('summarises the range of a paginator', function (): void {
     $this->blade('<x-pagination :paginator="$paginator" />', ['paginator' => $paginator])
         ->assertSee('11–20 of 45');
 });
+
+it('counts the characters of every field with a maxlength', function (string $component, string $text): void {
+    $this->withViewErrors([])
+        ->blade($component)
+        ->assertSee('data-character-count="1200"', false)
+        ->assertSeeText($text);
+})->with([
+    'field' => ['<x-field name="title" maxlength="1200" value="Beach" />', '5 / 1,200'],
+    'textarea' => ['<x-textarea name="story" label="Story" maxlength="1200" value="Beach" />', '5 / 1,200'],
+]);
+
+it('shows no counter on a field without a maxlength', function (): void {
+    $this->withViewErrors([])
+        ->blade('<x-field name="title" />')
+        ->assertDontSee('data-character-count', false);
+});
