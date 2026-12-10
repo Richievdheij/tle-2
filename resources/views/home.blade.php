@@ -67,7 +67,7 @@
                     <div class="help-routes__body">
                         <p class="help-routes__text">A clean-up, a collection drive or something of your own? Pick
                             a cause and a date, and invite others to join you.</p>
-                        <x-arrow-link :href="url('host/events/create')" inverse stretched>Host an event</x-arrow-link>
+                        <x-arrow-link :href="route('host.events.create')" inverse stretched>Host an event</x-arrow-link>
                     </div>
                 </div>
             </li>
@@ -183,7 +183,7 @@
 
             <ul class="upcoming__list" role="list">
                 <li>
-                    <x-event-card :href="url('events')" title="Beach cleanup Hoek van Holland" tag="Cleanup"
+                    <x-event-card :href="url('events')" title="Beach cleanup Hoek van Holland"
                         badge="6 Dec" date="Sun 6 Dec | 10:00–13:00" location="Strandweg, Hoek van Holland"
                         host="John Doe" going="14" :image="asset('images/home/event-beach.webp')"
                         alt="A boy in a red cap and a volunteer pick up bottles on the beach" />
@@ -191,7 +191,6 @@
 
                 <li>
                     <x-event-card :href="url('events')" title="Collection drive Rotterdam city centre"
-                        tag="Collection drive"
                         badge="8 Dec"
                         date="Tue 8 Dec | 10:00–13:00"
                         location="Afrikaanderwijk, Rotterdam"
@@ -203,7 +202,6 @@
 
                 <li>
                     <x-event-card :href="url('events')" title="Cleanup Amsterdam"
-                        tag="Cleanup"
                         badge="10 Dec"
                         date="Thu 10 Dec | 10:00–13:00"
                         location="City centre, Amsterdam"
@@ -224,7 +222,7 @@
                         <li class="upcoming__step">Share your link</li>
                     </ol>
 
-                    <x-arrow-link class="upcoming__start-link" :href="url('host/events/create')"
+                    <x-arrow-link class="upcoming__start-link" :href="route('host.events.create')"
                         stretched>Start an event
                     </x-arrow-link>
                 </li>

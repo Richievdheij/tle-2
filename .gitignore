@@ -25,6 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+identifier.sqlite
 
 # The local SQLite database and its journals are state, not source.
 /database/*.sqlite
@@ -47,3 +48,6 @@ Thumbs.db
 # JetBrains Junie skill copies, written by boost:install alongside .claude/skills.
 # Nobody here uses Junie and they duplicate that directory file for file.
 /.junie
+
+# Images generated while trying things out, not part of the app.
+/generated_images

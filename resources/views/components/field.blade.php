@@ -3,7 +3,7 @@
 
     <x-field name="email" type="email" label="Email address" hint="We send your receipts here." required />
 
-    Props: name (required), label (defaults to name), type (default text), value (old($name) wins), hint, error (defaults to the bag's error for name), id (defaults to name), bag (error bag, for validateWithBag).
+    Props: name (required), label (defaults to name), type (default text), value (old($name) wins), hint, error (defaults to the bag's error for name), id (defaults to name), bag (error bag, for validateWithBag), mark (a red star: required), maxlength (adds the character counter, red at the limit), flush (no space below).
     Other attributes (required, autocomplete, placeholder, disabled) land on the <input>.
 --}}
 @props([
@@ -15,6 +15,9 @@
     'error' => null,
     'id' => null,
     'bag' => 'default',
+    'mark' => false,
+    'maxlength' => null,
+    'flush' => false,
 ])
 
 @php
@@ -22,28 +25,38 @@
     $fieldErrors = $errors->getBag($bag);
     $message = $error ?? ($fieldErrors->has($name) ? $fieldErrors->first($name) : null);
     $hasError = $message !== null;
+    $text = old($name, $value);
     $describedBy = array_filter([
         $hint && ! $hasError ? $id.'-hint' : null,
         $hasError ? $id.'-error' : null,
+        $maxlength ? $id.'-count' : null,
     ]);
 @endphp
 
-<div @class(['field', 'field--invalid' => $hasError])>
-    <label class="field__label" for="{{ $id }}">{{ $label ?? $name }}</label>
+<div @class(['field', 'field--invalid' => $hasError, 'field--flush' => $flush])>
+    <div class="field__top">
+        <label class="field__label" for="{{ $id }}">{{ $label ?? $name }}@if ($mark)<span class="field__star" aria-hidden="true">*</span><span class="sr-only"> (required)</span>@endif</label>
+
+        @if ($maxlength)
+            <x-character-count id="{{ $id }}-count" :max="$maxlength" :text="(string) $text" />
+        @endif
+    </div>
 
     <input
         {{ $attributes->class('field__control') }}
         id="{{ $id }}"
         name="{{ $name }}"
         type="{{ $type }}"
-        value="{{ old($name, $value) }}"
+        value="{{ $text }}"
         @if ($hasError) aria-invalid="true" @endif
         @if ($describedBy) aria-describedby="{{ implode(' ', $describedBy) }}" @endif
     >
 
     @if ($hasError)
         <p class="field__error" id="{{ $id }}-error">{{ $message }}</p>
-    @elseif ($hint)
-        <p class="field__hint" id="{{ $id }}-hint">{{ $hint }}</p>
+    @endif
+
+    @if ($hint)
+        <p class="field__hint" id="{{ $id }}-hint" @if ($hasError) hidden @endif>{{ $hint }}</p>
     @endif
 </div>

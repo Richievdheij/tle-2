@@ -3,8 +3,16 @@
         @csrf
 
         <x-field
-            name="name"
-            label="Name"
+            name="first_name"
+            label="First name"
+            required
+            autofocus
+            autocomplete="name"
+        />
+
+        <x-field
+            name="last_name"
+            label="Last name"
             required
             autofocus
             autocomplete="name"

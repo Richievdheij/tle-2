@@ -5,4 +5,4 @@
 
 <title>{{ $title ? $title.' — '.config('app.name') : config('app.name') }}</title>
 
-@vite(['resources/scss/main.scss', 'resources/js/app.js'])
+@vite(['resources/scss/main.scss', 'resources/css/tailwind.css', 'resources/js/app.js'])

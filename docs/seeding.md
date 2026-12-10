@@ -1,0 +1,82 @@
+# Database Seeding
+
+## Introduction
+
+Seeders populate the database with example data, making it easier to develop and test the application. This project uses Laravel factories to generate some of that data.
+
+## Before you start
+
+Run any outstanding migrations:
+
+​`bash
+php artisan migrate
+​`
+
+If the seed data includes images stored on the public disk, create the storage link:
+
+​`bash
+php artisan storage:link
+​`
+
+You normally need to create this link only once per local installation.
+
+## Run seeders
+
+### Run all seeders
+
+Run the seeders registered in `DatabaseSeeder`:
+
+​`bash
+php artisan db:seed
+​`
+
+They run in the order defined in `DatabaseSeeder`.
+
+### Run a specific seeder
+
+For example, to run only the user seeder:
+
+​`bash
+php artisan db:seed --class=UserSeeder
+​`
+
+Running the seeders again is safe: accounts are only created when their email is free, and the event seeder skips a database that already has events. To start over with fresh test data:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+## Test accounts
+
+Every account has the password `password`.
+
+| Account               | Role      | What you can try                                                 |
+| --------------------- | --------- | ---------------------------------------------------------------- |
+| `test@example.com`    | supporter | Host your own events, join other events, wrap up a running event |
+| `support@example.com` | support   | Review events: approve or reject them                            |
+| `admin@example.com`   | admin     | Review events, host events and wrap up a running event           |
+
+`sanne@`, `mo@` and `lotte@example.com` are other hosts, so the events page and the review queue have content.
+
+## What the events look like
+
+`test@example.com` hosts, and sees on the dashboard:
+
+- an empty event (0 of 20), a half-full one (10 of 20) and a full one (15 of 15);
+- one that started an hour ago, ready to wrap up;
+- one that ended last Saturday, with participants, donations and a published impact page;
+- one in review and one rejected.
+
+`admin@example.com` hosts one event that started two hours ago, ready to wrap up, and one upcoming.
+
+The other hosts add events to join (with room, full, without a limit and empty) and five in review, one of which is in the past and so stays out of the queue. `test@example.com` has already joined the forest cleanup.
+
+## The whole flow in a demo
+
+Log in as `admin@example.com` and follow one event from start to end:
+
+1. **Host it**: `/host/events/create` (or "Host an event" on the homepage). Fill in the form and request a review.
+2. **Review it**: Dashboard → "Events awaiting review" → **Review** → **Approve event** → confirm in the modal. The event is now on `/events`.
+3. **Join it**: open the event on `/events` → **Join event**. Try it as a guest too, in a private window.
+4. **Wrap it up**: Dashboard → "Your events" → **Wrap up** on the harbour cleanup that is running. Write the summary and the thank-you, choose who gets it, add results and photos, then **Publish**.
+5. **See the impact**: publishing opens `/events/{id}/impact`; the event page then links to it with "See what we achieved".

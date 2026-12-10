@@ -1,8 +1,16 @@
 // Progressive enhancement only: every function improves markup that already works without it.
 
+import { initialiseCharacterCounts } from './components/character-count.js'
+import { initialiseFieldErrors } from './components/field-errors.js'
 import { initialiseHostRows } from './components/host-row.js'
 import { initialiseHostTables } from './components/host-table.js'
+import { initialiseImagePreviews } from './components/image-preview.js'
+import { initialiseOwnResults } from './components/own-results.js'
+import { initialisePhotoPickers } from './components/photo-upload.js'
+import { initialisePhotoViewers } from './components/photo-viewer.js'
+import { initialiseRecipients } from './components/recipients.js'
 import { initialiseTooltips } from './components/tooltip.js'
+import { initialiseWrapUp } from './components/wrap-up.js'
 
 // Dismiss a flash message.
 function initialiseDismissibleAlerts() {
@@ -13,7 +21,7 @@ function initialiseDismissibleAlerts() {
   }
 }
 
-// <details> menus: Escape or an outside click closes them.
+// Escape or an outside click closes them.
 function initialiseDisclosures() {
   const disclosures = [...document.querySelectorAll('[data-disclosure]')]
 
@@ -121,4 +129,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initialiseHostRows()
   initialiseHostTables()
   initialiseTooltips()
+  initialiseFieldErrors()
+  initialiseCharacterCounts()
+  initialiseOwnResults()
+  initialisePhotoPickers()
+  initialisePhotoViewers()
+  initialiseRecipients()
+  initialiseWrapUp()
+  initialiseImagePreviews()
 })

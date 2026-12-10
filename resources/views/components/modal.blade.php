@@ -9,7 +9,7 @@
         </x-slot:actions>
     </x-modal>
 
-    Props: name (required; the dialog id), title, text, show (open on load, e.g. after a failed submit), $actions slot.
+    Props: name (required; the dialog id), title, text, show (open on load, e.g. after a failed submit), fit (never taller than the screen; the content scrolls inside), stack (the buttons full width under each other on a phone, the main one on top), $actions slot.
     A dialog holding a form puts the whole form in the slot, with its buttons in a .modal__actions div.
 --}}
 @props([
@@ -17,10 +17,12 @@
     'show' => false,
     'title' => null,
     'text' => null,
+    'fit' => false,
+    'stack' => false,
 ])
 
 <dialog
-    {{ $attributes->class('modal') }}
+    {{ $attributes->class(['modal', 'modal--fit' => $fit, 'modal--stack' => $stack]) }}
     id="{{ $name }}"
     closedby="any"
     data-modal

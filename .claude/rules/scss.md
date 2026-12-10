@@ -8,8 +8,8 @@ description: Conventions for the design system — tokens, cascade layers, BEM, 
 
 # Styling
 
-Dart Sass through `sass-embedded`. No Tailwind, and no utility framework is to be
-added — the tokens are the shared vocabulary that would otherwise be.
+Dart Sass through `sass-embedded` is the design system. Tailwind sits next to it
+for one-off layout in a Blade file, and only through the `tw:` prefix.
 
 The design system is the **OceanCleanse Styleguide** in Figma (file
 `ZqeL3mWlzYdSCqkm87thcF`): its variables are the tokens, its components are the
@@ -17,7 +17,7 @@ Blade components. When the two disagree, Figma is right and the code is the bug.
 
 ## Layers
 
-`main.scss` is the only entry point Vite compiles. It declares the CSS cascade
+`main.scss` is the entry point of the design system. It declares the CSS cascade
 layers once, in order, and loads each directory into its own layer:
 
 ```
@@ -78,6 +78,19 @@ opens with one line on what it is, a usage example and a `Props:` line.
 `resources/css/app.css` is for teammates who do not write Sass. It is compiled
 into the same stylesheet, in the `app` layer: it can use every token and every
 class, native CSS nesting works, and its rules always win. No Sass syntax there.
+
+## Tailwind
+
+`resources/css/tailwind.css` is its own entry point, loaded after `main.scss` in
+`partials/head.blade.php`. How to use it: [docs/tailwind.md](../../docs/tailwind.md).
+
+- **Always the `tw:` prefix.** Without it Tailwind generates its own `.container`
+  and `.grid`, which override ours.
+- **Never import Tailwind in `app.css` or SCSS**, and never call `@vite` in a page:
+  above the doctype it puts the browser in quirks mode.
+- **No Preflight and no layers.** Our reset stays, and a `tw:` class always wins.
+- **Colours come from the tokens**: `tw:bg-(--color-bg-primary)`, never a hex code.
+- A component in `components/` is styled in SCSS, not with `tw:` classes.
 
 ## Interaction
 

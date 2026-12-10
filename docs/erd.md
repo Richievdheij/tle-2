@@ -48,6 +48,73 @@ erDiagram
         string owner
         int expiration
     }
+    "donations" {
+        int id PK
+        int user_id FK "nullable"
+        int event_id FK "nullable"
+        int subscription_id FK "nullable"
+        string donor_name "nullable"
+        string donor_email "nullable"
+        decimal amount
+        bool is_anonymous
+        string status
+        datetime created_at "nullable"
+        datetime updated_at "nullable"
+    }
+    "event_participants" {
+        int id PK
+        int event_id FK
+        int user_id FK "nullable"
+        string name
+        string email
+        string status
+        bool show_name
+        datetime cancelled_at "nullable"
+        datetime created_at "nullable"
+        datetime updated_at "nullable"
+        bool gets_thank_you
+    }
+    "event_result_images" {
+        int id PK
+        int event_result_id FK
+        string path
+        int position
+        datetime created_at "nullable"
+        datetime updated_at "nullable"
+        string original_path "nullable"
+        text crop "nullable"
+    }
+    "event_results" {
+        int id PK
+        int event_id FK, UK
+        text message "nullable"
+        datetime created_at "nullable"
+        datetime updated_at "nullable"
+        text summary "nullable"
+        text own_results "nullable"
+        bool donations_open
+        datetime recipients_chosen_at "nullable"
+        datetime published_at "nullable"
+    }
+    "event_tag" {
+        int event_id PK, FK
+        int tag_id PK, FK
+    }
+    "events" {
+        int id PK
+        int host_id FK
+        string title
+        text goal
+        text impact
+        string location
+        datetime starts_at
+        datetime ends_at "nullable"
+        string image_path "nullable"
+        string status
+        datetime created_at "nullable"
+        datetime updated_at "nullable"
+        int capacity "nullable"
+    }
     "failed_jobs" {
         int id PK
         string uuid UK
@@ -91,17 +158,49 @@ erDiagram
         text payload
         int last_activity
     }
+    "subscriptions" {
+        int id PK
+        int user_id FK
+        decimal amount
+        string frequency
+        string status
+        datetime created_at "nullable"
+        datetime updated_at "nullable"
+    }
+    "tags" {
+        int id PK
+        string name UK
+        datetime created_at "nullable"
+        datetime updated_at "nullable"
+    }
     "users" {
         int id PK
-        string name
+        string role
+        string first_name
+        string last_name
         string email UK
         datetime email_verified_at "nullable"
         string password
         string remember_token "nullable"
         datetime created_at "nullable"
         datetime updated_at "nullable"
+        string billing_address "nullable"
+        string city "nullable"
+        string zip_code "nullable"
+        string country "nullable"
     }
+    "event_results" ||--o{ "event_result_images" : "event_result_id"
+    "events" |o--o{ "donations" : "event_id"
+    "events" ||--o{ "event_participants" : "event_id"
+    "events" ||--o{ "event_tag" : "event_id"
+    "events" ||--o| "event_results" : "event_id"
+    "subscriptions" |o--o{ "donations" : "subscription_id"
+    "tags" ||--o{ "event_tag" : "tag_id"
+    "users" |o--o{ "donations" : "user_id"
+    "users" |o--o{ "event_participants" : "user_id"
     "users" |o..o{ "sessions" : "user_id"
+    "users" ||--o{ "events" : "host_id"
+    "users" ||--o{ "subscriptions" : "user_id"
 ```
 
 <!-- erd:end -->

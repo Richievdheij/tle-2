@@ -16,13 +16,14 @@ it('registers, logs out, logs back in and opens the profile', function (): void 
     $page = visit('/register');
 
     $page
-        ->type('name', 'Ada Lovelace')
+        ->type('first_name', 'Ada')
+        ->type('last_name', 'Lovelace')
         ->type('email', 'ada@example.com')
         ->type('password', 'a-long-password')
         ->type('password_confirmation', 'a-long-password')
         ->click('main form button[type="submit"]')
         ->assertPathIs('/dashboard')
-        ->assertSee("You're logged in!")
+        ->assertSee('Events you host')
 
         ->click('.user-menu__trigger')
         ->assertSee('ada@example.com')
@@ -38,7 +39,8 @@ it('registers, logs out, logs back in and opens the profile', function (): void 
         ->click('.user-menu__trigger')
         ->click('.user-menu__panel a[href$="/profile"]')
         ->assertPathIs('/profile')
-        ->assertValue('#name', 'Ada Lovelace')
+        ->assertValue('#first_name', 'Ada')
+        ->assertValue('#last_name', 'Lovelace')
 
         ->click('[commandfor="confirm-user-deletion"][command="show-modal"]')
         ->assertScript('document.getElementById("confirm-user-deletion").matches(":modal")')

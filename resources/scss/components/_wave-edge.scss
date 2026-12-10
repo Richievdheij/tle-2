@@ -32,8 +32,18 @@
     --wave-edge-to: var(--color-bg-page);
   }
 
+  &--to-surface {
+    --wave-edge-to: var(--color-bg-surface);
+  }
+
   &--to-accent {
     --wave-edge-to: var(--color-bg-accent-subtle);
+  }
+
+  &--to-water {
+    --wave-edge-back-opacity: 0.25;
+    --wave-edge-middle-opacity: 0.5;
+    --wave-edge-to: var(--color-bg-accent);
   }
 
   &--to-inverse {

@@ -2,7 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventImpactController;
+use App\Http\Controllers\EventParticipantController;
+use App\Http\Controllers\Host\EventPhotoController;
+use App\Http\Controllers\Host\RecipientController;
+use App\Http\Controllers\Host\WrapUpController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Support\EventReviewController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,7 +25,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 
-Route::view('/dashboard', 'dashboard')
+Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
@@ -25,6 +33,44 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::prefix('host/events')->name('host.events.')->group(function (): void {
+        Route::get('/create', [EventController::class, 'create'])->name('create');
+        Route::post('/', [EventController::class, 'store'])->name('store');
+        Route::view('/submitted', 'events.verification-queue')->name('submitted');
+    });
+
+    Route::get('/support/events', [EventReviewController::class, 'index'])->name('support.events.index');
+    Route::get('/support/events/{event}', [EventReviewController::class, 'show'])->name('support.events.show');
+    Route::patch('/support/events/{event}/approve', [EventReviewController::class, 'approve'])->name('support.events.approve');
+    Route::patch('/support/events/{event}/reject', [EventReviewController::class, 'reject'])->name('support.events.reject');
+
+    Route::prefix('host/events/{event}/wrap-up')
+        ->name('host.events.wrap-up.')
+        ->middleware('can:wrapUp,event')
+        ->scopeBindings()
+        ->group(function (): void {
+            Route::get('/', [WrapUpController::class, 'edit'])->name('edit');
+            Route::put('/', [WrapUpController::class, 'update'])->name('update');
+            Route::put('/recipients', [RecipientController::class, 'update'])->name('recipients.update');
+            Route::post('/photos', [EventPhotoController::class, 'store'])->name('photos.store');
+            Route::delete('/photos', [EventPhotoController::class, 'destroyAll'])->name('photos.destroy-all');
+            Route::put('/photos/{photo}', [EventPhotoController::class, 'update'])->name('photos.update');
+            Route::delete('/photos/{photo}', [EventPhotoController::class, 'destroy'])->name('photos.destroy');
+        });
 });
+
+Route::get('/events/{event}/impact', [EventImpactController::class, 'show'])->name('events.impact');
+Route::get('/events/{event}/impact/report', [EventImpactController::class, 'report'])->name('events.impact.report');
+Route::redirect('/events/create', '/host/events/create');
+Route::resource('/events', EventController::class)->only(['index', 'show']);
+
+Route::prefix('events/{event}/join')
+    ->name('events.participants.')
+    ->middleware('can:join,event')
+    ->group(function (): void {
+        Route::get('/', [EventParticipantController::class, 'create'])->name('create');
+        Route::post('/', [EventParticipantController::class, 'store'])->middleware('throttle:6,1')->name('store');
+    });
 
 require __DIR__.'/auth.php';

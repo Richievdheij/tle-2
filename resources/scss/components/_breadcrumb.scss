@@ -34,6 +34,7 @@
   &__list {
     display: flex;
     flex-wrap: wrap;
+    max-inline-size: 100%;
     align-items: center;
     gap: var(--spacing-xs);
   }
@@ -44,7 +45,9 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
+    min-inline-size: 0;
     color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
 
     // Empty alt text, so a screen reader skips the slash.
     & + &::before {

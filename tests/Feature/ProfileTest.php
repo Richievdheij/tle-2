@@ -12,16 +12,17 @@ use function Pest\Laravel\assertModelMissing;
 use Tests\Fixtures\VerifiableUser;
 
 it('displays the profile page', function (): void {
-    $user = User::factory()->create(['name' => 'Ada Lovelace']);
+    $user = User::factory()->create(['first_name' => 'Ada', 'last_name' => 'Lovelace']);
 
-    actingAs($user)->get('/profile')->assertOk()->assertSeeHtml('value="Ada Lovelace"')->assertSeeHtml('id="confirm-user-deletion"')->assertDontSeeHtml('data-modal-show');
+    actingAs($user)->get('/profile')->assertOk()->assertSeeHtml('value="Ada"')->assertSeeHtml('value="Lovelace"')->assertSeeHtml('id="confirm-user-deletion"')->assertDontSeeHtml('data-modal-show');
 });
 
 it('updates the profile information and withdraws the verification of a new address', function (): void {
     $user = User::factory()->create();
 
     $response = actingAs($user)->patch('/profile', [
-        'name' => 'Test User',
+        'first_name' => 'Test',
+        'last_name' => 'User',
         'email' => 'test@example.com',
     ]);
 
@@ -39,7 +40,8 @@ it('shows "Saved." after an update, not the status key', function (): void {
     $user = User::factory()->create();
 
     actingAs($user)->followingRedirects()->patch('/profile', [
-        'name' => 'Test User',
+        'first_name' => 'Test',
+        'last_name' => 'User',
         'email' => $user->email,
     ])
         ->assertSee('Saved.')
@@ -50,7 +52,8 @@ it('keeps the verification when the email address is unchanged', function (): vo
     $user = User::factory()->create();
 
     actingAs($user)->patch('/profile', [
-        'name' => 'Test User',
+        'first_name' => 'Test',
+        'last_name' => 'User',
         'email' => $user->email,
     ])->assertSessionHasNoErrors();
 
@@ -62,7 +65,8 @@ it('refuses an email address that belongs to another account', function (): void
     $user = User::factory()->create();
 
     actingAs($user)->patch('/profile', [
-        'name' => 'Test User',
+        'first_name' => 'Test',
+        'last_name' => 'User',
         'email' => 'taken@example.com',
     ])->assertSessionHasErrors(['email' => 'The email has already been taken.']);
 

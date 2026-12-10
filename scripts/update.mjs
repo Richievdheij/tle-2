@@ -61,6 +61,7 @@ try {
   }
 
   run(php, ['artisan', 'migrate', '--no-interaction'])
+  run(php, ['artisan', 'storage:link', '--force'])
   run('npm', ['run', 'build', '--silent'])
   c.ok('Up to date — dependencies, database and assets')
 } catch (error) {

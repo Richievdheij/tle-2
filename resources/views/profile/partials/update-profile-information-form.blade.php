@@ -7,18 +7,24 @@
 </header>
 
 {{-- Separate form (forms cannot nest), submitted by a button in the profile form via the `form` attribute. --}}
-<form id="send-verification" method="POST" action="{{ route('verification.send') }}">
-    @csrf
-</form>
+<form id="send-verification" method="POST" action="{{ route('verification.send') }}"></form>
 
-<form class="form" method="POST" action="{{ route('profile.update') }}">
-    @csrf
+<form class="form" method="POST" action="{{ route('profile.update') }}" novalidate>
     @method('patch')
 
     <x-field
-        name="name"
-        label="Name"
-        :value="$user->name"
+        name="first_name"
+        label="First name"
+        :value="$user->first_name"
+        required
+        autofocus
+        autocomplete="name"
+    />
+
+    <x-field
+        name="last_name"
+        label="Last name"
+        :value="$user->last_name"
         required
         autofocus
         autocomplete="name"
@@ -32,6 +38,65 @@
         required
         autocomplete="username"
     />
+
+    <fieldset aria-labelledby="profile-billing-address-title">
+        <h3 class="card__title" id="profile-billing-address-title">Billing address</h3>
+
+        <p class="card__intro">
+            Here you can leave your address information, but only if you want to! You can remove this information at any
+            time. Below you can see the status of your profile:
+        </p>
+
+        @php
+            $missingFields = collect([
+                'Billing address' => $user->billing_address,
+                'City' => $user->city,
+                'ZIP code' => $user->zip_code,
+                'Country' => $user->country,
+            ])
+                ->filter(fn ($value) => blank($value))
+                ->keys();
+        @endphp
+
+        @if ($missingFields->isNotEmpty())
+            <p class="card__intro">
+                Some information you may want us to have to make some processes faster
+                later: {{ $missingFields->join(', ') }}.
+            </p>
+        @else
+            <p class="card__intro">
+                You already submitted all the information we may need!
+            </p>
+        @endif
+
+        <x-field
+            name="billing_address"
+            label="Billing address"
+            :value="$user->billing_address"
+            autocomplete="street-address"
+        />
+
+        <x-field
+            name="city"
+            label="City"
+            :value="$user->city"
+            autocomplete="address-level2"
+        />
+
+        <x-field
+            name="zip_code"
+            label="ZIP code"
+            :value="$user->zip_code"
+            autocomplete="postal-code"
+        />
+
+        <x-field
+            name="country"
+            label="Country"
+            :value="$user->country"
+            autocomplete="country-name"
+        />
+    </fieldset>
 
     @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
         <x-alert role="status" :dismissible="false">

@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Navigation for the navbar, mobile menu and footer. Each entry: `label`,
  * `route` (a route name; a missing route renders as a placeholder link), `active` (route pattern
  * for aria-current, defaults to the route), `icon` (an <x-icon> name), `guest` / `auth` (show only
- * to signed-out / signed-in visitors).
+ * to signed-out / signed-in visitors), `roles` (show only to users with one of these roles).
  */
 
 return [
@@ -22,7 +22,8 @@ return [
     'account' => [
         ['label' => 'My profile', 'route' => 'profile.edit', 'active' => 'profile.*', 'icon' => 'user'],
         ['label' => 'My donations', 'route' => 'donations.index', 'active' => 'donations.*', 'icon' => 'download'],
-        ['label' => 'My events', 'route' => 'my-events.index', 'active' => 'my-events.*', 'icon' => 'calendar'],
+        ['label' => 'My events', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'calendar'],
+        ['label' => 'Review events', 'route' => 'support.events.index', 'active' => 'support.events.*', 'icon' => 'calendar', 'roles' => ['support', 'admin']],
     ],
 
     // The footer's link columns, keyed by heading.

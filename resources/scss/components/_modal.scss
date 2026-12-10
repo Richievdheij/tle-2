@@ -5,6 +5,7 @@
 .modal {
   --modal-width: 30rem;
   --modal-backdrop: rgb(1 40 60 / 45%);
+  --modal-padding: var(--spacing-2xl);
 
   inline-size: calc(100% - 2 * var(--page-margin));
   max-inline-size: var(--modal-width);
@@ -23,7 +24,42 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
-    padding: var(--spacing-2xl);
+    padding: var(--modal-padding);
+  }
+
+  &--fit {
+    max-block-size: calc(100dvh - 2 * var(--spacing-md));
+    overflow: hidden;
+    overscroll-behavior: contain;
+
+    @include until('tablet') {
+      --modal-padding: var(--spacing-md);
+    }
+
+    &[open] {
+      display: flex;
+    }
+  }
+
+  &--fit &__title,
+  &--fit &__text,
+  &--fit &__actions {
+    flex: none;
+  }
+
+  &--fit &__body {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-y: auto;
+  }
+
+  // The buttons stay in view while the content above them scrolls.
+  &--fit &__actions {
+    position: sticky;
+    inset-block-end: calc(-1 * var(--modal-padding));
+    margin-block-end: calc(-1 * var(--modal-padding));
+    padding-block-end: var(--modal-padding);
+    background-color: var(--color-bg-surface);
   }
 
   &__title {
@@ -43,5 +79,12 @@
     justify-content: flex-end;
     gap: var(--spacing-sm);
     padding-block-start: var(--spacing-md);
+  }
+
+  &--stack &__actions {
+    @include until('tablet') {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
   }
 }
