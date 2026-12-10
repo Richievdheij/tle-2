@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Support\Str;
 
+// Over plain http a browser never sends a secure cookie back, so every form would fail with 419 Page Expired.
+$appUrl = env('APP_URL');
+$isHttps = is_string($appUrl) && str_starts_with($appUrl, 'https://');
+
 return [
 
     /*
@@ -171,7 +175,7 @@ return [
     |
     */
 
-    'secure' => env('SESSION_SECURE_COOKIE'),
+    'secure' => $isHttps ? env('SESSION_SECURE_COOKIE') : false,
 
     /*
     |--------------------------------------------------------------------------
