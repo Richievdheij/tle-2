@@ -6,6 +6,7 @@ import { initialiseHostRows } from './components/host-row.js'
 import { initialiseHostTables } from './components/host-table.js'
 import { initialiseOwnResults } from './components/own-results.js'
 import { initialisePhotoPickers } from './components/photo-upload.js'
+import { initialisePhotoViewers } from './components/photo-viewer.js'
 import { initialiseRecipients } from './components/recipients.js'
 import { initialiseTooltips } from './components/tooltip.js'
 import { initialiseWrapUp } from './components/wrap-up.js'
@@ -19,7 +20,7 @@ function initialiseDismissibleAlerts() {
   }
 }
 
-// <details> menus: Escape or an outside click closes them.
+// Escape or an outside click closes them.
 function initialiseDisclosures() {
   const disclosures = [...document.querySelectorAll('[data-disclosure]')]
 
@@ -131,6 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initialiseCharacterCounts()
   initialiseOwnResults()
   initialisePhotoPickers()
+  initialisePhotoViewers()
   initialiseRecipients()
   initialiseWrapUp()
 })
