@@ -52,6 +52,13 @@ it('lets only the host wrap up the event', function (): void {
     actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertOk()->assertSee('Ended, not published yet');
 });
 
+it('lets an admin wrap up any event at any time, while support only reviews', function (): void {
+    $event = overEvent(['starts_at' => now()->addDay(), 'ends_at' => now()->addDay()->addHours(2)]);
+
+    actingAs(User::factory()->create(['role' => 'support']))->get(route('host.events.wrap-up.edit', $event))->assertForbidden();
+    actingAs(User::factory()->create(['role' => 'admin']))->get(route('host.events.wrap-up.edit', $event))->assertOk();
+});
+
 it('shows the photo of the event, or the ocean when there is none', function (?string $path, string $shown): void {
     Storage::fake('public')->put('banners/beach.jpg', 'photo');
     $event = overEvent(['image_path' => $path]);
