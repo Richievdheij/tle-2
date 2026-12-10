@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\Event;
+use App\Models\User;
 use App\Support\Faker\Events\EventDetails;
 use App\Support\Faker\Events\EventImage;
 use App\Support\Faker\Events\EventName;
@@ -30,6 +31,7 @@ class EventFactory extends Factory
         );
 
         return [
+            'host_id' => User::factory(),
             'title' => new EventName()->eventName(
                 $event['type'],
                 $event['place'],

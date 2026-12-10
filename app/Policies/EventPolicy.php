@@ -32,12 +32,16 @@ class EventPolicy
     }
 
     /**
-     * Anyone, guest or supporter, signs up for a published event that has not started.
+     * Anyone, guest or supporter, signs up for a published event that has not started and still has room.
      */
     public function join(?User $user, Event $event): Response
     {
         if ($event->status !== 'published' && $event->status !== 'ended') {
             return Response::denyAsNotFound();
+        }
+
+        if ($event->isFull()) {
+            return Response::deny('This event is full.');
         }
 
         return $event->isOpenForSignUp()

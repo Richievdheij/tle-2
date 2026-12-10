@@ -23,6 +23,7 @@ class StoreEventRequest extends FormRequest
             'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'starts_at' => ['required', 'date_format:H:i'],
             'ends_at' => ['required', 'date_format:H:i', 'after:starts_at'],
+            'capacity' => ['nullable', 'integer', 'min:1', 'max:10000'],
             'img_link' => ['required', 'image', 'max:2048'],
             'goal' => ['required', 'string', 'max:255'],
             'impact' => ['required', 'string', 'max:500'],

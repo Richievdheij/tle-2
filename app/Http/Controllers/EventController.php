@@ -25,7 +25,6 @@ class EventController extends Controller
             'thisWeek' => 'This Week',
         ];
 
-        // Tag-query made with help from claude
         $events = Event::with('tags')
             ->where('status', 'published')
             ->where('starts_at', '>=', now())
@@ -66,7 +65,7 @@ class EventController extends Controller
     public function store(StoreEventRequest $request): RedirectResponse
     {
         $event = Event::create([
-            ...$request->safe()->only(['title', 'location', 'goal', 'impact']),
+            ...$request->safe()->only(['title', 'location', 'goal', 'impact', 'capacity']),
             'host_id' => $request->user()?->id,
             'starts_at' => $request->startsAt(),
             'ends_at' => $request->endsAt(),

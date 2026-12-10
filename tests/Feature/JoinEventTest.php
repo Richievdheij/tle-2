@@ -68,3 +68,12 @@ it('only opens sign-up for a published event that has not started', function ():
     get(route('events.participants.create', openEvent()))->assertOk();
     expect(EventParticipant::query()->count())->toBe(0);
 });
+
+it('refuses a sign-up once the event is full', function (): void {
+    $event = openEvent();
+    $event->update(['capacity' => 1]);
+    EventParticipant::factory()->for($event)->create();
+
+    post(route('events.participants.store', $event), ['name' => 'Anna de Vries', 'email' => 'anna@example.com'])->assertForbidden();
+    expect($event->participants()->count())->toBe(1);
+});

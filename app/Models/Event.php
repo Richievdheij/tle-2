@@ -24,12 +24,13 @@ use Illuminate\Support\Str;
 /**
  * @property Carbon $starts_at
  * @property Carbon|null $ends_at
+ * @property int|null $capacity
  * @property-read User $host
  * @property-read string|null $image_url
  */
 #[Fillable([
     'host_id', 'title', 'goal', 'impact', 'location',
-    'starts_at', 'ends_at', 'image_path', 'status',
+    'starts_at', 'ends_at', 'capacity', 'image_path', 'status',
 ])]
 class Event extends Model
 {
@@ -120,11 +121,24 @@ class Event extends Model
     }
 
     /**
-     * Sign-up is open while the event is published and has not started.
+     * Everyone who is signed up and has not cancelled.
+     */
+    public function participantCount(): int
+    {
+        return $this->participants->filter(fn (EventParticipant $participant): bool => $participant->status->tookPart())->count();
+    }
+
+    public function isFull(): bool
+    {
+        return $this->capacity !== null && $this->participantCount() >= $this->capacity;
+    }
+
+    /**
+     * Sign-up is open while the event is published, has not started and still has room.
      */
     public function isOpenForSignUp(): bool
     {
-        return $this->status === 'published' && $this->starts_at->isFuture();
+        return $this->status === 'published' && $this->starts_at->isFuture() && ! $this->isFull();
     }
 
     public function hasStarted(): bool
@@ -179,6 +193,7 @@ class Event extends Model
         return [
             'starts_at' => 'datetime',
             'ends_at' => 'datetime',
+            'capacity' => 'integer',
         ];
     }
 }

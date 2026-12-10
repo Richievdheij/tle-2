@@ -55,7 +55,7 @@
                         :href="route('events.show', $event)"
                         :date="$formatted_date"
                         :location="$event->location"
-                        :image="$event->image_path ?? 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVawl2o0LVsuw0zePGk-WgJPyXGx-1B5YPUIvVkWo2_Q&s=10'"
+                        :image="$event->image_url ?? asset('images/home/event-beach.webp')"
                         :alt="$event->title"
                         :tags="$event->tags"
                     />
