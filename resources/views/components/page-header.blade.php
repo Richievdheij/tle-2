@@ -1,5 +1,5 @@
 {{--
-    Page header: breadcrumb, the page's H1, intro, a details row and an aside card.
+    Page header: breadcrumb, the page's H1, intro, a details row, an aside card and actions at the top right.
 
     <x-page-header title="Events" intro="…" :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events']]">
         <x-slot:details>
@@ -9,7 +9,7 @@
         <x-slot:aside><x-organizer-card … /></x-slot:aside>
     </x-page-header>
 
-    Props: title (required), intro, crumbs, back (passed to the breadcrumb).
+    Props: title (required), intro, crumbs, back (passed to the breadcrumb). Slots: $details, $aside, $actions.
 --}}
 @props([
     'title',
@@ -44,6 +44,10 @@
 
         @isset($aside)
             <div class="page-header__aside">{{ $aside }}</div>
+        @endisset
+
+        @isset($actions)
+            <div class="page-header__actions">{{ $actions }}</div>
         @endisset
     </div>
 </header>
