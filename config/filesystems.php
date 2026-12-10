@@ -15,6 +15,9 @@ declare(strict_types=1);
 $appUrl = env('APP_URL', 'http://localhost');
 $appUrl = is_string($appUrl) ? $appUrl : 'http://localhost';
 
+// An APP_URL without http://, such as a bare IP, would make every storage link relative to the page.
+$appUrl = str_contains($appUrl, '://') ? $appUrl : 'http://'.$appUrl;
+
 return [
 
     /*
