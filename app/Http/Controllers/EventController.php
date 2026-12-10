@@ -3,46 +3,44 @@
 declare(strict_types=1);
 
 namespace App\Http\Controllers;
-use App\Models\Event;
-use App\Models\EventTag;
-use App\Models\Tag;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
+use App\Models\Event;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class EventController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Published events that have not started yet, filtered by search term, tag and week.
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
-        //
         $allowedFilters = [
             'tags' => ['Collection Drive', 'Cleanup'],
             'thisWeek' => 'This Week',
         ];
 
         // Tag-query made with help from claude
-
         $events = Event::with('tags')
             ->where('status', 'published')
             ->where('starts_at', '>=', now())
-            ->when($request->filled('searchValue'), function ($q) use ($request) {
-                $term = '%' . $request->input('searchValue') . '%';
-                $q->where(function ($q) use ($term) {
-                    $q->where('title', 'like', $term)
+            ->when($request->filled('searchValue'), function (Builder $query) use ($request): void {
+                $term = '%'.$request->string('searchValue').'%';
+                $query->where(function (Builder $query) use ($term): void {
+                    $query->where('title', 'like', $term)
                         ->orWhere('location', 'like', $term);
                 });
             })
-            ->when($request->filled('tags'), function ($q) use ($request, $allowedFilters) {
-                $selected = array_intersect((array) $request->input('tags'), $allowedFilters['tags']);
-                $q->whereHas('tags', fn ($t) => $t->whereIn('name', $selected));
+            ->when($request->filled('tags'), function (Builder $query) use ($request, $allowedFilters): void {
+                $selected = $request->collect('tags')->intersect($allowedFilters['tags'])->all();
+                $query->whereHas('tags', fn (Builder $tags): Builder => $tags->whereIn('name', $selected));
             })
-            ->when($request->boolean('thisWeek'), function ($q) {
-                $q->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            ->when($request->boolean('thisWeek'), function (Builder $query): void {
+                $query->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
             })
-            ->orderBy('starts_at', 'asc')
+            ->oldest('starts_at')
             ->get();
 
         return view('events.index', [
@@ -54,96 +52,37 @@ class EventController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-
-        $tags = Tag::all();
-
-        return view('events.create', compact('tags'));
-    }
-
-    public function store(Request $request)
-    {
-        request()->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'location' => ['required', 'string', 'max:255'],
-            'date' => ['required', 'date'],
-            'starts_at' => ['required'],
-            'ends_at' => ['required'],
-            'img_link' => ['required', 'image', 'max:2048'],
-            'goal' => ['required', 'string'],
-            'impact' => ['required', 'string'],
-        ]);
-
-        $starting_dateTime = new \DateTime($request->input('date') . ' ' . $request->input('starts_at'));
-        $ending_dateTime = new \DateTime($request->input('date') . ' ' . $request->input('ends_at'));
-
-        $event = new Event();
-        $event->host_id = Auth::user()->id;
-        $event->title = $request->input('title');
-        $event->starts_at = $starting_dateTime;
-        $event->ends_at = $ending_dateTime;
-        $event->title = $request->input('title');
-        $event->location = $request->input('location');
-        $event->goal = $request->input('goal');
-        $event->impact = $request->input('impact');
-        $event->status = "in_review";
-
-        $nameOfFile = $request->file('img_link')->storePublicly('public/event_images', 'public');
-        $event->image_path = $nameOfFile; //to store the link to the image in the DB
-
-//        dd($event);
-
-        $event->save();
-
-//        dd($request->input('tags'));
-        if ($request->input('tags') != null) {
-            foreach ($request->input('tags') as $tag) {
-                $event_tag = new EventTag();
-                $event_tag->event_id = $event->id;
-                $event_tag->tag_id = $tag;
-                $event_tag->save();
-            }
-        }
-
-
-        return view('events.verification-queue');
-    }
+    public function create(): void {}
 
     /**
-     * Display the specified resource.
+     * Store a newly created resource in storage.
      */
-    public function show(string $id)
+    public function store(): void {}
+
+    /**
+     * One event; a 404 when it is not public and the viewer is not its host or support.
+     */
+    public function show(Event $event): View
     {
-        //
-        return view('events.show', []);
+        Gate::authorize('view', $event);
+
+        $event->load(['tags', 'participants']);
+
+        return view('events.show', ['event' => $event]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        //
-    }
+    public function edit(): void {}
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+    public function update(): void {}
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        //
-    }
-
-
+    public function destroy(): void {}
 }
-
-

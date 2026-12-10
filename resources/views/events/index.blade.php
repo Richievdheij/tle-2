@@ -1,57 +1,55 @@
-@vite(['resources/scss/main.scss', 'resources/css/tailwind.css', 'resources/js/app.js'])
-<x-layouts.app>
+<x-layouts.app flush>
     <x-page-header
         title="Events"
         :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events', 'href' => route('events.index')]]"
-        class="-mt-20"
     />
-    <div class="container flex flex-col gap-8 pb-10">
-        <div class="-mt-8 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
-            <form method="GET" action="{{ url()->current() }}" class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex w-full gap-2 md:max-w-md">
+    <div class="container tw:flex tw:flex-col tw:gap-8 tw:pb-10">
+        <div class="tw:-mt-4 tw:desktop:-mt-8 tw:flex tw:flex-col tw:gap-2 tw:tablet:flex-row tw:tablet:items-center tw:tablet:gap-3">
+            <form method="GET" action="{{ url()->current() }}" class="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3">
+                <div class="tw:flex tw:w-full tw:gap-2 tw:tablet:max-w-md">
                     <label class="sr-only" for="event-search">Search events by title or location</label>
                     <input id="event-search" type="text" name="searchValue" value="{{ request('searchValue') }}" placeholder="Search for event-title or location"
-                           class="min-w-0 flex-1 rounded-sm border border-[#003B5C]/30 bg-white px-3 py-2 text-xs text-[#003B5C] placeholder:text-[#003B5C]/50 focus:border-[#003B5C] focus:outline-none focus:ring-1 focus:ring-[#00C8E0]">
-                    <x-button variant="primary" type="submit">Zoek</x-button>
+                           class="tw:min-w-0 tw:flex-1 tw:rounded-(--radius-xs) tw:border tw:border-(--color-border-strong) tw:bg-(--color-bg-surface) tw:px-3 tw:py-2 tw:text-xs tw:text-(--color-text-primary) tw:placeholder:text-(--color-text-secondary) tw:focus:border-(--color-border-primary)">
+                    <x-button variant="primary" type="submit">Search</x-button>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="tw:flex tw:flex-wrap tw:items-center tw:gap-2">
                     @foreach ($filters as $key => $value)
                         @if (is_array($value))
                             @foreach ($value as $tagName)
-                                <label class="cursor-pointer rounded-sm border border-[#003B5C]/20 bg-white px-3 py-2 text-xs font-semibold uppercase tracking-wide text-[#003B5C] transition
-                          hover:border-[#00C8E0] hover:bg-[#00C8E0]/10
-                          has-[:checked]:border-[#003B5C] has-[:checked]:bg-[#003B5C] has-[:checked]:text-white
-                          has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#00C8E0] has-[:focus-visible]:ring-offset-1">
+                                <label class="tw:cursor-pointer tw:rounded-(--radius-xs) tw:border tw:border-(--color-border-subtle) tw:bg-(--color-bg-surface) tw:px-3 tw:py-2 tw:text-xs tw:font-semibold tw:uppercase tw:tracking-wide tw:text-(--color-text-primary) tw:transition
+                          tw:hover:border-(--color-border-accent) tw:hover:bg-(--color-bg-accent-subtle)
+                          tw:has-checked:border-(--color-border-primary) tw:has-checked:bg-(--color-bg-primary) tw:has-checked:text-(--color-text-inverse)
+                          tw:has-focus-visible:outline-2 tw:has-focus-visible:outline-offset-2 tw:has-focus-visible:outline-(--color-focus-ring)">
                                     <input type="checkbox" name="{{ $key }}[]" value="{{ $tagName }}" class="sr-only"
                                            @checked(in_array($tagName, (array) request($key, []))) onchange="this.form.submit()">
                                     {{ $tagName }}
                                 </label>
                             @endforeach
                         @else
-                            <label class="cursor-pointer rounded-sm border border-[#003B5C]/20 bg-white px-3 py-2 text-xs font-semibold uppercase tracking-wide text-[#003B5C] transition
-                      hover:border-[#00C8E0] hover:bg-[#00C8E0]/10
-                      has-[:checked]:border-[#003B5C] has-[:checked]:bg-[#003B5C] has-[:checked]:text-white
-                      has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#00C8E0] has-[:focus-visible]:ring-offset-1">
+                            <label class="tw:cursor-pointer tw:rounded-(--radius-xs) tw:border tw:border-(--color-border-subtle) tw:bg-(--color-bg-surface) tw:px-3 tw:py-2 tw:text-xs tw:font-semibold tw:uppercase tw:tracking-wide tw:text-(--color-text-primary) tw:transition
+                      tw:hover:border-(--color-border-accent) tw:hover:bg-(--color-bg-accent-subtle)
+                      tw:has-checked:border-(--color-border-primary) tw:has-checked:bg-(--color-bg-primary) tw:has-checked:text-(--color-text-inverse)
+                      tw:has-focus-visible:outline-2 tw:has-focus-visible:outline-offset-2 tw:has-focus-visible:outline-(--color-focus-ring)">
                                 <input type="checkbox" name="{{ $key }}" value="1" class="sr-only"
                                        @checked(request()->boolean($key)) onchange="this.form.submit()">
                                 {{ $value }}
                             </label>
                         @endif
                     @endforeach
-                        <x-button variant="secondary" :href="url()->current()">
-                            Clear filters
-                        </x-button>
+                    <x-button variant="secondary" :href="url()->current()">
+                        Clear filters
+                    </x-button>
                 </div>
             </form>
         </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+        <div class="tw:grid tw:grid-cols-1 tw:gap-4 tw:tablet:grid-cols-2 tw:tablet:gap-5 tw:desktop:grid-cols-3 tw:desktop:gap-6">
             @forelse($events as $event)
                 @php
                     $formatted_start_time = $event->starts_at?->format('Y-m-d H:i');
                     $formatted_end_time = $event->ends_at?->format('H:i');
                     $formatted_date = "$formatted_start_time - $formatted_end_time"
                 @endphp
-                <div class="h-full min-w-0">
+                <div class="tw:h-full tw:min-w-0">
                     <x-event-card
                         :title="$event->title"
                         :href="route('events.show', $event)"
@@ -63,7 +61,7 @@
                     />
                 </div>
             @empty
-                <div class="col-span-full flex flex-col items-center gap-4 text-center">
+                <div class="tw:col-span-full tw:flex tw:flex-col tw:items-center tw:gap-4 tw:text-center">
                     <x-alert tone="warning" title="No results">No events found</x-alert>
                     <x-button variant="secondary" :href="url()->current()">
                         Refresh without filters
@@ -71,11 +69,9 @@
                 </div>
             @endforelse
         </div>
-        <section class="flex flex-col items-center gap-3 border-t border-gray-200 pt-8 text-center">
+        <section class="tw:flex tw:flex-col tw:items-center tw:gap-3 tw:border-t tw:border-(--color-border-subtle) tw:pt-8 tw:text-center">
             <p class="field__label">Haven't found a suitable event? Make your own</p>
-            <x-button variant="secondary">
-                <a href="/">here</a>
-            </x-button>
+            <x-button variant="secondary" :href="route('home')">here</x-button>
         </section>
     </div>
 </x-layouts.app>

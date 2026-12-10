@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        if (!User::query()->where('email', 'test@example.com')->exists()) {
+        if (! User::query()->where('email', 'test@example.com')->exists()) {
             User::factory()->create([
                 'first_name' => 'Test',
                 'last_name' => 'User',
@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        if (!User::query()->where('email', 'support@example.com')->exists()) {
+        if (! User::query()->where('email', 'support@example.com')->exists()) {
             User::factory()->create([
                 'role' => 'support',
                 'first_name' => 'John',
@@ -36,6 +36,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             EventSeeder::class,
+            EndedEventSeeder::class,
             TagSeeder::class,
         ]);
     }

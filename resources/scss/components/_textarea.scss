@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+.textarea {
+  --textarea-rows: 3;
+  --textarea-padding: calc(2 * var(--spacing-sm));
+
+  &--large {
+    --textarea-rows: 5;
+  }
+
+  &__title {
+    @include text('heading-4');
+  }
+
+  &__control {
+    min-block-size: calc(var(--textarea-rows) * 1lh + var(--textarea-padding));
+    max-block-size: calc(2 * var(--textarea-rows) * 1lh + var(--textarea-padding));
+    resize: vertical;
+    field-sizing: content;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+  }
+}

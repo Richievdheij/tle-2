@@ -8,9 +8,12 @@
     ];
 
     $mainLinks = array_map($link, config('navigation.main', []));
-    $accountLinks = array_map($link, config('navigation.account', []));
-    $searchAction = Route::has('search') ? route('search') : null;
     $user = auth()->user();
+    $accountLinks = array_map($link, array_filter(
+        config('navigation.account', []),
+        static fn (array $item): bool => ! isset($item['roles']) || ($user && in_array($user->role, $item['roles'], true)),
+    ));
+    $searchAction = Route::has('search') ? route('search') : null;
 @endphp
 
 <header class="navbar">

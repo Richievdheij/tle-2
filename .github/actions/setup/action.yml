@@ -37,7 +37,7 @@ runs:
         # is really a missing extension. `sockets` is here because
         # pest-plugin-browser requires ext-sockets; when a dependency adds a
         # platform requirement, it belongs in this list.
-        extensions: bcmath, ctype, curl, dom, fileinfo, filter, hash, intl, mbstring, openssl, pdo, pdo_mysql, pdo_sqlite, session, sockets, tokenizer, xml, zip
+        extensions: bcmath, ctype, curl, dom, fileinfo, filter, gd, hash, intl, mbstring, openssl, pdo, pdo_mysql, pdo_sqlite, session, sockets, tokenizer, xml, zip
         # Larastan boots the application, and PHPStan runs out of memory on a
         # Laravel app at the default limit. The failure is a fatal allocation
         # error that reads like a broken install rather than a lint failure.

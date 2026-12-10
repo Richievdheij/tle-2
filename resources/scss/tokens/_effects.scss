@@ -27,6 +27,9 @@
     rgb(1 40 60 / 85%) 65%,
     rgb(1 40 60 / 90%) 100%
   );
+  // White text on it stays readable (7:1) on any photo, even a white one.
+  --scrim-text: rgb(1 40 60 / 78%);
+  --scrim-photo: rgb(1 40 60 / 25%);
   --scrim-panel: rgb(1 40 60 / 62%);
   --scrim-panel-hover: rgb(1 40 60 / 46%);
   --blur-panel: 10px;
