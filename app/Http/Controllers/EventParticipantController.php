@@ -16,7 +16,7 @@ class EventParticipantController extends Controller
      */
     public function create(Event $event): View
     {
-        return view('events.join', ['event' => $event]);
+        return view('events.join', ['event' => $event->load(['host', 'participants'])]);
     }
 
     /**

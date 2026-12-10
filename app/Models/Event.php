@@ -141,6 +141,26 @@ class Event extends Model
         return $this->status === 'published' && $this->starts_at->isFuture() && ! $this->isFull();
     }
 
+    /**
+     * The status as people read it, with the tone of its tag.
+     *
+     * @return array{label: string, tone: string}
+     */
+    public function statusTag(): array
+    {
+        [$label, $tone] = match (true) {
+            $this->status === 'review' => ['In review', 'warning'],
+            $this->status === 'rejected' => ['Rejected', 'error'],
+            $this->status === 'ended' => ['Completed', 'success'],
+            $this->isOngoing() => ['Going on now', 'info'],
+            $this->status === 'published' && $this->starts_at->isPast() => ['Ready to wrap up', 'info'],
+            $this->status === 'published' => ['Coming up', 'success'],
+            default => [ucfirst($this->status), 'neutral'],
+        };
+
+        return ['label' => $label, 'tone' => $tone];
+    }
+
     public function hasStarted(): bool
     {
         return $this->status === 'ended' || ($this->status === 'published' && $this->starts_at->isPast());

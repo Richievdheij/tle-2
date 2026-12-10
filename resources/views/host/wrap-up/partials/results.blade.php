@@ -65,7 +65,7 @@
                 <span>Your own results <span class="wrap-up__hint">(optional)</span></span>
                 <span class="wrap-up__hint"><span data-own-results-count>{{ count($ownResults) }}</span> of {{ EventResult::MAX_OWN_RESULTS }}</span>
             </h3>
-            <p class="wrap-up__hint">Helpers, hours and donations are already counted above. Add what only you know, like bags of litter.</p>
+            <p class="wrap-up__hint">Helpers, hours and donations are already counted above. Add anything else you counted yourself.</p>
         </div>
 
         @for ($index = 0; $index < EventResult::MAX_OWN_RESULTS; $index++)

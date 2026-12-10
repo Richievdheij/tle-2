@@ -15,7 +15,7 @@ class EndedEventSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Turns the ended event of EventSeeder into a complete example, ready to wrap up.
+     * Turns the ended event of EventSeeder into a complete example with a published impact page.
      */
     public function run(): void
     {
@@ -43,6 +43,7 @@ class EndedEventSeeder extends Seeder
                 ['name' => 'bags of litter filled', 'type' => 'number', 'amount' => '42'],
                 ['name' => 'of the litter was recycled', 'type' => 'percent', 'amount' => '85'],
             ],
+            'published_at' => $startsAt->copy()->addDay(),
         ]);
 
         $joined = EventParticipant::factory()->count(38)->for($event)->create();

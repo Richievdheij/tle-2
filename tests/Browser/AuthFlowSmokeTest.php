@@ -23,7 +23,7 @@ it('registers, logs out, logs back in and opens the profile', function (): void 
         ->type('password_confirmation', 'a-long-password')
         ->click('main form button[type="submit"]')
         ->assertPathIs('/dashboard')
-        ->assertSee("You're logged in!")
+        ->assertSee('Events you host')
 
         ->click('.user-menu__trigger')
         ->assertSee('ada@example.com')
