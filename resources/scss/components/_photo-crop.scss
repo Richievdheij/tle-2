@@ -1,0 +1,122 @@
+@use '../abstracts' as *;
+
+.photo-crop {
+  --modal-width: 52rem;
+  --photo-crop-rest: 24rem;
+  --photo-crop-height: max(10rem, 100dvh - var(--photo-crop-rest));
+  --photo-crop-thumb: 3.5rem;
+  --photo-crop-ring: 3px;
+
+  @include until('tablet') {
+    --photo-crop-rest: 30rem;
+    --photo-crop-thumb: 3rem;
+  }
+
+  &__text {
+    @include text('body');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__zoom {
+    @include text('label');
+  }
+
+  &__photos {
+    --photo-crop-room: calc(
+      var(--photo-crop-ring) + var(--focus-ring-width) + var(--focus-ring-offset)
+    );
+
+    display: flex;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    padding: var(--photo-crop-room);
+    margin: calc(-1 * var(--photo-crop-room));
+    scrollbar-width: thin;
+  }
+
+  &__thumb {
+    @include button-reset;
+    @include transition((opacity, box-shadow));
+
+    display: block;
+    flex: none;
+    block-size: var(--photo-crop-thumb);
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius-xs);
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &[aria-current='true'] {
+      opacity: 1;
+      box-shadow: 0 0 0 var(--photo-crop-ring) var(--color-border-primary);
+    }
+
+    &:focus-visible {
+      outline: var(--focus-ring-width) solid var(--color-focus-ring);
+      outline-offset: calc(var(--photo-crop-ring) + var(--focus-ring-offset));
+    }
+
+    > * {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__frame {
+    --photo-crop-shade: var(--scrim-panel);
+    --photo-crop-line: var(--color-text-inverse);
+    --photo-crop-edge: var(--color-bg-inverse);
+    --photo-crop-empty: var(--color-bg-subtle);
+
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: var(--photo-crop-height);
+    margin-inline: auto;
+    cursor: grab;
+    touch-action: none;
+
+    &.is-dragging {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline: var(--focus-ring-width) solid var(--color-focus-ring);
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+
+  &__zoom {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+
+  &__range {
+    flex: 1;
+    accent-color: var(--color-bg-primary);
+  }
+
+  &__small {
+    @include text('body-small');
+
+    visibility: hidden;
+    color: var(--color-text-warning);
+
+    &.is-shown {
+      visibility: visible;
+    }
+  }
+
+  &__remove {
+    @include from('tablet') {
+      margin-inline-end: auto;
+    }
+  }
+}

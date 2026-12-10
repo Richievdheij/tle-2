@@ -47,6 +47,10 @@ geen wachtwoord). Heeft jouw MySQL wel een wachtwoord, zet het dan in
 **Windows.** De `composer`- en `php artisan`-commando's werken gewoon, met Herd
 voor Windows of een andere PHP 8.4.
 
+**GD.** Geüploade foto's worden met de PHP-extensie GD verkleind en bijgesneden.
+Herd heeft die al aan. Gebruik je een andere PHP, zet dan `extension=gd` aan in
+je `php.ini`; zonder GD weigert `composer install`.
+
 ## Dagelijkse commando's
 
 Alles werkt met de gewone Laravel-commando's (`composer`, `php artisan`, `npm`).

@@ -3,7 +3,7 @@
 
     <x-icon name="search" size="24" label="Search" />
 
-    Props: name (required): arrow-right|arrow-left|check|close|download|search|chevron-down|user|users|log-out|calendar|map-pin|menu|spinner|share|clock|edit|trash|plus|more|mail|filter|sort|arrow-up|arrow-down|chart-bars|chart-line|award|heart, size: 16|24, label.
+    Props: name (required): arrow-right|arrow-left|check|close|download|cloud-upload|search|chevron-down|user|users|log-out|calendar|map-pin|menu|spinner|share|clock|edit|trash|plus|more|mail|filter|sort|arrow-up|arrow-down|chart-bars|chart-line|award|heart, size: 16|24, label.
 --}}
 @props([
     'name',
@@ -40,6 +40,9 @@
         @break
     @case('download')
         <path d="M8 1V11M12.5 6.5L8 11L3.5 6.5M2 15H14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        @break
+    @case('cloud-upload')
+        <path d="M10.75 10.75L8 8L5.25 10.75M8 8V14.25M13.6 12.25A3.35 3.35 0 0 0 12 6H11.15A5.35 5.35 0 1 0 2 10.85" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
         @break
     @case('search')
         <path d="M10.5 10.5L14 14M11.5 7C11.5 9.48528 9.48528 11.5 7 11.5C4.51472 11.5 2.5 9.48528 2.5 7C2.5 4.51472 4.51472 2.5 7 2.5C9.48528 2.5 11.5 4.51472 11.5 7Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>

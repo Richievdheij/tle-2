@@ -62,3 +62,17 @@
   -webkit-line-clamp: $lines;
   line-clamp: $lines;
 }
+
+/// A light placeholder that gets darker once the field has focus.
+@mixin placeholder {
+  &::placeholder {
+    @include transition(color, var(--duration-base));
+
+    color: var(--color-text-disabled);
+    opacity: 1;
+  }
+
+  &:focus::placeholder {
+    color: var(--color-text-secondary);
+  }
+}

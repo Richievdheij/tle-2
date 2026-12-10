@@ -12,6 +12,7 @@
   "license": "proprietary",
   "require": {
     "php": "^8.4",
+    "ext-gd": "*",
     "laravel/framework": "^13.0",
     "laravel/tinker": "^3.0"
   },
@@ -55,6 +56,7 @@
       "node scripts/herd.mjs",
       "node scripts/env.mjs local",
       "@php artisan migrate --seed --force",
+      "@php artisan storage:link --force",
       "npm run build",
       "node scripts/site.mjs"
     ],
