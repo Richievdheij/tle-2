@@ -24,14 +24,18 @@ it('allows support and admins to see only upcoming events in review', function (
         ->assertSee('Review event')
         ->assertDontSee('Published event')
         ->assertDontSee('Past event')
-        ->assertSeeHtml(route('events.show', $review));
+        ->assertSeeHtml(route('support.events.show', $review));
 })->with(['support', 'admin']);
 
-it('redirects guests and denies other users access to the review page', function (): void {
-    get(route('support.events.index'))->assertRedirect(route('login'));
+it('redirects guests and denies other users access to the review pages', function (): void {
+    $event = Event::factory()->create(['status' => 'review']);
+    $supporter = User::factory()->create(['role' => 'supporter']);
 
-    actingAs(User::factory()->create(['role' => 'supporter']))
-        ->get(route('support.events.index'))->assertForbidden();
+    get(route('support.events.index'))->assertRedirect(route('login'));
+    get(route('support.events.show', $event))->assertRedirect(route('login'));
+    actingAs($supporter)->get(route('support.events.index'))->assertForbidden();
+    actingAs($supporter)->get(route('support.events.show', $event))->assertForbidden();
+    actingAs(User::factory()->create(['role' => 'support']))->get(route('support.events.show', $event))->assertOk();
 });
 
 it('shows the review link in both account menus only to support and admins', function (string $role, bool $visible): void {

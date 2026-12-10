@@ -38,6 +38,7 @@ Route::middleware('auth')->group(function (): void {
     Route::view('/events/submitted', 'events.verification-queue')->name('events.submitted');
 
     Route::get('/support/events', [EventReviewController::class, 'index'])->name('support.events.index');
+    Route::get('/support/events/{event}', [EventReviewController::class, 'show'])->name('support.events.show');
     Route::patch('/support/events/{event}/approve', [EventReviewController::class, 'approve'])->name('support.events.approve');
     Route::patch('/support/events/{event}/reject', [EventReviewController::class, 'reject'])->name('support.events.reject');
 

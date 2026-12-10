@@ -7,6 +7,39 @@
         <p>You're logged in!</p>
     </section>
 
+    @if ($reviewEvents !== null)
+        <section class="tw:mt-8 tw:flex tw:flex-col tw:gap-4" aria-labelledby="review-events-heading">
+            <h2 id="review-events-heading">Events awaiting review</h2>
+
+            @if ($reviewEvents->isEmpty())
+                <p>There are no upcoming events awaiting review.</p>
+            @else
+                <x-table caption="Upcoming events awaiting review">
+                    <x-slot:head>
+                        <x-table.row header>
+                            <x-table.column-header>Event</x-table.column-header>
+                            <x-table.column-header>Date</x-table.column-header>
+                            <x-table.column-header><span class="sr-only">Actions</span></x-table.column-header>
+                        </x-table.row>
+                    </x-slot:head>
+                    @foreach ($reviewEvents as $event)
+                        <x-table.row>
+                            <x-table.cell type="event" :text="$event->title" :subtext="$event->location" />
+                            <x-table.cell :text="$event->starts_at->format('d M Y, H:i')" />
+                            <x-table.cell type="action" align="end">
+                                <x-button variant="secondary" :href="route('support.events.show', $event)" arrow :aria-label="'Review '.$event->title">Review</x-button>
+                            </x-table.cell>
+                        </x-table.row>
+                    @endforeach
+                </x-table>
+            @endif
+
+            <div>
+                <x-button variant="secondary" :href="route('support.events.index')">Review all events</x-button>
+            </div>
+        </section>
+    @endif
+
     <section class="tw:mt-8 tw:flex tw:flex-col tw:gap-4" aria-labelledby="hosted-events-heading">
         <h2 id="hosted-events-heading">Your events</h2>
 
@@ -46,33 +79,4 @@
             <x-button variant="accent" :href="route('events.create')" arrow>Create an event</x-button>
         </div>
     </section>
-
-    @if ($reviewEvents !== null)
-        <section aria-labelledby="review-events-heading">
-            <h2 id="review-events-heading">Events awaiting review</h2>
-
-            @if ($reviewEvents->isEmpty())
-                <p>There are no upcoming events awaiting review.</p>
-            @else
-                <x-table caption="Upcoming events awaiting review">
-                    <x-slot:head>
-                        <x-table.row header>
-                            <x-table.column-header>Event</x-table.column-header>
-                            <x-table.column-header>Location</x-table.column-header>
-                            <x-table.column-header>Date</x-table.column-header>
-                        </x-table.row>
-                    </x-slot:head>
-                    @foreach ($reviewEvents as $event)
-                        <x-table.row>
-                            <x-table.cell :text="$event->title" />
-                            <x-table.cell :text="$event->location" />
-                            <x-table.cell :text="$event->starts_at?->format('d M Y, H:i')" />
-                        </x-table.row>
-                    @endforeach
-                </x-table>
-            @endif
-
-            <x-button variant="secondary" :href="route('support.events.index')">Review all events</x-button>
-        </section>
-    @endif
 </x-layouts.app>

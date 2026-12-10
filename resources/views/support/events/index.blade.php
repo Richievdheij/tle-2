@@ -1,41 +1,47 @@
-<x-layouts.app title="Review events">
-    <x-slot:header>
-        <h1>Review upcoming events</h1>
-        <p>Approve or reject events submitted for review.</p>
-    </x-slot:header>
+<x-layouts.app title="Review events" flush>
+    <x-page-header
+        title="Review events"
+        intro="Hosts submitted these events. Open one to check every detail before you approve or reject it."
+        :crumbs="[['label' => 'Dashboard', 'href' => route('dashboard')], ['label' => 'Review events']]"
+    >
+        <x-slot:details>
+            <x-tag :tone="$events->isEmpty() ? 'success' : 'warning'">{{ $events->count() }} waiting for review</x-tag>
+        </x-slot:details>
+    </x-page-header>
 
-    @if ($events->isEmpty())
-        <p>There are no events awaiting review.</p>
-    @else
-        <x-table caption="Events awaiting review">
-            <x-slot:head>
-                <x-table.row header>
-                    <x-table.column-header>Event</x-table.column-header>
-                    <x-table.column-header>Location</x-table.column-header>
-                    <x-table.column-header>Date</x-table.column-header>
-                    <x-table.column-header>Actions</x-table.column-header>
-                </x-table.row>
-            </x-slot:head>
-            @foreach ($events as $event)
-                <x-table.row>
-                    <x-table.cell :text="$event->title" />
-                    <x-table.cell :text="$event->location" />
-                    <x-table.cell :text="$event->starts_at?->format('d M Y, H:i')" />
-                    <x-table.cell type="action">
-                        <x-button variant="secondary" :href="route('events.show', $event)" :aria-label="'View details for '.$event->title">Details</x-button>
-                        <form method="POST" action="{{ route('support.events.approve', $event) }}">
-                            @csrf
-                            @method('PATCH')
-                            <x-button type="submit" :aria-label="'Approve '.$event->title">Approve</x-button>
-                        </form>
-                        <form method="POST" action="{{ route('support.events.reject', $event) }}">
-                            @csrf
-                            @method('PATCH')
-                            <x-button variant="danger" type="submit" :aria-label="'Reject '.$event->title">Reject</x-button>
-                        </form>
-                    </x-table.cell>
-                </x-table.row>
-            @endforeach
-        </x-table>
-    @endif
+    <div class="container tw:pb-16">
+        @if ($events->isEmpty())
+            <div class="card tw:flex tw:flex-col tw:items-center tw:gap-4 tw:text-center">
+                <x-icon name="check" size="24" />
+                <h2 class="card__title">All caught up</h2>
+                <p>There are no events awaiting review.</p>
+                <x-button variant="secondary" :href="route('dashboard')">Back to the dashboard</x-button>
+            </div>
+        @else
+            <x-table caption="Events waiting for review, the soonest first">
+                <x-slot:head>
+                    <x-table.row header>
+                        <x-table.column-header width="6rem">Date</x-table.column-header>
+                        <x-table.column-header>Event</x-table.column-header>
+                        <x-table.column-header>Host</x-table.column-header>
+                        <x-table.column-header>Submitted</x-table.column-header>
+                        <x-table.column-header>Spots</x-table.column-header>
+                        <x-table.column-header><span class="sr-only">Actions</span></x-table.column-header>
+                    </x-table.row>
+                </x-slot:head>
+                @foreach ($events as $event)
+                    <x-table.row>
+                        <x-table.date-cell><x-date-block :date="$event->starts_at" /></x-table.date-cell>
+                        <x-table.cell type="event" :text="$event->title" :subtext="$event->location" />
+                        <x-table.cell><x-organizer :name="$event->host->name" /></x-table.cell>
+                        <x-table.cell type="two-line" :text="$event->created_at?->format('j M Y')" :subtext="$event->created_at?->diffForHumans()" />
+                        <x-table.cell :text="$event->capacity ? $event->capacity.' spots' : 'No limit'" />
+                        <x-table.cell type="action" align="end">
+                            <x-button variant="secondary" :href="route('support.events.show', $event)" arrow :aria-label="'Review '.$event->title">Review</x-button>
+                        </x-table.cell>
+                    </x-table.row>
+                @endforeach
+            </x-table>
+        @endif
+    </div>
 </x-layouts.app>
