@@ -48,3 +48,6 @@ identifier.sqlite
 # JetBrains Junie skill copies, written by boost:install alongside .claude/skills.
 # Nobody here uses Junie and they duplicate that directory file for file.
 /.junie
+
+# Images generated while trying things out, not part of the app.
+/generated_images

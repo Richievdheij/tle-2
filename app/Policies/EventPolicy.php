@@ -11,6 +11,38 @@ use Illuminate\Auth\Access\Response;
 class EventPolicy
 {
     /**
+     * Support and admins review the events hosts submit.
+     */
+    public function reviewAny(User $user): bool
+    {
+        return in_array($user->role, ['support', 'admin'], true);
+    }
+
+    /**
+     * Only the host updates their own event.
+     */
+    public function update(User $user, Event $event): bool
+    {
+        return $event->host_id === $user->id;
+    }
+
+    public function approve(User $user, Event $event): Response
+    {
+        if (! $this->reviewAny($user)) {
+            return Response::deny();
+        }
+
+        return $event->status === 'review'
+            ? Response::allow()
+            : Response::deny('This event is not in review.');
+    }
+
+    public function reject(User $user, Event $event): Response
+    {
+        return $this->approve($user, $event);
+    }
+
+    /**
      * Only the host wraps up an event, and only once it has started.
      */
     public function wrapUp(User $user, Event $event): Response
