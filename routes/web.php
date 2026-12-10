@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventImpactController;
+use App\Http\Controllers\Host\EventPhotoController;
+use App\Http\Controllers\Host\RecipientController;
+use App\Http\Controllers\Host\WrapUpController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Support\EventReviewController;
 use Illuminate\Support\Facades\Route;
@@ -33,8 +37,23 @@ Route::middleware('auth')->group(function (): void {
     Route::patch('/support/events/{event}/approve', [EventReviewController::class, 'approve'])->name('support.events.approve');
     Route::patch('/support/events/{event}/reject', [EventReviewController::class, 'reject'])->name('support.events.reject');
 
+    Route::prefix('host/events/{event}/wrap-up')
+        ->name('host.events.wrap-up.')
+        ->middleware('can:wrapUp,event')
+        ->scopeBindings()
+        ->group(function (): void {
+            Route::get('/', [WrapUpController::class, 'edit'])->name('edit');
+            Route::put('/', [WrapUpController::class, 'update'])->name('update');
+            Route::put('/recipients', [RecipientController::class, 'update'])->name('recipients.update');
+            Route::post('/photos', [EventPhotoController::class, 'store'])->name('photos.store');
+            Route::delete('/photos', [EventPhotoController::class, 'destroyAll'])->name('photos.destroy-all');
+            Route::put('/photos/{photo}', [EventPhotoController::class, 'update'])->name('photos.update');
+            Route::delete('/photos/{photo}', [EventPhotoController::class, 'destroy'])->name('photos.destroy');
+        });
 });
 
+Route::get('/events/{event}/impact', [EventImpactController::class, 'show'])->name('events.impact');
+Route::get('/events/{event}/impact/report', [EventImpactController::class, 'report'])->name('events.impact.report');
 Route::resource('/events', EventController::class);
 
 require __DIR__.'/auth.php';

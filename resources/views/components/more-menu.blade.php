@@ -6,18 +6,26 @@
         <x-slot:footer><x-menu-item tone="danger" icon="trash" command="show-modal" commandfor="delete-event">Delete</x-menu-item></x-slot:footer>
     </x-more-menu>
 
-    Props: open, label (default "More actions"), align: end|start, $footer slot.
+    <x-more-menu label="Manage event" labelled>…</x-more-menu> shows the label beside a water-filled circle, for a menu that has to stand out.
+
+    Props: open, label (default "More actions"), labelled (visible label beside the dots), align: end|start, $footer slot.
 --}}
 @props([
     'open' => false,
     'label' => null,
+    'labelled' => false,
     'align' => 'end',
 ])
 
-<details {{ $attributes->class(['more-menu', 'more-menu--start' => $align === 'start']) }} data-disclosure @if ($open) open @endif>
+<details {{ $attributes->class(['more-menu', 'more-menu--start' => $align === 'start', 'more-menu--labelled' => $labelled]) }} data-disclosure @if ($open) open @endif>
     <summary class="more-menu__trigger">
-        <x-icon name="more" />
-        <span class="sr-only">{{ $label ?? 'More actions' }}</span>
+        @if ($labelled)
+            <span class="more-menu__bubble"><x-icon class="more-menu__dots" name="more" /></span>
+            <span class="more-menu__label">{{ $label ?? 'More actions' }}</span>
+        @else
+            <x-icon name="more" />
+            <span class="sr-only">{{ $label ?? 'More actions' }}</span>
+        @endif
     </summary>
 
     <x-dropdown-menu class="more-menu__panel">

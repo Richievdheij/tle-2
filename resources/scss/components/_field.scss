@@ -11,6 +11,30 @@
   gap: var(--spacing-xs);
   margin-block-end: var(--spacing-md);
 
+  &--flush {
+    margin-block-end: 0;
+  }
+
+  &__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+  }
+
+  &__star {
+    margin-inline-start: 2px;
+    color: var(--color-text-error);
+  }
+
+  &__count {
+    @include text('caption');
+
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--color-text-secondary);
+  }
+
   &__label {
     @include text('label');
 
@@ -20,6 +44,7 @@
   &__control {
     @include text('body');
     @include transition(box-shadow);
+    @include placeholder;
 
     inline-size: 100%;
     min-block-size: var(--spacing-4xl);
@@ -30,11 +55,6 @@
     color: var(--color-text-primary);
     box-shadow: inset 0 0 0 var(--field-border-width) var(--field-border);
     caret-color: var(--color-text-primary);
-
-    &::placeholder {
-      color: var(--color-text-secondary);
-      opacity: 1;
-    }
 
     &:hover {
       --field-border: var(--color-border-primary);
@@ -73,6 +93,14 @@
     color: var(--color-text-error);
   }
 
+  &--full &__count {
+    color: var(--color-text-error);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &--full &__control,
+  &--full &__control:hover,
+  &--full &__control:focus,
   &--invalid &__control,
   &--invalid &__control:hover,
   &--invalid &__control:focus {

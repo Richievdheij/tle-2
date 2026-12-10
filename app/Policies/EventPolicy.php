@@ -10,37 +10,16 @@ use Illuminate\Auth\Access\Response;
 
 class EventPolicy
 {
+    /**
+     * Support and admins review the events hosts submit.
+     */
     public function reviewAny(User $user): bool
     {
         return in_array($user->role, ['support', 'admin'], true);
     }
 
     /**
-     * Determine whether the user can view any models.
-     */
-    public function viewAny(User $user): bool
-    {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can view the model.
-     */
-    public function view(User $user, User $model): bool
-    {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can create models.
-     */
-    public function create(User $user): bool
-    {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can update the model.
+     * Only the host updates their own event.
      */
     public function update(User $user, Event $event): bool
     {
@@ -55,7 +34,7 @@ class EventPolicy
 
         return $event->status === 'review'
             ? Response::allow()
-            : Response::deny('This event is not in review');
+            : Response::deny('This event is not in review.');
     }
 
     public function reject(User $user, Event $event): Response
@@ -64,26 +43,16 @@ class EventPolicy
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Only the host wraps up an event, and only once it has started.
      */
-    public function delete(User $user, User $model): bool
+    public function wrapUp(User $user, Event $event): Response
     {
-        return false;
-    }
+        if ($event->host_id !== $user->id) {
+            return Response::deny('Only the host can wrap up this event.');
+        }
 
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, User $model): bool
-    {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, User $model): bool
-    {
-        return false;
+        return $event->hasStarted()
+            ? Response::allow()
+            : Response::deny('You can end your event once it has started.');
     }
 }

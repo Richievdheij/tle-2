@@ -1,7 +1,7 @@
 {{--
     Wave edge: layered waves at the bottom of a section, the front one in the next section's colour.
     <x-wave-edge to="page" />
-    Props: to: page|accent|inverse.
+    Props: to: page|surface|accent|inverse, or water for a layer of water inside a card.
 --}}
 @props([
     'to' => 'page',

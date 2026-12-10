@@ -1,0 +1,203 @@
+@use '../abstracts' as *;
+
+.photo-viewer {
+  --photo-viewer-backdrop: rgb(1 40 60 / 85%);
+  --photo-viewer-round: 3.25rem;
+  --photo-viewer-thumb-width: 6rem;
+  --photo-viewer-photo-width: min(100%, 60rem);
+
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-bg-inverse-deep);
+  color: var(--color-text-inverse);
+
+  &::backdrop {
+    background-color: var(--photo-viewer-backdrop);
+  }
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__bar {
+    --color-focus-ring: var(--color-focus-ring-inverse);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) var(--page-margin);
+  }
+
+  &__title {
+    @include text('heading-5');
+  }
+
+  &__meta {
+    @include text('body-small');
+
+    color: var(--color-text-inverse-subtle);
+  }
+
+  &__tools {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  &__stage {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  &__list {
+    display: flex;
+    flex: 1;
+    gap: var(--spacing-lg);
+    min-block-size: 0;
+    padding: var(--spacing-md) var(--page-margin);
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+
+    @include focus-ring('inverse');
+  }
+
+  &__item {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    inline-size: var(--photo-viewer-photo-width);
+    scroll-snap-align: center;
+
+    img {
+      min-block-size: 0;
+      max-block-size: 100%;
+      border-radius: var(--radius-sm);
+      object-fit: contain;
+    }
+  }
+
+  &__count {
+    @include text('body-small');
+
+    color: var(--color-text-inverse-subtle);
+  }
+
+  &.is-enhanced &__list {
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  &.is-enhanced &__item {
+    &:not(.is-current) {
+      display: none;
+    }
+
+    @include from('tablet') {
+      padding-inline: calc(var(--photo-viewer-round) + var(--spacing-lg));
+    }
+  }
+
+  &.is-enhanced &__count {
+    display: none;
+  }
+
+  &__round {
+    @include button-reset;
+    @include transition((background-color, transform));
+    @include focus-ring('inverse');
+
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--photo-viewer-round);
+    block-size: var(--photo-viewer-round);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--color-bg-accent);
+    }
+
+    &--close {
+      background-color: var(--color-bg-inverse);
+      color: var(--color-text-inverse);
+
+      &:hover {
+        background-color: var(--color-bg-primary-hover);
+      }
+    }
+
+    &--previous,
+    &--next {
+      position: absolute;
+      inset-block-start: 50%;
+      translate: 0 -50%;
+    }
+
+    &--previous {
+      inset-inline-start: var(--page-margin);
+    }
+
+    &--next {
+      inset-inline-end: var(--page-margin);
+    }
+  }
+
+  &__thumbs {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--page-margin) var(--spacing-xl);
+    overflow-x: auto;
+
+    @include from('tablet') {
+      justify-content: safe center;
+    }
+  }
+
+  &__thumb {
+    @include button-reset;
+    @include transition((opacity, outline-color));
+    @include focus-ring('inverse');
+
+    display: block;
+    inline-size: var(--photo-viewer-thumb-width);
+    overflow: clip;
+    border-radius: var(--radius-sm);
+    outline: 3px solid transparent;
+    outline-offset: 2px;
+    opacity: 0.55;
+    cursor: pointer;
+
+    img {
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    &:hover,
+    &[aria-current='true'] {
+      opacity: 1;
+    }
+
+    &[aria-current='true'] {
+      outline-color: var(--color-border-accent);
+    }
+  }
+}
