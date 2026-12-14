@@ -113,7 +113,7 @@ it('works out the results from sign-ups and paid donations', function (): void {
 
     actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))
         ->assertSeeText('€46')
-        ->assertSeeTextInOrder(['Your thank-you goes to', '5 people']);
+        ->assertSeeTextInOrder(['Your thank-you goes to', '1 person']);
 });
 
 it('saves an unfinished draft without ending the event', function (): void {
@@ -198,14 +198,14 @@ it('refuses to publish what does not fit', function (array $overrides, string $f
     'three own results' => [['own_results' => array_fill(0, 3, ['name' => 'bags', 'type' => 'number', 'amount' => '1'])], 'own_results'],
 ]);
 
-it('thanks the people who signed up and the people who only donated', function (): void {
+it('chooses nobody who signed up until the host does, but always thanks who only donated', function (): void {
     $event = overEvent();
     EventParticipant::factory()->count(2)->for($event)->create();
     Donation::factory()->for($event)->create();
 
     actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))
-        ->assertSeeText('Your thank-you goes to 3 people')
-        ->assertSeeText('2 of 2 who signed up, and 1 who only donated.');
+        ->assertSeeText('Your thank-you goes to 1 person')
+        ->assertSeeText('0 of 2 who signed up, and 1 who only donated.');
 });
 
 it('leaves the participants of another event alone', function (): void {
@@ -219,7 +219,7 @@ it('leaves the participants of another event alone', function (): void {
 
 it('saves who gets the thank-you right away and keeps showing that', function (): void {
     $event = overEvent();
-    $stranger = EventParticipant::factory()->for(overEvent())->create();
+    $stranger = EventParticipant::factory()->for(overEvent())->create(['gets_thank_you' => true]);
     [$chosen, $leftOut] = EventParticipant::factory()->count(2)->for($event)->create()->all();
     $url = route('host.events.wrap-up.recipients.update', $event);
 
