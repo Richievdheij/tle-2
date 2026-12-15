@@ -20,7 +20,6 @@
             label="New password"
             placeholder="Choose a new password"
             hint="Use at least 8 characters."
-            reveal
             required
             autofocus
             minlength="8"

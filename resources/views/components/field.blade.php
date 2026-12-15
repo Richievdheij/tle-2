@@ -3,7 +3,7 @@
 
     <x-field name="email" type="email" label="Email address" hint="We send your receipts here." required />
 
-    Props: name (required), label (defaults to name), type (default text), value (old($name) wins), hint, error (defaults to the bag's error for name), id (defaults to name), bag (error bag, for validateWithBag), mark (a red star: required), maxlength (adds the character counter, red at the limit), flush (no space below), reveal (type password: a button that shows what was typed).
+    Props: name (required), label (defaults to name), type (default text), value (old($name) wins), hint, error (defaults to the bag's error for name), id (defaults to name), bag (error bag, for validateWithBag), mark (a red star: required), maxlength (adds the character counter, red at the limit), flush (no space below). Type password always gets a button that shows what was typed.
     Other attributes (required, autocomplete, placeholder, disabled) land on the <input>. Clearing a saved value shows that value as the placeholder.
 --}}
 @props([
@@ -18,7 +18,6 @@
     'mark' => false,
     'maxlength' => null,
     'flush' => false,
-    'reveal' => false,
 ])
 
 @php
@@ -56,7 +55,7 @@
             @if ($describedBy) aria-describedby="{{ implode(' ', $describedBy) }}" @endif
         >
 
-        @if ($reveal)
+        @if ($type === 'password')
             {{-- Hidden until password-reveal.js runs: without script the button does nothing. --}}
             <span class="field__reveal" data-password-reveal hidden>
                 <button class="icon-button" type="button" aria-controls="{{ $id }}" aria-label="Show password">

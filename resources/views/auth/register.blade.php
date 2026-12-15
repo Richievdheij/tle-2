@@ -39,7 +39,6 @@
             label="Password"
             placeholder="Choose a password"
             hint="Use at least 8 characters."
-            reveal
             required
             minlength="8"
             data-required="Choose a password."
