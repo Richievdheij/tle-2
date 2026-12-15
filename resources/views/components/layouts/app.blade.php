@@ -1,14 +1,14 @@
 {{--
     Page shell: <x-layouts.app title="Profile">…</x-layouts.app>.
-    Props: title (prepended to the app name in <title>), flush (full-width sections with their own container).
+    Props: title (prepended to the app name in <title>), flush (full-width sections with their own container), preview (title, text and image that apps show for a shared link).
     Optional $header slot renders a band above the content.
 --}}
-@props(['title' => null, 'flush' => false])
+@props(['title' => null, 'flush' => false, 'preview' => null])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        @include('partials.head', ['title' => $title])
+        @include('partials.head', ['title' => $title, 'preview' => $preview])
     </head>
 
     <body>

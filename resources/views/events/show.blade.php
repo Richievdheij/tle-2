@@ -16,7 +16,15 @@
     };
 @endphp
 
-<x-layouts.app :title="$event->title" flush>
+<x-layouts.app
+    :title="$event->title"
+    :preview="[
+        'title' => $event->title,
+        'text' => $event->starts_at->format('D j M Y, H:i').' | '.$event->location.'. '.$event->goal,
+        'image' => route('events.share-image', $event),
+    ]"
+    flush
+>
     <div class="cleanup">
         <x-event-header
             :event="$event"

@@ -1,0 +1,51 @@
+@use '../abstracts' as *;
+
+.share-links {
+  --share-links-icon-size: 3rem;
+  --share-links-column: 3.75rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+
+  &--labelled {
+    display: grid;
+    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-md) var(--spacing-2xs);
+
+    @include from('tablet') {
+      grid-template-columns: repeat(auto-fit, minmax(var(--share-links-column), 1fr));
+    }
+  }
+
+  &__link {
+    @include button-reset;
+    @include text('caption');
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    inline-size: 100%;
+    color: var(--color-text-primary);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  &__icon {
+    @include transition(background-color);
+
+    display: grid;
+    place-items: center;
+    inline-size: var(--share-links-icon-size);
+    block-size: var(--share-links-icon-size);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-accent-subtle);
+  }
+
+  &__link:hover &__icon {
+    background-color: var(--color-bg-accent);
+  }
+}
