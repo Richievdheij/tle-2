@@ -1,11 +1,13 @@
 @use '../abstracts' as *;
 
 // Open on :focus-within, while it holds text, or with `--open`; no JavaScript needed.
+// The border is an inset shadow, like a field's, so focus thickens it without moving anything.
 
 .search-bar {
   --search-bar-height: calc(var(--spacing-3xl) + var(--spacing-2xs));
+  --search-bar-open-width: var(--search-width);
 
-  @include transition((inline-size, background-color, border-color), var(--duration-slow));
+  @include transition((inline-size, background-color, box-shadow), var(--duration-slow));
 
   display: flex;
   flex: none;
@@ -15,7 +17,6 @@
   block-size: var(--search-bar-height);
   padding: 0;
   overflow: hidden;
-  border: 1px solid transparent;
   @include squircle(var(--radius-xs));
   background-color: transparent;
   color: var(--color-text-primary);
@@ -28,14 +29,14 @@
     display: grid;
     flex: none;
     place-items: center;
-    inline-size: calc(var(--search-bar-height) - 2px);
+    inline-size: var(--search-bar-height);
     block-size: 100%;
     cursor: pointer;
   }
 
   // Closed, the input takes no space but stays focusable, so Tab opens the bar.
   &__input {
-    @include text('body-small');
+    @include text('body');
 
     flex: 1;
     inline-size: 0;
@@ -57,7 +58,7 @@
       appearance: none;
     }
 
-    // The focus ring belongs on the whole bar (below), not the bare input.
+    // The whole bar shows the focus (below), not the bare input.
     &:focus-visible {
       outline: none;
     }
@@ -83,10 +84,10 @@
   &:focus-within,
   &:has(&__input:not(:placeholder-shown)),
   &--open {
-    inline-size: var(--search-width);
+    inline-size: var(--search-bar-open-width);
     max-inline-size: 100%;
-    padding-inline: calc(var(--spacing-md) - 1px) calc(var(--spacing-sm) - 1px);
-    border-color: var(--color-border-primary);
+    padding-inline: var(--spacing-md) var(--spacing-sm);
+    box-shadow: inset 0 0 0 1px var(--color-border-primary);
     background-color: var(--color-bg-surface);
   }
 
@@ -110,11 +111,10 @@
   }
 
   &:has(&__input:focus-visible) {
-    outline: var(--focus-ring-width) solid var(--color-focus-ring);
-    outline-offset: var(--focus-ring-offset);
+    box-shadow: inset 0 0 0 2px var(--color-border-primary);
   }
 
   &--open {
-    inline-size: 100%;
+    --search-bar-open-width: 100%;
   }
 }
