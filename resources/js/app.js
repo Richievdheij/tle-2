@@ -1,6 +1,7 @@
 // Progressive enhancement only: every function improves markup that already works without it.
 
 import { initialiseCharacterCounts } from './components/character-count.js'
+import { initialiseEventFilters } from './components/event-filters.js'
 import { initialiseFieldErrors } from './components/field-errors.js'
 import { initialiseHostRows } from './components/host-row.js'
 import { initialiseHostTables } from './components/host-table.js'
@@ -129,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initialiseHostRows()
   initialiseHostTables()
   initialiseTooltips()
+  initialiseEventFilters()
   initialiseFieldErrors()
   initialiseCharacterCounts()
   initialiseOwnResults()
