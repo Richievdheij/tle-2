@@ -77,7 +77,7 @@
                                 </h2>
                                 <p class="wrap-up__hint">
                                     <span data-recipients-chosen>{{ $selected }}</span> of {{ $signedUp }} who signed up{{ $figures->otherDonors > 0 ? ', and '.$figures->otherDonors.' who only donated' : '' }}.
-                                    <span class="wrap-up__before">You can leave people out.</span>
+                                    <span class="wrap-up__before">Nobody gets it until you choose.</span>
                                     <strong class="wrap-up__after wrap-up__saved">Your choice is saved.</strong>
                                 </p>
                             </div>
