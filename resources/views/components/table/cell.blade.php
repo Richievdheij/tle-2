@@ -5,7 +5,7 @@
     <x-table.cell type="person" :text="$user->name" :subtext="$user->email" />
     <x-table.cell type="tag"><x-tag tone="success">Present</x-tag></x-table.cell>
 
-    Props: type: text|header|two-line|data|tag|action|capacity|event|menu|select|person|export, text, subtext, width (CSS length; leave one column without), avatar (person photo URL), align: start|center|end.
+    Props: type: text|header|two-line|data|tag|action|capacity|event|menu|select|person|export, text, subtext, width (CSS length; leave one column without), avatar (person photo URL), align: start|center|end, label (names the value in a stacked row, where the column header is out of sight).
 --}}
 @props([
     'type' => 'text',
@@ -14,6 +14,7 @@
     'width' => null,
     'avatar' => null,
     'align' => null,
+    'label' => null,
 ])
 
 @php
@@ -22,10 +23,15 @@
 
 <{{ $tag }}
     {{ $attributes->class(['table__cell', 'table__cell--'.$type, 'table__cell--align-'.$align => $align]) }}
+    role="{{ $type === 'header' ? 'columnheader' : 'cell' }}"
     @if ($type === 'header') scope="col" @endif
     @if ($width) style="inline-size: {{ $width }}" @endif
 >
     <div class="table__cell-content">
+        @if ($label)
+            <span class="table__label" aria-hidden="true">{{ $label }}</span>
+        @endif
+
         @switch($type)
             @case('two-line')
                 <span class="table__text">{{ $text ?? $slot }}</span>
