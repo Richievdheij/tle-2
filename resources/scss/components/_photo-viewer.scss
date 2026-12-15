@@ -85,7 +85,7 @@
     img {
       min-block-size: 0;
       max-block-size: 100%;
-      border-radius: var(--radius-sm);
+      @include squircle(var(--radius-sm));
       object-fit: contain;
     }
   }
@@ -178,7 +178,7 @@
     display: block;
     inline-size: var(--photo-viewer-thumb-width);
     overflow: clip;
-    border-radius: var(--radius-sm);
+    @include squircle(var(--radius-sm));
     outline: 3px solid transparent;
     outline-offset: 2px;
     opacity: 0.55;

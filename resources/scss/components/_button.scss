@@ -16,7 +16,7 @@
   justify-content: center;
   gap: var(--spacing-sm);
   border: 1px solid var(--button-border);
-  border-radius: var(--radius-xs);
+  @include squircle(var(--radius-xs));
   background-color: var(--button-bg);
   color: var(--button-fg);
   text-align: center;

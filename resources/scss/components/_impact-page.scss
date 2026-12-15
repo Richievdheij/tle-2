@@ -125,8 +125,11 @@
   }
 
   &__example-image {
+    @include squircle(var(--radius-sm));
+
     inline-size: 100%;
     block-size: auto;
+    box-shadow: var(--shadow-ring);
   }
 
   &__caption {

@@ -16,7 +16,7 @@
   block-size: var(--spacing-xl);
   padding-inline: var(--tag-gap) var(--spacing-xs);
   overflow: hidden;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-2xs);
   background-color: var(--tag-bg);
   color: var(--tag-color);
   white-space: nowrap;
@@ -26,7 +26,7 @@
     flex: none;
     inline-size: 3px;
     block-size: var(--tag-bar-height);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-2xs);
     background-color: var(--tag-bar);
   }
 

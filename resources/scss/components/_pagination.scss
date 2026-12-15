@@ -35,7 +35,7 @@
     align-items: center;
     justify-content: center;
     min-block-size: var(--pagination-size);
-    border-radius: var(--radius-xs);
+    @include squircle(var(--radius-xs));
     color: var(--color-text-primary);
     text-decoration: none;
   }

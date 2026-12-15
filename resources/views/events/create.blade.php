@@ -58,7 +58,7 @@
         <div class="tw:flex tw:flex-2 tw:flex-col tw:gap-5">
             <div>
                 <p class="tw:text-center">Cover image preview</p>
-                <img class="tw:mx-auto" id="image_in_input" alt="Your chosen cover image." hidden>
+                <img class="tw:mx-auto tw:rounded-(--radius-sm)" id="image_in_input" alt="Your chosen cover image." hidden>
             </div>
             <div class="tw:flex tw:flex-col tw:gap-5 tw:rounded-(--radius-sm) tw:border tw:border-(--color-border-subtle) tw:p-2">
                 <p class="tw:font-semibold">Review process:</p>

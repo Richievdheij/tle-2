@@ -13,7 +13,7 @@
     place-items: center;
     inline-size: var(--spacing-3xl);
     block-size: var(--spacing-3xl);
-    border-radius: var(--radius-xs);
+    @include squircle(var(--radius-xs));
     color: var(--color-text-primary);
 
     &:hover {

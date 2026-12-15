@@ -16,7 +16,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: var(--radius-xs);
+  @include squircle(var(--radius-xs));
   background-color: transparent;
   color: var(--color-text-primary);
 
@@ -72,7 +72,7 @@
     place-items: center;
     inline-size: var(--spacing-xl);
     block-size: var(--spacing-xl);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-2xs);
     color: var(--color-text-secondary);
 
     &:hover {

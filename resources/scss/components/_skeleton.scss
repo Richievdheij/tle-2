@@ -19,7 +19,7 @@
     --skeleton-width: 12.5rem;
     --skeleton-height: 1.25rem;
 
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-2xs);
   }
 
   &--tag {
@@ -35,7 +35,7 @@
     --skeleton-width: 10rem;
     --skeleton-height: var(--spacing-4xl);
 
-    border-radius: var(--radius-xs);
+    @include squircle(var(--radius-xs));
   }
 
   &--image {
@@ -64,7 +64,7 @@
   flex-direction: column;
   min-block-size: 28.375rem; // the event card's height
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  @include squircle(var(--radius-sm));
   background-color: var(--color-bg-surface);
   box-shadow: var(--shadow-ring);
 

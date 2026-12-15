@@ -110,7 +110,7 @@
                         <td class="px" align="center" style="padding: 32px 72px 0; {{ $font }}">
                             <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                                 <tr>
-                                    <td style="background-color: #01cbe1; border-radius: 2px;">
+                                    <td style="background-color: #01cbe1; border-radius: 6px;">
                                         <a href="{{ route('events.impact', $event) }}" style="display: inline-block; padding: 16px 32px; color: #003755; font-size: 14px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; {{ $font }}">{{ $teaser ? 'Read the whole story' : 'See what we did together' }}</a>
                                     </td>
                                 </tr>

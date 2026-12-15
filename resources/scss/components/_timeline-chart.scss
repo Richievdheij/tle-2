@@ -6,7 +6,7 @@
   --timeline-plot-height: 10.75rem;
   --timeline-scale-height: 10rem; // the highest value
   --timeline-column-gap: 14px;
-  --timeline-track-inset: 3px; // padding and corners
+  --timeline-track-inset: 3px;
   --timeline-dot-size: var(--spacing-xs);
   --timeline-line-width: 2.5px;
   --timeline-swatch-size: 10px;
@@ -17,7 +17,7 @@
   flex-direction: column;
   gap: var(--spacing-md);
   padding: var(--spacing-xl);
-  border-radius: var(--radius-sm);
+  @include squircle(var(--radius-sm));
   background-color: var(--color-bg-surface);
   box-shadow: var(--shadow-ring);
 
@@ -58,7 +58,7 @@
     margin: 0;
     padding: var(--timeline-track-inset);
     border: 0;
-    border-radius: var(--timeline-track-inset);
+    @include squircle(var(--radius-xs));
     background-color: var(--color-bg-subtle);
   }
 
@@ -69,7 +69,7 @@
     display: flex;
     align-items: center;
     padding: var(--spacing-xs) var(--timeline-segment-inline);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-2xs);
     color: var(--color-text-secondary);
     text-decoration: none;
 
@@ -95,7 +95,7 @@
     place-items: center;
     inline-size: var(--spacing-3xl);
     block-size: var(--spacing-3xl);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-2xs);
     color: var(--color-text-primary);
     cursor: pointer;
   }
@@ -129,7 +129,7 @@
   &__swatch {
     inline-size: var(--timeline-swatch-size);
     block-size: var(--timeline-swatch-size);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-2xs);
     background-color: var(--series);
   }
 
@@ -161,8 +161,8 @@
 
   &__bar {
     block-size: calc(var(--value) * var(--timeline-scale-height));
-    border-start-start-radius: var(--radius-xs);
-    border-start-end-radius: var(--radius-xs);
+    border-start-start-radius: var(--radius-2xs);
+    border-start-end-radius: var(--radius-2xs);
     background-color: var(--series);
   }
 
@@ -232,7 +232,7 @@
     @include text('body-bold');
 
     padding: var(--timeline-tight-gap) var(--spacing-xs);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-2xs);
     color: var(--color-text-primary);
     white-space: nowrap;
   }
