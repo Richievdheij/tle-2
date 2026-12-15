@@ -8,6 +8,7 @@ use App\Http\Requests\StoreEventRequest;
 use App\Models\Event;
 use App\Models\Tag;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -17,15 +18,15 @@ class EventController extends Controller
 {
     /**
      * Published events that have not started yet, filtered by search term, tag and week.
+     * Every filter counts the events it would show for the same search term.
      */
     public function index(Request $request): View
     {
-        $allowedFilters = [
-            'tags' => ['Collection Drive', 'Cleanup'],
-            'thisWeek' => 'This Week',
-        ];
+        $search = $request->only('searchValue');
+        $tags = $request->collect('tags')->intersect(['Collection Drive', 'Cleanup']);
+        $isThisWeek = $request->boolean('thisWeek');
 
-        $events = Event::with('tags')
+        $found = Event::with('tags')
             ->where('status', 'published')
             ->where('starts_at', '>=', now())
             ->when($request->filled('searchValue'), function (Builder $query) use ($request): void {
@@ -35,19 +36,24 @@ class EventController extends Controller
                         ->orWhere('location', 'like', $term);
                 });
             })
-            ->when($request->filled('tags'), function (Builder $query) use ($request, $allowedFilters): void {
-                $selected = $request->collect('tags')->intersect($allowedFilters['tags'])->all();
-                $query->whereHas('tags', fn (Builder $tags): Builder => $tags->whereIn('name', $selected));
-            })
-            ->when($request->boolean('thisWeek'), function (Builder $query): void {
-                $query->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()]);
-            })
             ->oldest('starts_at')
             ->get();
 
+        $withTag = fn (string $name): Collection => $found->filter(fn (Event $event): bool => $event->tags->contains('name', $name));
+        $thisWeek = $found->filter(fn (Event $event): bool => $event->starts_at->lte(now()->endOfWeek()));
+
         return view('events.index', [
-            'events' => $events,
-            'filters' => $allowedFilters,
+            'events' => $found
+                ->when($tags->isNotEmpty(), fn (Collection $events): Collection => $events->filter(fn (Event $event): bool => $event->tags->whereIn('name', $tags)->isNotEmpty()))
+                ->when($isThisWeek, fn (Collection $events): Collection => $events->intersect($thisWeek)),
+            'filters' => [
+                ['label' => 'All', 'count' => $found->count(), 'href' => route('events.index', $search), 'active' => $tags->isEmpty() && ! $isThisWeek],
+                ['label' => 'Collection Drive', 'count' => $withTag('Collection Drive')->count(), 'href' => route('events.index', [...$search, 'tags' => ['Collection Drive']]), 'active' => $tags->contains('Collection Drive')],
+                ['label' => 'Cleanup', 'count' => $withTag('Cleanup')->count(), 'href' => route('events.index', [...$search, 'tags' => ['Cleanup']]), 'active' => $tags->contains('Cleanup')],
+                ['label' => 'This week', 'count' => $thisWeek->count(), 'href' => route('events.index', [...$search, 'thisWeek' => 1]), 'active' => $isThisWeek],
+            ],
+            'tags' => $tags,
+            'isThisWeek' => $isThisWeek,
         ]);
     }
 
@@ -69,7 +75,7 @@ class EventController extends Controller
             'host_id' => $request->user()?->id,
             'starts_at' => $request->startsAt(),
             'ends_at' => $request->endsAt(),
-            'image_path' => $request->coverImage()->store('event_images', 'public'),
+            'image_path' => $request->coverImage()?->store('event_images', 'public'),
             'status' => 'review',
         ]);
 

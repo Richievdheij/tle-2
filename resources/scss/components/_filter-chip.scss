@@ -12,7 +12,7 @@
   align-items: center;
   gap: var(--spacing-xs);
   padding: var(--filter-chip-padding-block) var(--spacing-sm);
-  border-radius: var(--radius-xs);
+  @include squircle(var(--radius-xs));
   background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   box-shadow: var(--shadow-ring);

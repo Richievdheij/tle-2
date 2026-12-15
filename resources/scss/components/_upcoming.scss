@@ -77,7 +77,7 @@
     gap: var(--spacing-md);
     padding: var(--spacing-xl);
     border: 1px dashed var(--color-border-strong);
-    border-radius: var(--radius-sm);
+    @include squircle(var(--radius-sm));
 
     &:hover {
       border-color: var(--color-border-primary);

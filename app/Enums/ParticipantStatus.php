@@ -27,7 +27,8 @@ enum ParticipantStatus: string
     public function tone(): string
     {
         return match ($this) {
-            self::Registered, self::Present => 'success',
+            self::Registered => 'info',
+            self::Present => 'success',
             self::Cancelled => 'neutral',
             self::NoShow => 'error',
         };

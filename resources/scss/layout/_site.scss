@@ -89,7 +89,7 @@
     place-items: center;
     inline-size: var(--spacing-3xl);
     block-size: var(--spacing-3xl);
-    border-radius: var(--radius-xs);
+    @include squircle(var(--radius-xs));
     color: var(--color-text-primary);
 
     &:hover {
@@ -279,7 +279,7 @@
     margin: 0;
     padding: var(--spacing-xs) var(--spacing-md);
     clip-path: none;
-    border-radius: var(--radius-xs);
+    @include squircle(var(--radius-xs));
     background-color: var(--color-bg-surface);
     color: var(--color-text-primary);
     box-shadow: var(--shadow-menu);

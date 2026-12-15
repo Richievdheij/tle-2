@@ -3,7 +3,7 @@
 
     <x-event-card :href="route('events.show', $event)" :title="$event->title" :date="$date" :location="$event->location" :image="$event->photo_url" :alt="$event->photo_alt" tag="Cleanup" />
 
-    Props: title (required), href (required), date, location, image, alt (required with image), badge (short date on the photo), host, going (number of people), tag, tagTone (default info), linkLabel, level (default 3).
+    Props: title (required), href (required), date, location, image, alt (required with image), badge (short date on the photo), host, going (number of people), tag, tagTone (default category), linkLabel, level (default 3).
 --}}
 @props([
     'title',
@@ -16,7 +16,7 @@
     'host' => null,
     'going' => null,
     'tags' => null,
-    'tagTone' => 'info',
+    'tagTone' => 'category',
     'linkLabel' => null,
     'level' => 3,
 ])

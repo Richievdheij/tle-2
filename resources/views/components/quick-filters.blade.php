@@ -1,22 +1,23 @@
 {{--
-    Quick filters: a row of filter chips above a table, with "Clear filters" when a non-first filter is active.
+    Quick filters: a row of filter chips above a table, with "Clear filters" when a non-first filter is active or something was searched.
 
     <x-quick-filters label="Filter participants" :clear-href="$baseUrl" :filters="[
         ['label' => 'All', 'count' => 46, 'href' => $baseUrl, 'active' => $status === null],
         ['label' => 'Present', 'count' => 38, 'href' => $baseUrl.'?status=present', 'active' => $status === 'present'],
     ]" />
 
-    Props: filters (required; list of ['label', 'count', 'href', 'active'], first is "All"), label (required; group name), clearHref (null hides the link).
+    Props: filters (required; list of ['label', 'count', 'href', 'active'], first is "All"), label (required; group name), clearHref (null hides the link), searched (true while a search term is set).
 --}}
 @props([
     'filters',
     'label',
     'clearHref' => null,
+    'searched' => false,
 ])
 
 @php
     $filters = array_values($filters);
-    $isFiltered = collect($filters)->skip(1)->contains(fn (array $filter): bool => (bool) ($filter['active'] ?? false));
+    $isFiltered = $searched || collect($filters)->skip(1)->contains(fn (array $filter): bool => (bool) ($filter['active'] ?? false));
 @endphp
 
 <nav {{ $attributes->class('quick-filters') }} aria-label="{{ $label }}">

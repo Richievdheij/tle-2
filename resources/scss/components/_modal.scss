@@ -11,7 +11,7 @@
   max-inline-size: var(--modal-width);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  @include squircle(var(--radius-sm));
   background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   box-shadow: var(--shadow-dialog);

@@ -142,23 +142,23 @@ class Event extends Model
     }
 
     /**
-     * The status as people read it, with the tone of its tag.
+     * The status as people read it, with the tone and icon of its tag. Only the host can wrap up an ended event.
      *
-     * @return array{label: string, tone: string}
+     * @return array{label: string, tone: string, icon: string|null}
      */
-    public function statusTag(): array
+    public function statusTag(bool $isHost = false): array
     {
         [$label, $tone] = match (true) {
             $this->status === 'review' => ['In review', 'warning'],
             $this->status === 'rejected' => ['Rejected', 'error'],
             $this->status === 'ended' => ['Completed', 'success'],
-            $this->isOngoing() => ['Going on now', 'info'],
-            $this->status === 'published' && $this->starts_at->isPast() => ['Ready to wrap up', 'info'],
-            $this->status === 'published' => ['Coming up', 'success'],
+            $this->isOngoing() => ['Going on now', 'accent'],
+            $this->status === 'published' && $this->starts_at->isPast() => [$isHost ? 'Ready to wrap up' : 'Ended', 'strong'],
+            $this->status === 'published' => ['Coming up', 'info'],
             default => [ucfirst($this->status), 'neutral'],
         };
 
-        return ['label' => $label, 'tone' => $tone];
+        return ['label' => $label, 'tone' => $tone, 'icon' => $tone === 'success' ? 'check' : null];
     }
 
     public function hasStarted(): bool

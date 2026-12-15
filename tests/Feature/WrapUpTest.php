@@ -51,7 +51,7 @@ it('lets only the host wrap up the event', function (): void {
     get(route('host.events.wrap-up.edit', $event))->assertRedirect(route('login'));
     actingAs(User::factory()->create())->get(route('host.events.wrap-up.edit', $event))->assertForbidden();
     actingAs(User::factory()->create())->put(route('host.events.wrap-up.update', $event), wrapUpInput())->assertForbidden();
-    actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertOk()->assertSee('Ended, not published yet');
+    actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertOk()->assertSee('Ready to wrap up');
 });
 
 it('lets an admin wrap up any event at any time, while support only reviews', function (): void {
@@ -107,7 +107,7 @@ it('announces the first publication once, also when two confirmations overlap', 
         }
     });
 
-    app(WrapUpEvent::class)->handle($event, ['summary' => 'We cleared the beach.', 'message' => 'Thank you all!'], [], 0, publish: true);
+    resolve(WrapUpEvent::class)->handle($event, ['summary' => 'We cleared the beach.', 'message' => 'Thank you all!'], [], 0, publish: true);
 
     EventFacade::assertNotDispatched(EventWrappedUp::class);
 });

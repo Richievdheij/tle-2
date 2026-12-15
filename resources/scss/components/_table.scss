@@ -11,6 +11,7 @@
   --table-line-gap: 2px;
   --table-sort-gap: 6px;
 
+  position: relative; // keeps hidden labels inside, so they never widen the page
   max-inline-size: 100%;
   overflow-x: auto;
 
@@ -81,6 +82,13 @@
   &__subtext {
     @include text('body-small');
 
+    color: var(--color-text-secondary);
+  }
+
+  &__label {
+    @include text('body-small');
+
+    display: none;
     color: var(--color-text-secondary);
   }
 
@@ -231,5 +239,91 @@
     position: relative;
     z-index: var(--layer-raised);
     justify-content: center;
+  }
+
+  // ─── Stacked ──────────────────────────────────────────────────────────────
+  // Too narrow for the columns: the date on the left, everything else beside it.
+  &--stack {
+    --table-stack-date: 3.5rem;
+    --table-stack-actions: 14rem;
+
+    container-type: inline-size;
+  }
+
+  @container (width < 50rem) {
+    &--stack &__table,
+    &--stack &__body {
+      display: block;
+    }
+
+    &--stack &__head {
+      @include visually-hidden;
+    }
+
+    &--stack &__body {
+      border-block-start: 1px solid var(--color-border-subtle);
+    }
+
+    &--stack &__body &__row {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing-sm) var(--spacing-md);
+      padding-block: var(--spacing-lg);
+      padding-inline-start: calc(var(--table-stack-date) + var(--spacing-sm));
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+
+    &--stack &__body &__cell {
+      block-size: auto;
+      padding: 0;
+    }
+
+    &--stack &__body &__date-cell {
+      position: absolute;
+      inset-block-start: var(--spacing-lg);
+      inset-inline-start: 0;
+      inline-size: var(--table-stack-date);
+    }
+
+    &--stack &__body &__cell--event,
+    &--stack &__body &__cell--action {
+      flex: 1 0 100%;
+    }
+
+    &--stack &__body &__cell--action &__cell-content {
+      justify-content: flex-start;
+    }
+
+    &--stack &__body &__cell--two-line &__cell-content {
+      flex-flow: row wrap;
+      align-items: baseline;
+    }
+
+    &--stack &__body &__cell-content {
+      gap: var(--spacing-2xs);
+    }
+
+    &--stack &__label {
+      display: inline;
+    }
+  }
+
+  // Wide enough to keep the buttons on the right.
+  @container (32rem <= width < 50rem) {
+    &--stack &__body &__row {
+      padding-inline-end: var(--table-stack-actions);
+    }
+
+    &--stack &__body &__cell--action {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 0;
+      translate: 0 -50%;
+    }
   }
 }

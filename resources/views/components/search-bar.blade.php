@@ -36,7 +36,7 @@
         type="search"
         name="{{ $name }}"
         value="{{ is_string($value) ? $value : '' }}"
-        placeholder="{{ $placeholder ?? 'Search projects and events' }}"
+        placeholder="{{ $placeholder ?? 'Search events' }}"
         autocomplete="off"
         enterkeyhint="search"
     >

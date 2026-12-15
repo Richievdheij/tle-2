@@ -229,8 +229,8 @@
             </ul>
 
             <ul class="upcoming__promises" role="list">
-                <li class="upcoming__promise"><x-icon class="upcoming__promise-icon" name="check" />Everything you
-                    need is ready</li>
+                <li class="upcoming__promise"><x-icon class="upcoming__promise-icon" name="check" />Check the
+                    event page for what to bring</li>
                 <li class="upcoming__promise"><x-icon class="upcoming__promise-icon" name="check" />All details from
                     your host beforehand</li>
                 <li class="upcoming__promise"><x-icon class="upcoming__promise-icon" name="check" />Bring a friend,

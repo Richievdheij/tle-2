@@ -54,6 +54,14 @@ it('saves the event in review with its host, tags and cover image', function ():
     Storage::disk('public')->assertExists((string) $event->image_path);
 });
 
+it('saves an event without a cover image', function (): void {
+    actingAs(User::factory()->create())->post(route('host.events.store'), eventInput(['img_link' => null]))
+        ->assertSessionHasNoErrors()
+        ->assertRedirect(route('host.events.submitted'));
+
+    expect(Event::query()->sole()->image_path)->toBeNull();
+});
+
 it('refuses an event in the past or one that ends before it starts', function (): void {
     actingAs(User::factory()->create())->post(route('host.events.store'), eventInput([
         'date' => now()->subDay()->format('Y-m-d'),
