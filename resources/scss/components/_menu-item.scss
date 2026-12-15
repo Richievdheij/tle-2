@@ -11,7 +11,7 @@
   inline-size: 100%;
   min-block-size: var(--spacing-3xl);
   padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: var(--radius-xs);
+  @include squircle(var(--radius-xs));
   color: var(--color-text-primary);
   text-align: start;
   text-decoration: none;

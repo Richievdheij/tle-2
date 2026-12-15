@@ -3,7 +3,7 @@
 
     <x-project-card :href="route('projects.show', $project)" :title="$project->title" :description="$project->summary" :value="3240" :max="5000" raised="€3,240 raised" goal="goal €5,000" :image="$project->photo_url" :alt="$project->photo_alt" />
 
-    Props: title (required), href (required), description, raised, goal (texts), value, max (numbers; both needed for the bar), image, alt (required with image), tag, tagTone (default accent), linkLabel, level (default 3).
+    Props: title (required), href (required), description, raised, goal (texts), value, max (numbers; both needed for the bar), image, alt (required with image), tag, tagTone (default category), linkLabel, level (default 3).
 --}}
 @props([
     'title',
@@ -16,7 +16,7 @@
     'image' => null,
     'alt' => null,
     'tag' => null,
-    'tagTone' => 'accent',
+    'tagTone' => 'category',
     'linkLabel' => null,
     'level' => 3,
 ])

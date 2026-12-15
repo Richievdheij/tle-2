@@ -6,7 +6,7 @@
   gap: var(--spacing-2xs);
   inline-size: var(--menu-width);
   padding: var(--spacing-xs);
-  border-radius: var(--radius-sm);
+  @include squircle(var(--radius-sm));
   background-color: var(--color-bg-surface);
   box-shadow: var(--shadow-menu);
 

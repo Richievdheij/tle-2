@@ -125,7 +125,7 @@
 
   &__card {
     padding: var(--spacing-xl);
-    border-radius: var(--radius-sm);
+    @include squircle(var(--radius-sm));
     background-color: var(--color-bg-surface);
     box-shadow: var(--shadow-ring);
 

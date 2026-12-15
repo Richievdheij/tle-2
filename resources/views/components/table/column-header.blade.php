@@ -21,6 +21,7 @@
 
 <th
     {{ $attributes->class(['table__cell', 'table__cell--header', 'table__column-header', 'is-sorted' => $sorting !== 'none']) }}
+    role="columnheader"
     scope="col"
     @if ($href && $sorting !== 'none') aria-sort="{{ $sorting }}" @endif
     @if ($width) style="inline-size: {{ $width }}" @endif

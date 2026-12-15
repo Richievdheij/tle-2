@@ -41,11 +41,12 @@
                     <label class="field__label" for="img_link">Upload Image:</label>
                     <div class="tw:relative tw:flex tw:min-h-20 tw:items-center tw:justify-center tw:rounded-(--radius-xs) tw:border tw:border-(--color-border-strong) tw:bg-(--color-bg-input)">
                         <p aria-hidden="true">Upload cover image</p>
-                        <input class="tw:absolute tw:inset-0 tw:cursor-pointer tw:opacity-0" type="file" name="img_link" id="img_link" accept="image/*" data-image-preview="image_in_input" required>
+                        <input class="tw:absolute tw:inset-0 tw:cursor-pointer tw:opacity-0" type="file" name="img_link" id="img_link" accept="image/*" data-image-preview="image_in_input" aria-describedby="img_link-hint">
                     </div>
                     @error('img_link')
                         <p class="field__error">{{ $message }}</p>
                     @enderror
+                    <p class="field__hint" id="img_link-hint">Optional. Without one, we show a standard photo.</p>
                 </div>
 
                 <x-field name="goal" label="Goal:" placeholder="Collect 20KG’s plastic waste" required />
@@ -58,7 +59,7 @@
         <div class="tw:flex tw:flex-2 tw:flex-col tw:gap-5">
             <div>
                 <p class="tw:text-center">Cover image preview</p>
-                <img class="tw:mx-auto" id="image_in_input" alt="Your chosen cover image." hidden>
+                <img class="tw:mx-auto tw:rounded-(--radius-sm)" id="image_in_input" alt="Your chosen cover image." hidden>
             </div>
             <div class="tw:flex tw:flex-col tw:gap-5 tw:rounded-(--radius-sm) tw:border tw:border-(--color-border-subtle) tw:p-2">
                 <p class="tw:font-semibold">Review process:</p>

@@ -36,12 +36,16 @@ export function initialiseRecipients() {
 
     const isInGroup = ({ status }, group) => group.value.split(' ').includes(status)
 
-    // The group that matches the ticks exactly, otherwise All.
+    // The group that matches the ticks exactly, otherwise none: nobody is chosen until the host picks.
     const updateGroup = () => {
       const matches = (group) =>
+        people.some((person) => person.checkbox.checked) &&
         people.every((person) => person.checkbox.checked === isInGroup(person, group))
+      const match = groups.find(matches)
 
-      ;(groups.find(matches) ?? groups[0]).checked = true
+      for (const group of groups) {
+        group.checked = group === match
+      }
     }
 
     const updateSelected = () => {

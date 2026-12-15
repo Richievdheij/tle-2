@@ -64,233 +64,6 @@
 @endphp
 
 <x-layouts.app :title="$event->title" flush>
-    <style>
-        .cleanup .event-header__when,
-        .cleanup .event-header__tags:not(:has(*)) {
-            display: none;
-        }
-
-        .cleanup .event-header__intro {
-            padding-block: var(--spacing-xl) calc(var(--wave-height) + var(--spacing-2xl));
-            gap: var(--spacing-sm);
-        }
-
-        .cleanup .event-header__heading {
-            text-wrap: balance;
-        }
-
-        .cleanup {
-            --cleanup-gap: var(--spacing-xl);
-            --cleanup-pad: clamp(1.125rem, 2vw, 1.875rem);
-            overflow-wrap: anywhere;
-        }
-
-        .cleanup__body,
-        .cleanup__main,
-        .cleanup__columns {
-            display: grid;
-            gap: var(--cleanup-gap);
-            align-items: start;
-        }
-
-        .cleanup__body {
-            padding-block: var(--spacing-lg) var(--spacing-2xl);
-        }
-
-        .cleanup__columns {
-            grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
-        }
-
-        .cleanup__panel {
-            background: var(--color-bg-surface);
-            box-shadow: var(--shadow-ring);
-            border-radius: var(--radius-sm);
-            overflow: clip;
-        }
-
-        .cleanup__bar {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr 1.15fr minmax(14rem, 1fr);
-            gap: var(--spacing-lg);
-            align-items: center;
-            padding: var(--spacing-lg) var(--cleanup-pad);
-        }
-
-        .cleanup__fact,
-        .cleanup__person,
-        .cleanup__reason,
-        .cleanup__links,
-        .cleanup__names {
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-sm);
-            min-width: 0;
-        }
-
-        .cleanup__fact+.cleanup__fact {
-            padding-inline-start: var(--spacing-lg);
-            border-inline-start: 1px solid var(--color-border-subtle);
-        }
-
-        .cleanup__icon {
-            display: grid;
-            place-items: center;
-            width: 2.75rem;
-            height: 2.75rem;
-            flex: none;
-            border-radius: var(--radius-full);
-            background: var(--color-bg-accent-subtle);
-            color: var(--color-text-link);
-        }
-
-        .cleanup__label {
-            display: block;
-            color: var(--color-text-link);
-            font-size: 0.875rem;
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-            margin-bottom: var(--spacing-2xs);
-        }
-
-        .cleanup__fact strong {
-            font-size: 1.125rem;
-            line-height: 1.3;
-        }
-
-        .cleanup__action {
-            display: grid;
-            text-align: center;
-            gap: var(--spacing-xs);
-        }
-
-        .cleanup__section,
-        .cleanup__impact,
-        .cleanup__welcome {
-            padding: var(--cleanup-pad);
-        }
-
-        .cleanup__impact {
-            --wave-height: 2.25rem;
-            background: var(--color-bg-accent-subtle);
-            position: relative;
-            padding-bottom: calc(var(--cleanup-pad) + var(--wave-height));
-        }
-
-        .cleanup .event-page__title {
-            margin-bottom: var(--spacing-xs);
-        }
-
-        .cleanup__team {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: var(--spacing-md);
-            padding: var(--spacing-lg) var(--cleanup-pad);
-        }
-
-        .cleanup__names {
-            flex-wrap: wrap;
-            gap: var(--spacing-md);
-            max-height: 12rem;
-            overflow-y: auto;
-            padding: var(--spacing-xs);
-        }
-
-        .cleanup__list {
-            flex-basis: 100%;
-        }
-
-        .cleanup__list summary {
-            cursor: pointer;
-            color: var(--color-text-link);
-            font-weight: 600;
-            margin-bottom: var(--spacing-xs);
-        }
-
-        .cleanup__reasons {
-            display: grid;
-            list-style: none;
-            gap: var(--spacing-md);
-            margin-top: var(--spacing-sm);
-        }
-
-        .cleanup__reason {
-            align-items: flex-start;
-            color: var(--color-text-secondary);
-        }
-
-        .cleanup__reason strong {
-            color: var(--color-text-primary);
-        }
-
-        .cleanup__reason .cleanup__icon {
-            width: 1.625rem;
-            height: 1.625rem;
-        }
-
-        .cleanup__welcome .cleanup__label {
-            margin-top: var(--spacing-lg);
-        }
-
-        .cleanup__links {
-            flex-wrap: wrap;
-            gap: var(--spacing-sm) var(--spacing-lg);
-            margin-top: var(--spacing-lg);
-            padding-top: var(--spacing-md);
-            border-top: 1px solid var(--color-border-subtle);
-        }
-
-        .cleanup__links a {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            color: var(--color-text-link);
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 0.2em;
-        }
-
-        @media (max-width: 70rem) {
-            .cleanup__bar {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .cleanup__fact+.cleanup__fact {
-                padding-inline-start: 0;
-                border: 0;
-            }
-
-            .cleanup__columns {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 48rem) {
-            .cleanup {
-                --cleanup-gap: var(--spacing-md);
-            }
-
-            .cleanup__columns,
-            .cleanup__bar {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .cleanup__bar {
-                gap: var(--spacing-sm);
-            }
-
-            .cleanup__action {
-                margin-top: var(--spacing-xs);
-            }
-
-            .cleanup__fact strong {
-                font-size: 1rem;
-            }
-        }
-    </style>
-
     <div class="cleanup">
         <x-event-header :event="$event" :lead="$lead" :crumbs="[
         ['label' => 'Home', 'href' => route('home')],
@@ -298,18 +71,9 @@
         ['label' => $event->title],
     ]" :back="route('events.index')">
             <x-slot:tags>
-                @unless ($isPublic)
-                    <x-tag :tone="$event->status === 'rejected' ? 'error' : 'warning'">
-                        {{ $event->status === 'review' ? 'In review' : ucfirst($event->status) }}
-                    </x-tag>
-                @endunless
-                @if ($event->isOngoing())
-                    <x-tag tone="info">Going on now</x-tag>
-                @elseif ($ended)
-                    <x-tag tone="success" icon="check">Completed</x-tag>
-                @endif
+                <x-event-status :event="$event" />
                 @foreach ($event->tags as $tag)
-                    <x-tag tone="accent">{{ $tag->name }}</x-tag>
+                    <x-tag tone="category">{{ $tag->name }}</x-tag>
                 @endforeach
             </x-slot:tags>
         </x-event-header>
@@ -421,8 +185,17 @@
                                 @endif
                             </div>
                         </div>
+                        @if ($event->capacity)
+                            <div class="event-page__spots cleanup__spots">
+                                <p class="event-page__count">
+                                    <strong class="event-page__number">{{ $count }}</strong>
+                                    of {{ $event->capacity }} spots taken
+                                </p>
+                                <progress class="event-page__bar" max="{{ $event->capacity }}" value="{{ min($count, $event->capacity) }}" aria-hidden="true"></progress>
+                            </div>
+                        @endif
                         @if ($named->isNotEmpty())
-                            <details class="cleanup__list" @if ($named->count() <= 3) open @endif>
+                            <details class="cleanup__list" open>
                                 <summary>View participants</summary>
                                 <ul class="cleanup__names" role="list">
                                     @foreach ($named as $participant)
@@ -437,6 +210,9 @@
                                     @endif
                                 </ul>
                             </details>
+                        @endif
+                        @if ($count > 0)
+                            <p class="event-page__hint cleanup__note">You only see the names people chose to show.</p>
                         @endif
                     </section>
 

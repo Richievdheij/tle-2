@@ -13,6 +13,9 @@ use App\Models\EventParticipant;
  */
 final readonly class EventFigures
 {
+    /**
+     * @param  list<string>  $otherDonorEmails
+     */
     private function __construct(
         public int $tookPart,
         public float $hours,
@@ -20,6 +23,7 @@ final readonly class EventFigures
         public float $raisedByParticipants,
         public float $raisedByVisitors,
         public int $otherDonors,
+        public array $otherDonorEmails,
     ) {}
 
     public static function for(Event $event): self
@@ -34,6 +38,7 @@ final readonly class EventFigures
 
         $fromParticipants = $donations->filter($isFromParticipant);
         $fromVisitors = $donations->reject($isFromParticipant);
+        $otherDonorEmails = array_values($fromVisitors->map(self::emailOf(...))->filter()->unique()->all());
 
         return new self(
             tookPart: $participants->filter(fn (EventParticipant $participant): bool => $participant->status->tookPart())->count(),
@@ -41,7 +46,8 @@ final readonly class EventFigures
             donationCount: $donations->count(),
             raisedByParticipants: round($fromParticipants->sum($amount), 2),
             raisedByVisitors: round($fromVisitors->sum($amount), 2),
-            otherDonors: $fromVisitors->map(self::emailOf(...))->filter()->unique()->count(),
+            otherDonors: count($otherDonorEmails),
+            otherDonorEmails: $otherDonorEmails,
         );
     }
 

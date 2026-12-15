@@ -9,7 +9,7 @@
     'position' => 'single',
 ])
 
-<td {{ $attributes->class(['table__cell', 'table__date-cell', 'table__date-cell--'.$position]) }}>
+<td {{ $attributes->class(['table__cell', 'table__date-cell', 'table__date-cell--'.$position]) }} role="cell">
     <div class="table__cell-content">
         {{ $slot }}
     </div>

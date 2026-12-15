@@ -29,7 +29,7 @@
     min-block-size: var(--photo-picker-drop-height);
     padding: var(--spacing-md) var(--spacing-md) var(--spacing-3xl);
     border: 2px dashed var(--color-border-strong);
-    border-radius: var(--radius-sm);
+    @include squircle(var(--radius-sm));
     color: var(--color-text-secondary);
 
     &:has(.photo-picker__add:hover) {
@@ -97,7 +97,7 @@
     display: block;
     aspect-ratio: 3 / 2;
     overflow: hidden;
-    border-radius: var(--radius-sm);
+    @include squircle(var(--radius-sm));
     background-color: var(--color-bg-disabled);
     cursor: pointer;
 
@@ -152,7 +152,7 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: var(--radius-sm);
+    @include squircle(var(--radius-sm));
 
     &:focus-visible {
       outline: var(--focus-ring-width) solid var(--color-focus-ring);

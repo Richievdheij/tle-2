@@ -55,6 +55,8 @@ variables' Web code syntax (`--color-text-primary`, `--spacing-md`,
   written inline is what `tokens/` exists to prevent. A one-off dimension a
   component needs goes in a block-local custom property at the top of the block,
   named after it (`--site-footer-brand-width`).
+- Round a control or panel with `@include squircle(var(--radius-xs))`, not a bare `border-radius`.
+  Circles and pills (`--radius-full`) and small parts (`--radius-2xs`) stay plain.
 - There is one colour mode, Light. Figma defines no dark scheme, so there is none.
 
 The one place a Sass variable is correct is `$breakpoints`: a media query cannot

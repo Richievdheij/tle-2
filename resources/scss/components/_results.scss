@@ -32,7 +32,7 @@
     block-size: var(--results-swatch);
     overflow: hidden;
     border: 0;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-full);
     background-color: var(--results-bar-rest);
     appearance: none;
 
@@ -70,7 +70,7 @@
       content: '';
       inline-size: var(--results-swatch);
       block-size: var(--results-swatch);
-      border-radius: var(--radius-xs);
+      border-radius: var(--radius-2xs);
     }
 
     &--participants::before {
