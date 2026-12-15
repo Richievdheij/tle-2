@@ -107,8 +107,8 @@ function render(result) {
   part('example-value').classList.toggle('is-example', !hasAmount)
   part('example-name').textContent = description || type.dataset.name
   part('example-name').classList.toggle('is-example', description === '')
-  amount.placeholder = type.dataset.amount
-  name.placeholder = type.dataset.name
+  amount.placeholder = saved?.amount ?? `For example: ${type.dataset.amount}`
+  name.placeholder = saved?.name ?? `For example: ${type.dataset.name}`
   part('add').hidden = false
   part('save').querySelector('.button__label').textContent = isEditing
     ? 'Save result'

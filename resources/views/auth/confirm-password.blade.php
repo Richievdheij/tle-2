@@ -10,6 +10,7 @@
             name="password"
             type="password"
             label="Password"
+            placeholder="Your password"
             required
             autofocus
             autocomplete="current-password"

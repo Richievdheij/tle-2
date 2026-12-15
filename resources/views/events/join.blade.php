@@ -33,8 +33,8 @@
                             <x-alert tone="error" :dismissible="false">{{ $message }}</x-alert>
                         @enderror
                     @else
-                        <x-field name="name" label="Your name" autocomplete="name" required />
-                        <x-field name="email" type="email" label="Email address" hint="We only use it for this event." autocomplete="email" required />
+                        <x-field name="name" label="Your name" placeholder="Your first and last name" autocomplete="name" required />
+                        <x-field name="email" type="email" label="Email address" placeholder="name@example.com" hint="We only use it for this event." autocomplete="email" required />
                     @endauth
 
                     <x-checkbox name="anonymous" label="Join anonymously: others see 'Anonymous participant' instead of your name" />
