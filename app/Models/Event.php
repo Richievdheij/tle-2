@@ -37,6 +37,8 @@ class Event extends Model
     /** @use HasFactory<EventFactory> */
     use HasFactory;
 
+    private const int SPOTS_SHOWN_FROM_PERCENT = 40;
+
     /**
      * @return BelongsTo<User, $this>
      */
@@ -134,11 +136,49 @@ class Event extends Model
     }
 
     /**
+     * How many more people can join; null when there is no limit.
+     */
+    public function spotsLeft(): ?int
+    {
+        return $this->capacity === null ? null : max(0, $this->capacity - $this->participantCount());
+    }
+
+    /**
+     * Whether visitors see how full the event is. A mostly empty event puts people off, so only from 40%.
+     */
+    public function showsSpots(): bool
+    {
+        return $this->capacity !== null && $this->participantCount() * 100 >= $this->capacity * self::SPOTS_SHOWN_FROM_PERCENT;
+    }
+
+    /**
+     * How long the event takes, such as "1 hr 30 min"; null without an end time.
+     */
+    public function duration(): ?string
+    {
+        if (! $this->ends_at?->gt($this->starts_at)) {
+            return null;
+        }
+
+        $minutes = (int) $this->starts_at->diffInMinutes($this->ends_at);
+
+        return implode(' ', array_filter([
+            $minutes >= 60 ? intdiv($minutes, 60).' hr' : null,
+            $minutes % 60 > 0 ? ($minutes % 60).' min' : null,
+        ]));
+    }
+
+    public function isComingUp(): bool
+    {
+        return $this->status === 'published' && $this->starts_at->isFuture();
+    }
+
+    /**
      * Sign-up is open while the event is published, has not started and still has room.
      */
     public function isOpenForSignUp(): bool
     {
-        return $this->status === 'published' && $this->starts_at->isFuture() && ! $this->isFull();
+        return $this->isComingUp() && ! $this->isFull();
     }
 
     /**

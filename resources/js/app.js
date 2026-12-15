@@ -8,6 +8,7 @@ import { initialiseHostRows } from './components/host-row.js'
 import { initialiseHostTables } from './components/host-table.js'
 import { initialiseImagePreviews } from './components/image-preview.js'
 import { initialiseOwnResults } from './components/own-results.js'
+import { initialisePeople } from './components/people.js'
 import { initialisePhotoPickers } from './components/photo-upload.js'
 import { initialisePhotoViewers } from './components/photo-viewer.js'
 import { initialiseRecipients } from './components/recipients.js'
@@ -136,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initialiseCharacterCounts()
   initialiseCopyLinks()
   initialiseOwnResults()
+  initialisePeople()
   initialisePhotoPickers()
   initialisePhotoViewers()
   initialiseRecipients()

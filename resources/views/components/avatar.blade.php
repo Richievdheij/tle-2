@@ -1,5 +1,5 @@
 {{--
-    Avatar: a circle with initials or a photo. Decorative unless you pass label.
+    Avatar: a circle with initials or a photo; without either, a person icon for someone anonymous. Decorative unless you pass label.
 
     <x-avatar :name="$user->name" size="md" />
 
@@ -29,6 +29,8 @@
 >
     @if ($src)
         <img class="avatar__photo" src="{{ $src }}" alt="">
+    @elseif ($initials === null)
+        <x-icon name="user" />
     @else
         <span class="avatar__initials">{{ $initials }}</span>
     @endif

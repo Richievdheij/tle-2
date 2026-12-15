@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EventCalendarController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventImpactController;
 use App\Http\Controllers\EventParticipantController;
@@ -62,6 +63,7 @@ Route::middleware('auth')->group(function (): void {
 
 Route::get('/events/{event}/impact', [EventImpactController::class, 'show'])->name('events.impact');
 Route::get('/events/{event}/impact/report', [EventImpactController::class, 'report'])->name('events.impact.report');
+Route::get('/events/{event}/calendar.ics', EventCalendarController::class)->name('events.calendar');
 Route::redirect('/events/create', '/host/events/create');
 Route::resource('/events', EventController::class)->only(['index', 'show']);
 
