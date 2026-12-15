@@ -27,18 +27,13 @@
     white-space: nowrap;
   }
 
-  // Cyan-700 on light (5.6:1); the bright cyan only on navy, where it reaches 6.3:1.
   &__accent {
-    color: var(--color-text-link);
+    color: var(--color-text-brand);
   }
 
   &--dark {
     background-color: var(--color-bg-inverse);
     color: var(--color-text-inverse);
-
-    .logo__accent {
-      color: var(--color-text-inverse-accent);
-    }
 
     @include focus-ring('inverse');
   }

@@ -1,82 +1,14 @@
 # OceanCleanse
 
 Een website voor een (fictief) non-profit dat zee, stranden en oceanen schoon
-wil krijgen. Tot nu toe kon je het goede doel alleen steunen door fysiek mee te
-helpen. Met deze website kan dat ook online: door zelf een cleanup-event te
-starten, je aan te sluiten bij een bestaand event, of te doneren.
+wil krijgen. Op dit moment kun je het goede doel alleen steunen door fysiek mee
+te helpen. Met deze website kan dat ook online: door te doneren, of door zelf
+een cleanup-event te starten of aan te sluiten bij een bestaand event.
 
-OceanCleanse is een schoolproject (TLE2) in opdracht van **iO**. De site draait
-op dummy data en gebruikt geen echt geld en geen echte betaalgegevens.
-
-## Inhoud
-
-- [Wat de site doet](#wat-de-site-doet)
-- [Stand van zaken](#stand-van-zaken)
-- [Snel starten](#snel-starten)
-- [Testaccounts](#testaccounts)
-- [Dagelijkse commando's](#dagelijkse-commandos)
-- [Als er iets mis lijkt](#als-er-iets-mis-lijkt)
-- [Hoe de code in elkaar zit](#hoe-de-code-in-elkaar-zit)
-- [Een pagina bouwen](#een-pagina-bouwen)
-- [Tests en checks](#tests-en-checks)
-- [Naar productie](#naar-productie)
-- [Samenwerken](#samenwerken)
-- [Documentatie](#documentatie)
-- [Team](#team)
-- [Licentie](#licentie)
-
-## Wat de site doet
-
-De site is in het Engels. Er zijn drie rollen (`users.role`) plus de gast:
-
-| Wie         | Wat je kunt                                                               |
-| ----------- | ------------------------------------------------------------------------- |
-| Gast        | Events bekijken, zich aanmelden voor een event, impactpagina's lezen      |
-| `supporter` | Alles van de gast, plus zelf events hosten en een eigen event afronden    |
-| `support`   | Events beoordelen: goedkeuren of afwijzen                                 |
-| `admin`     | Events beoordelen, zelf events hosten en elk event op elk moment afronden |
-
-**Host is geen rol.** Wie een event aanmaakt, is de host van dat event
-(`events.host_id`).
-
-Een event doorloopt deze statussen (`events.status`):
-
-```
-review ──▶ published ──▶ (begonnen) ──▶ ended
-   │
-   └─────▶ rejected
-```
-
-1. De host vult het formulier in; het event komt op `review`.
-2. Support of een admin keurt het goed (`published`) of af (`rejected`).
-3. Een `published` event staat op `/events`; iedereen kan zich aanmelden tot het
-   begint of vol zit.
-4. Zodra het begonnen is, rondt de host het af ("wrap up"): samenvatting,
-   bedankje, resultaten en foto's. Publiceren zet het op `ended`.
-5. De impactpagina (`/events/{id}/impact`) laat zien wat het event opleverde.
-
-Wie wat mag, staat in [docs/policy.md](docs/policy.md).
-
-## Stand van zaken
-
-**Werkt:** registreren en inloggen, profiel, events zoeken en filteren, een
-event hosten, de review door support, aanmelden voor een event (met of zonder
-account), een event afronden met foto's en resultaten, en de impactpagina.
-
-**Nog niet gebouwd:**
-
-- **Doneren.** De tables `donations` en `subscriptions` en hun models bestaan,
-  en de seeders vullen ze met dummy data voor de impact-cijfers. Er is nog geen
-  donatiepagina: de knop "Donate" op de homepage wijst naar `/donate`, en die
-  route bestaat niet.
-- **Echte betalingen.** Er is geen betaalprovider gekoppeld.
-- **Echte mail.** Lokaal gaan mails naar het logbestand (zie
-  [Accounts en e-mail](#accounts-en-e-mail)). E-mailverificatie staat uit.
+OceanCleanse is een schoolproject in opdracht van **IO**.
+De site draait op dummy data en gebruikt geen echt geld en geen echte betaalgegevens.
 
 ## Snel starten
-
-Nodig: PHP 8.4 met de extensie GD, Composer, Node 24 of hoger en MySQL.
-[Laravel Herd](https://herd.laravel.com) heeft dit allemaal.
 
 1. Clone de repository in je Herd-map (`~/Herd` of `C:\Users\<jij>\Herd`):
 
@@ -95,51 +27,29 @@ Nodig: PHP 8.4 met de extensie GD, Composer, Node 24 of hoger en MySQL.
    klik op de site in de Herd-app.
 
 Klaar. Inloggen kan met `test@example.com` / `password`.
+Geen Herd? Draai `composer run dev` en open `http://localhost:8000`.
 
 `composer run setup` installeert de PHP- en frontend-dependencies, maakt `.env`
 met een application key, laat Herd de map serveren, maakt de MySQL-database
-`tle_2` aan, migreert en seedt hem, linkt de storage en bouwt de CSS en
-JavaScript. Je kunt het veilig opnieuw draaien.
+`tle_2` aan, migreert en seedt hem en bouwt de CSS en JavaScript. Je kunt het
+veilig opnieuw draaien.
 
 Alleen de site toevoegen in de Herd-app is niet genoeg: zonder
 `composer run setup` zijn er geen `.env`, database en CSS, en krijg je een
 foutpagina.
 
-**Waar je de map neerzet.** Herd serveert een map als die gelinkt is, of als hij
-_direct_ in een geparkeerde map staat: `~/Herd/tle-2` werkt meteen,
-`~/Herd/development/tle-2` pas na een link. Setup linkt de map met
-`herd link --secure`. Gebruikt een andere map de sitenaam al, dan linkt setup
-niet over die naam heen; kies dan zelf een naam met
-`herd link --secure <andere-naam>`.
+## Benodigdheden
 
-**Zonder Herd** draai je `composer run dev` en open je `http://localhost:8000`.
-
-**Database bekijken.** In phpMyAdmin op <http://phpmyadmin.test> (user `root`,
+De database bekijk je in phpMyAdmin op <http://phpmyadmin.test> (user `root`,
 geen wachtwoord). Heeft jouw MySQL wel een wachtwoord, zet het dan in
 `DB_PASSWORD` in `.env`.
 
 **Windows.** De `composer`- en `php artisan`-commando's werken gewoon, met Herd
 voor Windows of een andere PHP 8.4.
 
-**GD.** Geüploade foto's worden met GD verkleind en bijgesneden. Herd heeft die
-al aan. Gebruik je een andere PHP, zet dan `extension=gd` aan in je `php.ini`;
-zonder GD weigert `composer install`.
-
-## Testaccounts
-
-Setup seedt deze accounts. Allemaal met het wachtwoord `password`.
-
-| Account               | Rol       | Hiermee probeer je                                  |
-| --------------------- | --------- | --------------------------------------------------- |
-| `test@example.com`    | supporter | Events hosten, aanmelden, een lopend event afronden |
-| `support@example.com` | support   | Events beoordelen: goedkeuren of afwijzen           |
-| `admin@example.com`   | admin     | Beoordelen, hosten en elk event afronden            |
-
-`sanne@`, `mo@` en `lotte@example.com` zijn andere hosts, zodat de eventpagina
-en de review-wachtrij gevuld zijn. Welke events er klaarstaan en een demo van
-begin tot eind: [docs/seeding.md](docs/seeding.md).
-
-Opnieuw beginnen met verse testdata: `php artisan migrate:fresh --seed`.
+**GD.** Geüploade foto's worden met de PHP-extensie GD verkleind en bijgesneden.
+Herd heeft die al aan. Gebruik je een andere PHP, zet dan `extension=gd` aan in
+je `php.ini`; zonder GD weigert `composer install`.
 
 ## Dagelijkse commando's
 
@@ -158,7 +68,7 @@ Alles werkt met de gewone Laravel-commando's (`composer`, `php artisan`, `npm`).
 | De database opnieuw opbouwen        | `php artisan migrate:fresh --seed`          |
 | CSS en JavaScript bouwen            | `npm run build`                             |
 | Opmaak herstellen                   | `composer format`                           |
-| Alle checks, vóór het pushen        | `composer verify`                           |
+| Alle checks van CI, vóór het pushen | `composer verify`                           |
 | Draaiende processen stoppen         | `composer stop`                             |
 
 **Voor de styling heb je `npm run dev` nooit nodig.** Herd serveert de gebouwde
@@ -166,6 +76,11 @@ assets. `composer run dev` is alleen voor live reload: het draait Vite, de queue
 listener en de log tail samen (plus `php artisan serve` als Herd de map niet
 serveert). Stop het met Ctrl-C; de pagina's vallen dan terug op de gebouwde
 assets. Draai per project maar één `composer run dev`.
+
+**`npm run dev` of `composer run dev`.** `npm run dev` start alleen Vite, zoals in
+elk Laravel-project. `composer run dev` start alles in één keer: Vite, de queue
+listener en de log tail. Werkt `npm run dev` niet? Check dat `node -v` 24 of hoger
+is, dat de map `tle-2` heet en draai `composer run refresh`.
 
 **Na een pull of andere branch: `composer run refresh`.** Dat installeert nieuwe
 dependencies, draait nieuwe migrations en bouwt de assets opnieuw, in ongeveer een
@@ -179,38 +94,31 @@ seconde als er niets veranderd is. Er zijn geen git hooks: git doet alleen git.
 | `https://tle-2.test` zegt "Site not found"    | `composer run setup`, of `herd link --secure` in de map                               |
 | Een fout over een ontbrekende table of column | `php artisan migrate`                                                                 |
 | Mails of links wijzen naar de verkeerde URL   | `composer run setup` zet `APP_URL` op de Herd-URL                                     |
-| Foto's laden niet                             | `php artisan storage:link`                                                            |
-| `npm run dev` start niet                      | Check dat `node -v` 24 of hoger is en draai `composer run refresh`                    |
 
-## Hoe de code in elkaar zit
+## De site openen
 
-**Stack.** Laravel 13 op PHP 8.4, MySQL, Blade-views met Vite en SCSS. Geen
-frontend-framework. Tailwind kan, maar alleen met het voorvoegsel `tw:` (zie
-[docs/tailwind.md](docs/tailwind.md)). Tests in Pest, statische analyse met
-Larastan (level 9).
+**Met Laravel Herd** (macOS of Windows) clone je de repository ergens onder de
+Herd-map, op elke diepte. Herd serveert een map als die gelinkt is, of als hij
+_direct_ in een geparkeerde map staat: `~/Herd/tle-2` werkt meteen,
+`~/Herd/development/tle-2` pas na een link. `composer run setup` linkt de map met `herd link --secure`, dus de site staat er meteen
+en blijft draaien.
 
-| Pad                             | Wat er staat                                                   |
-| ------------------------------- | -------------------------------------------------------------- |
-| `routes/web.php`                | Alle pagina's, gegroepeerd: publiek, ingelogd, host en support |
-| `app/Http/Controllers/`         | Publieke pagina's en het dashboard                             |
-| `app/Http/Controllers/Host/`    | Een event afronden: resultaten, foto's en ontvangers           |
-| `app/Http/Controllers/Support/` | Events beoordelen                                              |
-| `app/Policies/EventPolicy.php`  | Wie wat mag met een event                                      |
-| `app/Models/`                   | Event, deelnemers, resultaten, foto's, tags, donaties, users   |
-| `app/Support/Events/`           | De impact-cijfers van een event                                |
-| `resources/views/`              | Blade: layouts, partials en anonieme components                |
-| `resources/scss/`               | Het design system: tokens, base, layout, components, utilities |
-| `resources/css/`                | Gewone CSS, voor wie liever geen SCSS schrijft                 |
-| `database/`                     | Migrations, factories en seeders                               |
-| `tests/`                        | Pest: Unit-, Feature-, Arch- en Browser-tests                  |
-| `scripts/`                      | De checks en de hulpscripts achter de composer scripts         |
-| `docs/`                         | Datamodel, policies, seeding, branching, Tailwind en toolchain |
+Gebruikt een andere map de sitenaam al, dan linkt setup niet over die naam heen.
+Het zegt welke map het is, en je kiest zelf een andere naam met
+`herd link --secure <andere-naam>`.
 
-**Datamodel.** Het actuele ERD staat in [docs/erd.md](docs/erd.md) en wordt uit
-de migrations gegenereerd. `php artisan erd:generate` tekent het opnieuw na een
-migration; `composer test` faalt zolang het niet klopt.
+**Zonder Herd** draai je `composer run dev` en open je
+`http://localhost:8000`.
 
-### Accounts en e-mail
+## Inloggen en accounts
+
+Setup seedt één lokaal account; `php artisan migrate:fresh --seed` maakt het
+opnieuw aan:
+
+```
+email:    test@example.com
+password: password
+```
 
 | Waar                                      | Wat                                     |
 | ----------------------------------------- | --------------------------------------- |
@@ -219,14 +127,9 @@ migration; `composer test` faalt zolang het niet klopt.
 | `app/Http/Requests/Auth/LoginRequest.php` | Inloggen, maximaal vijf pogingen        |
 | `resources/views/auth/`, `profile/`       | De pagina's, op de guest- en app-layout |
 
-**Mail lokaal.** `.env.example` zet `MAIL_MAILER=log`: er wordt niets verstuurd,
-de mails komen in `laravel.log` in `storage/logs/`. Vind een link met:
+### E-mailverificatie aanzetten
 
-```bash
-grep -o 'https\?://[^ )"<]*reset-password[^ )"<]*' storage/logs/laravel.log | tail -1
-```
-
-**E-mailverificatie aanzetten.** Haal in `app/Models/User.php` de `//` weg vóór
+Staat standaard uit. Haal in `app/Models/User.php` de `//` weg vóór
 `implements` op de class-regel:
 
 ```php
@@ -234,8 +137,49 @@ class User extends Authenticatable implements \Illuminate\Contracts\Auth\MustVer
 ```
 
 `composer format` maakt van de class-naam daarna een import. Vanaf dan krijgt een
-nieuw account een verificatielink en blijft `/dashboard` dicht tot die gevolgd
-is.
+nieuw account een verificatielink, blijft `/dashboard` dicht tot die gevolgd is,
+en kan de link opnieuw verstuurd worden vanaf de profielpagina.
+
+### Waar de mails lokaal heen gaan
+
+`.env.example` zet `MAIL_MAILER=log`: er wordt niets verstuurd, de mails komen in
+`laravel.log` in `storage/logs/`. Vind de link met:
+
+```bash
+grep -o 'https\?://[^ )"<]*reset-password[^ )"<]*' storage/logs/laravel.log | tail -1
+grep -o 'https\?://[^ )"<]*verify-email[^ )"<]*' storage/logs/laravel.log | tail -1
+```
+
+## Samenwerken
+
+**Niemand commit op `main`.** `main` is altijd deploybaar, op `develop` komt het
+werk samen, en een feature branch maak je vanaf `develop` en merge je daar weer
+in.
+
+```bash
+git switch develop && git pull
+git switch -c feature/12 # 12 is het nummer van je issue
+# ... werk ...
+composer verify          # ongeveer zeven seconden; draai het zelf vóór het pushen
+git push -u origin feature/12
+```
+
+Het volledige model, met hotfixes en hoe twee mensen één branch delen, staat in
+[docs/branching.md](docs/branching.md). Hoe we het werk plannen (projectbord,
+issues, pull requests) staat in de [wiki](https://github.com/Richievdheij/tle-2/wiki).
+
+## Projectstructuur
+
+| Pad                | Wat er staat                                                   |
+| ------------------ | -------------------------------------------------------------- |
+| `app/`             | Models, controllers, form requests, policies, resources        |
+| `resources/views/` | Blade: layouts, partials en anonieme components                |
+| `resources/scss/`  | Het design system: tokens, base, layout, components, utilities |
+| `resources/css/`   | Gewone CSS, voor wie liever geen SCSS schrijft                 |
+| `database/`        | Migrations, factories en seeders                               |
+| `tests/`           | Pest: Unit-, Feature- en Arch-tests                            |
+| `scripts/`         | De checks en de hulpscripts                                    |
+| `docs/`            | Branchmodel, datamodel (ERD) en de keuzes achter de toolchain  |
 
 ## Een pagina bouwen
 
@@ -255,70 +199,34 @@ is.
 4. Extra styling? Zet het in `resources/css/app.css` (gewone CSS), of maak
    `resources/scss/components/_<naam>.scss` en `@forward` hem in de
    `_index.scss` van die map. Gebruik de tokens (`var(--spacing-md)`,
-   `var(--color-text-primary)`) in plaats van losse waarden: een hexcode in een
-   component is precies wat de tokens moeten voorkomen.
+   `var(--color-text-primary)`) in plaats van losse waarden.
 
-Teksten schrijf je in het Engels, direct in de Blade-template. Er is geen
-vertaallaag.
+## Styling
 
-## Tests en checks
-
-| Commando          | Wat het doet                                                        |
-| ----------------- | ------------------------------------------------------------------- |
-| `composer test`   | Unit-, Feature- en Arch-tests                                       |
-| `composer verify` | Opmaak, lint, statische analyse en tests: draai dit vóór het pushen |
-| `composer ci`     | Alles wat CI draait                                                 |
-
-CI draait alleen op de release-pull request van `develop` naar `main`. Waarom
-elke check bestaat en wat hij bewust niet doet: [docs/toolchain.md](docs/toolchain.md).
-
-## Naar productie
-
-1. Maak de `.env` van de server op basis van `.env.production.example`.
-   `node scripts/env.mjs production` helpt daarbij en weigert te stoppen zolang
-   een verplichte waarde leeg is.
-2. Installeer en bouw: `composer install --no-dev --optimize-autoloader`,
-   `npm ci` en `npm run build`.
-3. Draai `php artisan migrate --force` en `php artisan storage:link`.
-
-**Seed productie niet met `DatabaseSeeder`.** Die maakt de testaccounts aan,
-allemaal met het wachtwoord `password`, ook een admin. Zie
-[SECURITY.md](SECURITY.md).
-
-## Samenwerken
-
-**Niemand commit op `main`.** `main` is altijd deploybaar, op `develop` komt het
-werk samen, en een feature branch maak je vanaf `develop` en merge je daar weer
-in. De korte versie staat in [CONTRIBUTING.md](CONTRIBUTING.md), het volledige
-branchmodel in [docs/branching.md](docs/branching.md). Hoe we het werk plannen
-(projectbord, issues, pull requests) staat in de
-[wiki](https://github.com/Richievdheij/tle-2/wiki).
+**SCSS of CSS, allebei goed.** In de browser komt gewone CSS aan. Schrijf SCSS
+in `resources/scss/`, of gewone CSS in `resources/css/app.css`: dezelfde tokens
+en classes, native CSS nesting, en de `app`-laag die altijd boven het design
+system wint. Voeg eerst een token toe voordat je een losse waarde gebruikt; een
+hexcode in een component is precies wat de tokens moeten voorkomen.
 
 ## Documentatie
 
-| Document                                           | Waarover                                                |
-| -------------------------------------------------- | ------------------------------------------------------- |
-| [CONTRIBUTING.md](CONTRIBUTING.md)                 | Branches, commits, pull requests en reviews in het kort |
-| [SECURITY.md](SECURITY.md)                         | Een beveiligingsprobleem melden, en wat al geregeld is  |
-| [docs/erd.md](docs/erd.md)                         | Het datamodel als Mermaid-diagram                       |
-| [docs/policy.md](docs/policy.md)                   | Wie wat mag met een event                               |
-| [docs/seeding.md](docs/seeding.md)                 | Testaccounts, testdata en een demo van begin tot eind   |
-| [docs/branching.md](docs/branching.md)             | `main`, `develop`, feature branches en hotfixes         |
-| [docs/tailwind.md](docs/tailwind.md)               | Tailwind gebruiken naast het eigen design system        |
-| [docs/toolchain.md](docs/toolchain.md)             | De checks en de keuzes erachter (Engels)                |
-| [AGENTS.md](AGENTS.md)                             | De handleiding voor coding agents                       |
-| [Wiki](https://github.com/Richievdheij/tle-2/wiki) | Werkwijze, projectbord, Definition of Done              |
-
-## Team
-
-Gebouwd door Richie, Tobias, Casper van Gameren, Max Lindner en Lieve, voor iO.
+- [Wiki](https://github.com/Richievdheij/tle-2/wiki): hoe we het werk plannen en
+  bijhouden: het projectbord, statussen, issues en pull requests.
+- [docs/branching.md](docs/branching.md): `main`, `develop` en feature branches.
+- [docs/erd.md](docs/erd.md): het datamodel als Mermaid-diagram. `php artisan erd:generate`
+  tekent het opnieuw na een migration.
+- [docs/toolchain.md](docs/toolchain.md): de checks en de keuzes erachter
+  (Engels).
+- [AGENTS.md](AGENTS.md): de handleiding voor coding agents.
 
 ## Licentie
 
-**Van het team, gedeeld met iO.** Het team mag er alles mee doen, ook na het
-project. iO mag de code inzien, draaien, aanpassen en doorontwikkelen. Docenten
-mogen het bekijken en beoordelen. Voor iedereen anders is het geen open source.
-Zie [LICENSE](LICENSE).
+**Van het hele team.** Iedereen met toegang tot deze repository mag er alles mee
+doen: gebruiken, aanpassen, deployen en laten zien in een portfolio, ook na het
+project. Docenten mogen het bekijken en beoordelen. Voor iedereen anders is het
+geen open source: zij mogen het niet kopiëren, gebruiken of verspreiden. Zie
+[LICENSE](LICENSE).
 
 Het Laravel-skelet waarop dit gebouwd is, blijft MIT (© Taylor Otwell); welke
 bestanden dat zijn, staat in de LICENSE.
