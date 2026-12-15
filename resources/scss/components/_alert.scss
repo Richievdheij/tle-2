@@ -30,9 +30,16 @@
 
   &__text {
     @include text('body-small');
+  }
+
+  &__action {
+    flex: none;
+    padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) 0;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: right;
     button {
+      margin-left: auto;
       background-color: transparent;
       padding: 5px;
       padding-left: 10px;
@@ -40,11 +47,6 @@
       border-radius: 5px;
       font-weight: bold;
     }
-  }
-
-  &__action {
-    flex: none;
-    padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) 0;
   }
 
   &__close {
