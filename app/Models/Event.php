@@ -188,17 +188,17 @@ class Event extends Model
      */
     public function statusTag(bool $isHost = false): array
     {
-        [$label, $tone] = match (true) {
-            $this->status === 'review' => ['In review', 'warning'],
-            $this->status === 'rejected' => ['Rejected', 'error'],
-            $this->status === 'ended' => ['Completed', 'success'],
-            $this->isOngoing() => ['Going on now', 'accent'],
-            $this->status === 'published' && $this->starts_at->isPast() => [$isHost ? 'Ready to wrap up' : 'Ended', 'strong'],
-            $this->status === 'published' => ['Coming up', 'info'],
-            default => [ucfirst($this->status), 'neutral'],
+        [$label, $tone, $icon] = match (true) {
+            $this->status === 'review' => ['In review', 'warning', 'spinner'],
+            $this->status === 'rejected' => ['Rejected', 'error', 'close'],
+            $this->status === 'ended' => ['Completed', 'success', 'check'],
+            $this->isOngoing() => ['Going on now', 'accent', 'clock'],
+            $this->status === 'published' && $this->starts_at->isPast() => $isHost ? ['Ready to wrap up', 'strong', 'edit'] : ['Ended', 'strong', null],
+            $this->status === 'published' => ['Coming up', 'info', 'calendar'],
+            default => [ucfirst($this->status), 'neutral', null],
         };
 
-        return ['label' => $label, 'tone' => $tone, 'icon' => $tone === 'success' ? 'check' : null];
+        return ['label' => $label, 'tone' => $tone, 'icon' => $icon];
     }
 
     public function hasStarted(): bool

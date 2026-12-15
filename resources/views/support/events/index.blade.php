@@ -5,7 +5,7 @@
         :crumbs="[['label' => 'Dashboard', 'href' => route('dashboard')], ['label' => 'Review events']]"
     >
         <x-slot:details>
-            <x-tag :tone="$events->isEmpty() ? 'success' : 'warning'">{{ $events->count() }} waiting for review</x-tag>
+            <x-tag :tone="$events->isEmpty() ? 'success' : 'warning'" :icon="$events->isEmpty() ? 'check' : 'spinner'">{{ $events->count() }} waiting for review</x-tag>
         </x-slot:details>
     </x-page-header>
 

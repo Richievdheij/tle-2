@@ -3,7 +3,7 @@
 
     <x-tag tone="success" icon="check">Active</x-tag>
 
-    Props: tone: neutral|strong|info|accent|success|warning|error, or category for what something is instead of its state; icon.
+    Props: tone: neutral|strong|info|accent|success|warning|error, or category for what something is instead of its state; icon (spinner turns slowly: something is still being waited for).
     The status of an event goes through <x-event-status>.
 --}}
 @props([
