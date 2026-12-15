@@ -2,7 +2,6 @@
     $count = $event->participantCount();
     $named = $event->participants->filter(fn ($participant) => $participant->status->tookPart() && $participant->show_name);
     $anonymous = $count - $named->count();
-    $isPublic = in_array($event->status, ['published', 'ended'], true);
 @endphp
 
 <x-layouts.app :title="$event->title" flush>
@@ -13,16 +12,9 @@
             :back="route('events.index')"
         >
             <x-slot:tags>
-                @unless ($isPublic)
-                    <x-tag :tone="$event->status === 'rejected' ? 'error' : 'warning'">{{ $event->status === 'review' ? 'In review' : ucfirst($event->status) }}</x-tag>
-                @endunless
-                @if ($event->isOngoing())
-                    <x-tag tone="info">Going on now</x-tag>
-                @elseif ($event->status === 'ended')
-                    <x-tag tone="success" icon="check">Completed</x-tag>
-                @endif
+                <x-event-status :event="$event" />
                 @foreach ($event->tags as $tag)
-                    <x-tag tone="accent">{{ $tag->name }}</x-tag>
+                    <x-tag tone="category">{{ $tag->name }}</x-tag>
                 @endforeach
             </x-slot:tags>
         </x-event-header>

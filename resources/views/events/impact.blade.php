@@ -30,13 +30,7 @@
             <div class="container impact__hero-inner">
                 <div class="impact__intro">
                     <div class="impact__meta">
-                        @if ($result)
-                            <x-tag tone="success" icon="check">Completed</x-tag>
-                        @elseif ($event->hasStarted())
-                            <x-tag>Ended</x-tag>
-                        @else
-                            <x-tag tone="info">Coming up</x-tag>
-                        @endif
+                        <x-event-status :event="$event" />
                         <x-meta-item icon="calendar">{{ $event->starts_at->format('D j M Y') }}</x-meta-item>
                         <x-meta-item icon="map-pin">{{ $event->location }}</x-meta-item>
                     </div>

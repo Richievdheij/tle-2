@@ -34,6 +34,12 @@
     flex: none;
   }
 
+  &--strong {
+    --tag-bg: var(--color-bg-selected);
+    --tag-color: var(--color-text-primary);
+    --tag-bar: var(--color-text-primary);
+  }
+
   &--info {
     --tag-bg: var(--color-bg-info);
     --tag-color: var(--color-text-link);
@@ -59,8 +65,21 @@
   }
 
   &--accent {
-    --tag-bg: var(--color-bg-accent-subtle);
+    --tag-bg: var(--color-bg-accent);
+    --tag-color: var(--color-text-on-accent);
+    --tag-bar: var(--color-text-on-accent);
+  }
+
+  // A category is not a status: an outline, no colour and no bar.
+  &--category {
+    --tag-bg: var(--color-bg-surface);
     --tag-color: var(--color-text-primary);
-    --tag-bar: var(--color-bg-accent);
+
+    padding-inline: var(--spacing-xs);
+    border: 1px solid var(--color-border-subtle);
+
+    &::before {
+      display: none;
+    }
   }
 }
