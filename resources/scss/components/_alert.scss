@@ -30,6 +30,16 @@
 
   &__text {
     @include text('body-small');
+    display: flex;
+    justify-content: space-between;
+    button {
+      background-color: transparent;
+      padding: 5px;
+      padding-left: 10px;
+      padding-right: 10px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
   }
 
   &__action {
