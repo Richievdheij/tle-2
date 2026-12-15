@@ -144,6 +144,7 @@ it('saves an unfinished draft without ending the event', function (): void {
     actingAs($event->host)
         ->put(route('host.events.wrap-up.update', $event), ['action' => 'draft', 'summary' => str_repeat('a', 400), 'own_results' => [$halfResult]])
         ->assertSessionHasNoErrors()
+        ->assertSessionMissing('share_url')
         ->assertRedirect(route('host.events.wrap-up.edit', $event));
 
     $result = $event->results()->sole();
@@ -186,7 +187,7 @@ it('publishes the results and ends the event, also before its planned end', func
             ['name' => '', 'type' => 'number', 'amount' => ''],
             ['name' => 'of our goal reached', 'type' => 'percent', 'amount' => '1000'],
         ],
-    ]))->assertSessionHasNoErrors()->assertRedirect(route('events.impact', $event));
+    ]))->assertSessionHasNoErrors()->assertRedirect(route('events.impact', $event))->assertSessionHas('share_url', route('events.impact', $event));
 
     $result = $event->results()->sole();
     expect($result->published_at)->not->toBeNull()
