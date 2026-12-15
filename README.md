@@ -59,9 +59,10 @@ Wie wat mag, staat in [docs/policy.md](docs/policy.md).
 
 ## Stand van zaken
 
-**Werkt:** registreren en inloggen, profiel, events zoeken en filteren, een
-event hosten, de review door support, aanmelden voor een event (met of zonder
-account), een event afronden met foto's en resultaten, en de impactpagina.
+**Werkt:** registreren en inloggen, een vergeten wachtwoord resetten, profiel,
+events zoeken en filteren, een event hosten, de review door support, aanmelden
+voor een event (met of zonder account), een event in je agenda zetten, een event
+afronden met foto's en resultaten, de bedankmail en de impactpagina.
 
 **Nog niet gebouwd:**
 
@@ -70,8 +71,7 @@ account), een event afronden met foto's en resultaten, en de impactpagina.
   donatiepagina: de knop "Donate" op de homepage wijst naar `/donate`, en die
   route bestaat niet.
 - **Echte betalingen.** Er is geen betaalprovider gekoppeld.
-- **Echte mail.** Lokaal gaan mails naar het logbestand (zie
-  [Accounts en e-mail](#accounts-en-e-mail)). E-mailverificatie staat uit.
+- **E-mailverificatie.** Staat uit, zie [Accounts en e-mail](#accounts-en-e-mail).
 
 ## Snel starten
 
@@ -180,6 +180,7 @@ seconde als er niets veranderd is. Er zijn geen git hooks: git doet alleen git.
 | Een fout over een ontbrekende table of column | `php artisan migrate`                                                                 |
 | Mails of links wijzen naar de verkeerde URL   | `composer run setup` zet `APP_URL` op de Herd-URL                                     |
 | Foto's laden niet                             | `php artisan storage:link`                                                            |
+| Een formulier geeft "419 Page Expired"        | Zet `@csrf` in het formulier; zonder https is dat nodig                               |
 | `npm run dev` start niet                      | Check dat `node -v` 24 of hoger is en draai `composer run refresh`                    |
 
 ## Hoe de code in elkaar zit
@@ -217,7 +218,14 @@ migration; `composer test` faalt zolang het niet klopt.
 | `routes/auth.php`                         | Alle auth-routes                        |
 | `app/Http/Controllers/Auth/`              | Eén controller per flow                 |
 | `app/Http/Requests/Auth/LoginRequest.php` | Inloggen, maximaal vijf pogingen        |
+| `app/Providers/AppServiceProvider.php`    | De limieten voor wachtwoord resetten    |
+| `app/Listeners/SendThankYouEmails.php`    | Wie de bedankmail van een event krijgt  |
+| `app/Mail/`, `resources/views/mail/`      | De bedankmail zelf                      |
 | `resources/views/auth/`, `profile/`       | De pagina's, op de guest- en app-layout |
+
+De site verstuurt twee mails: de link om een wachtwoord te resetten, en het
+bedankje als een host een event voor het eerst publiceert. Beide gaan weg nadat
+de pagina is getoond, dus een queue worker is niet nodig.
 
 **Mail lokaal.** `.env.example` zet `MAIL_MAILER=log`: er wordt niets verstuurd,
 de mails komen in `laravel.log` in `storage/logs/`. Vind een link met:
@@ -280,6 +288,11 @@ elke check bestaat en wat hij bewust niet doet: [docs/toolchain.md](docs/toolcha
 2. Installeer en bouw: `composer install --no-dev --optimize-autoloader`,
    `npm ci` en `npm run build`.
 3. Draai `php artisan migrate --force` en `php artisan storage:link`.
+4. Vul de `MAIL_*`-waarden in met het Gmail-account van het team: host
+   `smtp.gmail.com`, poort `587`, en het adres als `MAIL_USERNAME` en
+   `MAIL_FROM_ADDRESS`. Het app-wachtwoord vraag je aan Richie. Draai daarna
+   `php artisan config:clear`. Gaat er iets mis met een mail, dan staat dat in
+   `storage/logs/`.
 
 **Seed productie niet met `DatabaseSeeder`.** Die maakt de testaccounts aan,
 allemaal met het wachtwoord `password`, ook een admin. Zie
