@@ -40,20 +40,20 @@ it('marks the current page in the navigation', function (): void {
 it('renders a navigation link whose route does not exist yet as a placeholder', function (): void {
     $html = get('/')->getContent();
 
-    expect(Route::has('projects.index'))->toBeFalse()
-        ->and($html)->toContain('Projects')
-        ->and($html)->toMatch('#<a\s+class="nav-link"\s*>\s*<span class="nav-link__label">Projects</span>#');
+    expect(Route::has('donate'))->toBeFalse()
+        ->and($html)->toContain('Donate')
+        ->and($html)->toMatch('#<a\s+class="nav-link"\s*>\s*<span class="nav-link__label">Donate</span>#');
 });
 
 it('links a navigation entry as soon as its route exists', function (): void {
-    Route::get('/projecten', fn (): string => '')->name('projects.index');
+    Route::get('/doneren', fn (): string => '')->name('donate');
     Route::getRoutes()->refreshNameLookups();
 
-    get('/')->assertSeeHtml('href="'.url('/projecten').'"');
+    get('/')->assertSeeHtml('href="'.url('/doneren').'"');
 });
 
 it('carries the same links in the hamburger menu', function (): void {
-    get('/')->assertSeeHtmlInOrder(['class="mobile-menu"', 'Projects', 'Events', 'Donate', 'href="'.route('login').'"']);
+    get('/')->assertSeeHtmlInOrder(['class="mobile-menu"', 'Events', 'Donate', 'href="'.route('login').'"']);
 });
 
 it('fills the footer with the link columns and the copyright', function (): void {
