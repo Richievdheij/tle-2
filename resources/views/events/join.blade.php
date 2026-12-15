@@ -59,9 +59,9 @@
                     <div class="event-page__spots">
                         <p class="event-page__count">
                             <strong class="event-page__number">{{ $count }}</strong>
-                            {{ $event->capacity ? 'of '.$event->capacity.' spots taken' : ($count === 1 ? 'person joined' : 'people joined') }}
+                            {{ $event->showsSpots() ? 'of '.$event->capacity.' spots taken' : ($count === 1 ? 'person joined' : 'people joined') }}
                         </p>
-                        @if ($event->capacity)
+                        @if ($event->showsSpots())
                             <progress class="event-page__bar" max="{{ $event->capacity }}" value="{{ min($count, $event->capacity) }}" aria-hidden="true"></progress>
                         @endif
                     </div>
