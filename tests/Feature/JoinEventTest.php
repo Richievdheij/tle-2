@@ -24,7 +24,8 @@ it('lets a guest join with only a name and email, anonymously if they want', fun
 
     post(route('events.participants.store', $event), ['name' => 'Anna de Vries', 'email' => 'anna@example.com', 'anonymous' => '1'])
         ->assertRedirect(route('events.show', $event))
-        ->assertSessionHas('status', "You're signed up as Anna de Vries (anna@example.com). See you there!");
+        ->assertSessionHas('status', "You're signed up as Anna de Vries (anna@example.com). See you there!")
+        ->assertSessionHas('share_url', route('events.show', $event));
 
     $participant = $event->participants()->sole();
     expect($participant->email)->toBe('anna@example.com')

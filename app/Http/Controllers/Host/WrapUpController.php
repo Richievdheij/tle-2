@@ -45,8 +45,10 @@ class WrapUpController extends Controller
         }
 
         if ($publish) {
-            return to_route('events.impact', $event)
-                ->with('status', $isPublished ? 'Your changes are saved.' : 'Your event is published. This is what everyone sees now.');
+            return to_route('events.impact', $event)->with([
+                'status' => $isPublished ? 'Your changes are saved.' : 'Your event is published. This is what everyone sees now.',
+                'share_url' => route('events.impact', $event),
+            ]);
         }
 
         return to_route('host.events.wrap-up.edit', $event)->with('status', 'Your draft is saved.');

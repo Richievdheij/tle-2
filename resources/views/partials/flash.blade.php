@@ -1,4 +1,4 @@
-{{-- Flash messages from session('status') and session('error'). Breeze's keyed statuses below are shown by their own forms. --}}
+{{-- Flash messages from session('status') and session('error'); session('share_url') adds a button that copies that link. Breeze's keyed statuses below are shown by their own forms. --}}
 @php
     $keyedStatuses = ['profile-updated', 'password-updated', 'verification-link-sent'];
 @endphp
@@ -7,20 +7,13 @@
     <x-alert tone="success" title="Done" role="status">
         {{ session('status') }}
 
-        <script type="text/javascript">
-            function copyPageUrl() {
-                navigator.clipboard.writeText(window.location.href)
-                    .then(() => {
-                        alert('URL copied to clipboard!');
-                    })
-                    .catch(() => {
-                        alert('Unable to copy URL.');
-                    });
-            }
-        </script>
-        <button class="opacity-0" type="button" onclick="copyPageUrl()">
-            SHARE
-        </button>
+        @if (session('share_url'))
+            <x-slot:actions>
+                <x-button variant="link" :data-copy-link="session('share_url')" hidden>
+                    <span data-copy-label>Share</span>
+                </x-button>
+            </x-slot:actions>
+        @endif
     </x-alert>
 @endif
 
