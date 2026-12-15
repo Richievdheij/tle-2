@@ -62,7 +62,8 @@ class ThankYouMail extends Mailable
      */
     private function teaser(): ?array
     {
-        $results = $this->event->results;
+        // Fresh from the database: the event may still hold the results from before they were saved.
+        $results = $this->event->results()->first();
         $words = preg_split('/\s+/', trim((string) ($results?->message ?: $results?->summary))) ?: [];
         $words = array_values(array_filter($words, filled(...)));
 
