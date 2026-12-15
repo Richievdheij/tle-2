@@ -87,6 +87,20 @@
 
                     @if ($hasJoined)
                         <p class="event-page__status"><x-icon name="check" /> You're signed up. See you there!</p>
+                        <script type="text/javascript">
+                            function copyPageUrl() {
+                                navigator.clipboard.writeText(window.location.href)
+                                    .then(() => {
+                                        alert('URL copied to clipboard!');
+                                    })
+                                    .catch(() => {
+                                        alert('Unable to copy URL.');
+                                    });
+                            }
+                        </script>
+                        <button type="button" onclick="copyPageUrl()">
+                            Copy Page URL
+                        </button>
                     @elseif ($event->isOpenForSignUp())
                         <x-button variant="accent" :href="route('events.participants.create', $event)" arrow block>Join event</x-button>
                         <p class="event-page__signup-text">Free to join. Donating is not required.</p>
