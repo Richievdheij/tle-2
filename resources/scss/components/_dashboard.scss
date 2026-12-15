@@ -52,6 +52,8 @@
 
   &__title {
     @include text('heading-3');
+
+    font-weight: var(--font-weight-semibold);
   }
 
   &__empty {
