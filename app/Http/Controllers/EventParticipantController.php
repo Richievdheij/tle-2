@@ -31,9 +31,9 @@ class EventParticipantController extends Controller
             user: $request->user(),
         );
 
-        return to_route('events.show', $event)->with(
-            'status',
-            "You're signed up as {$participant->name} ({$participant->email}). See you there!",
-        );
+        return to_route('events.show', $event)->with([
+            'status' => "You're signed up as {$participant->name} ({$participant->email}). See you there!",
+            'share_url' => route('events.show', $event),
+        ]);
     }
 }
