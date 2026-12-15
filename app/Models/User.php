@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Casts\PersonName;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -77,6 +78,8 @@ class User extends Authenticatable // implements \Illuminate\Contracts\Auth\Must
     protected function casts(): array
     {
         return [
+            'first_name' => PersonName::class,
+            'last_name' => PersonName::class,
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
