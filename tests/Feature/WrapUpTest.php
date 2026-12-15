@@ -107,7 +107,7 @@ it('announces the first publication once, also when two confirmations overlap', 
         }
     });
 
-    app(WrapUpEvent::class)->handle($event, ['summary' => 'We cleared the beach.', 'message' => 'Thank you all!'], [], 0, publish: true);
+    resolve(WrapUpEvent::class)->handle($event, ['summary' => 'We cleared the beach.', 'message' => 'Thank you all!'], [], 0, publish: true);
 
     EventFacade::assertNotDispatched(EventWrappedUp::class);
 });
