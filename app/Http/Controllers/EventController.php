@@ -75,7 +75,7 @@ class EventController extends Controller
             'host_id' => $request->user()?->id,
             'starts_at' => $request->startsAt(),
             'ends_at' => $request->endsAt(),
-            'image_path' => $request->coverImage()->store('event_images', 'public'),
+            'image_path' => $request->coverImage()?->store('event_images', 'public'),
             'status' => 'review',
         ]);
 
