@@ -17,16 +17,19 @@ class WrapUpEvent
     public function handle(Event $event, array $attributes, array $recipients, int $cover, bool $publish): void
     {
         DB::transaction(function () use ($event, $attributes, $recipients, $cover, $publish): void {
-            $result = $event->results()->firstOrNew()->fill($attributes);
+            // Two wrap-ups of the same event wait for each other, so the second one reads what the first one saved.
+            Event::query()->whereKey($event->getKey())->lockForUpdate()->first();
 
-            $isFirstPublication = $publish && $result->published_at === null;
+            $result = $event->results()->lockForUpdate()->firstOrNew()->fill($attributes);
+            $result->save();
+
+            // Publishing is one atomic update, so only one request ever announces the first publication.
+            $isFirstPublication = $publish && $result->publishOnce();
 
             if ($isFirstPublication) {
-                $result->published_at = now();
                 $event->update(['status' => 'ended', 'ends_at' => $event->isOngoing() ? now() : $event->ends_at]);
             }
 
-            $result->save();
             $result->chooseCover($cover);
 
             $event->chooseRecipients($recipients);

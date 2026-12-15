@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Actions\WrapUpEvent;
 use App\Events\EventWrappedUp;
 use App\Models\Donation;
 use App\Models\Event;
 use App\Models\EventParticipant;
+use App\Models\EventResult;
 use App\Models\User;
 use App\Support\Events\EventFigures;
 use Illuminate\Http\UploadedFile;
@@ -89,6 +91,25 @@ it('announces only the first publication, so nobody gets the thank-you twice', f
     actingAs($event->host)->put($url, wrapUpInput());
     actingAs($event->host)->put($url, wrapUpInput(['summary' => 'A small correction.']));
     EventFacade::assertDispatchedTimes(EventWrappedUp::class, 1);
+});
+
+it('announces the first publication once, also when two confirmations overlap', function (): void {
+    EventFacade::fake([EventWrappedUp::class]);
+    $event = overEvent();
+    $event->results()->create(['summary' => 'A draft.']);
+    $isPublishedByOther = false;
+
+    // The other request publishes right after this one has read the results: both saw them unpublished.
+    EventResult::retrieved(function (EventResult $result) use (&$isPublishedByOther): void {
+        if (! $isPublishedByOther) {
+            $isPublishedByOther = true;
+            EventResult::query()->whereKey($result->getKey())->update(['published_at' => now()]);
+        }
+    });
+
+    app(WrapUpEvent::class)->handle($event, ['summary' => 'We cleared the beach.', 'message' => 'Thank you all!'], [], 0, publish: true);
+
+    EventFacade::assertNotDispatched(EventWrappedUp::class);
 });
 
 it('works out the results from sign-ups and paid donations', function (): void {
