@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventImpactController;
 use App\Http\Controllers\EventParticipantController;
@@ -30,6 +31,14 @@ Route::get('/dashboard', DashboardController::class)
     ->name('dashboard');
 
 Route::middleware('auth')->group(function (): void {
+    Route::get('/donate', [DonationController::class, 'create'])->name('donate');
+    Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
+    Route::get('/donations', [DonationController::class, 'index'])->name('donations.index');
+    Route::get('/donations/{year}/statement', [DonationController::class, 'statement'])
+        ->where('year', '[1-9][0-9]{3}')->name('donations.statement');
+    Route::get('/donations/receipts/{receipt}', [DonationController::class, 'receipt'])
+        ->whereNumber('receipt')->name('donations.receipt');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

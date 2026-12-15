@@ -54,7 +54,7 @@ class ProfileController extends Controller
 
         Auth::logout();
 
-        $user->delete();
+        $user->deleteAccount();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

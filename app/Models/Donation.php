@@ -20,6 +20,25 @@ class Donation extends Model
     /** @use HasFactory<DonationFactory> */
     use HasFactory;
 
+    public const array RECORDED = ['paid', 'simulated'];
+
+    public function cents(): int
+    {
+        return (int) str_replace('.', '', (string) $this->amount);
+    }
+
+    public static function euros(int $cents): string
+    {
+        return sprintf('%d.%02d', intdiv($cents, 100), $cents % 100);
+    }
+
+    public static function campaign(int $id): Event
+    {
+        return Event::query()->where('status', 'ended')
+            ->whereHas('results', fn ($query) => $query->whereNotNull('published_at')->where('donations_open', true))
+            ->findOrFail($id);
+    }
+
     /**
      * @return BelongsTo<User, $this>
      */
@@ -42,5 +61,10 @@ class Donation extends Model
     public function subscription(): BelongsTo
     {
         return $this->belongsTo(Subscription::class);
+    }
+
+    protected function casts(): array
+    {
+        return ['amount' => 'decimal:2'];
     }
 }
