@@ -1,8 +1,8 @@
 {{--
     Signed-out shell (login, register, password reset): <x-layouts.guest title="Log in">…</x-layouts.guest>.
-    Props: title (used in <title> and as the card's <h1>).
+    Props: title (used in <title> and as the card's <h1>), wide (a wider card, for a form with fields side by side).
 --}}
-@props(['title' => null])
+@props(['title' => null, 'wide' => false])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -16,14 +16,16 @@
         <div class="guest">
             <x-logo />
 
-            <main class="guest__main card" id="main" tabindex="-1">
+            <main @class(['guest__main', 'guest__main--wide' => $wide, 'card']) id="main" tabindex="-1">
                 @if ($title)
                     <header class="card__header">
                         <h1 class="card__title">{{ $title }}</h1>
                     </header>
                 @endif
 
-                @include('partials.flash')
+                <div class="guest__flash">
+                    @include('partials.flash')
+                </div>
 
                 {{ $slot }}
             </main>

@@ -1,28 +1,35 @@
-<x-layouts.guest title="Register">
-    <form class="form" method="POST" action="{{ route('register') }}">
+<x-layouts.guest title="Register" wide>
+    <form class="form" method="POST" action="{{ route('register') }}" data-field-errors>
         @csrf
 
-        <x-field
-            name="first_name"
-            label="First name"
-            required
-            autofocus
-            autocomplete="name"
-        />
+        <div class="form__row">
+            <x-field
+                name="first_name"
+                label="First name"
+                placeholder="Your first name"
+                required
+                autofocus
+                data-required="Fill in your first name."
+                autocomplete="given-name"
+            />
 
-        <x-field
-            name="last_name"
-            label="Last name"
-            required
-            autofocus
-            autocomplete="name"
-        />
+            <x-field
+                name="last_name"
+                label="Last name"
+                placeholder="Your last name"
+                required
+                data-required="Fill in your last name."
+                autocomplete="family-name"
+            />
+        </div>
 
         <x-field
             name="email"
             type="email"
             label="Email"
+            placeholder="name@example.com"
             required
+            data-required="Fill in your email address."
             autocomplete="username"
         />
 
@@ -30,15 +37,12 @@
             name="password"
             type="password"
             label="Password"
+            placeholder="Choose a password"
+            hint="Use at least 8 characters."
+            reveal
             required
-            autocomplete="new-password"
-        />
-
-        <x-field
-            name="password_confirmation"
-            type="password"
-            label="Confirm Password"
-            required
+            minlength="8"
+            data-required="Choose a password."
             autocomplete="new-password"
         />
 

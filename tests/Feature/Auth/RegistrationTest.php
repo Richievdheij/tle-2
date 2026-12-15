@@ -24,7 +24,6 @@ it('registers a new user, logs them in and announces it', function (): void {
         'last_name' => 'User',
         'email' => 'test@example.com',
         'password' => 'password',
-        'password_confirmation' => 'password',
     ]);
 
     assertAuthenticated();
@@ -42,7 +41,6 @@ it('refuses an email address that already has an account', function (): void {
         'last_name' => 'User',
         'email' => 'taken@example.com',
         'password' => 'password',
-        'password_confirmation' => 'password',
     ]);
 
     assertGuest();
@@ -50,18 +48,17 @@ it('refuses an email address that already has an account', function (): void {
     $response->assertSessionHasErrors(['email' => 'The email has already been taken.']);
 });
 
-it('refuses a password that was not confirmed', function (): void {
+it('refuses a password that is too short', function (): void {
     $response = post('/register', [
         'first_name' => 'Test',
         'last_name' => 'User',
         'email' => 'test@example.com',
-        'password' => 'password',
-        'password_confirmation' => 'something-else',
+        'password' => 'short',
     ]);
 
     assertGuest();
     assertDatabaseCount('users', 0);
-    $response->assertSessionHasErrors(['password' => 'The password field confirmation does not match.']);
+    $response->assertSessionHasErrors(['password' => 'The password field must be at least 8 characters.']);
 });
 
 it('refuses an email address with capitals', function (): void {
@@ -70,7 +67,6 @@ it('refuses an email address with capitals', function (): void {
         'last_name' => 'User',
         'email' => 'Test@Example.com',
         'password' => 'password',
-        'password_confirmation' => 'password',
     ]);
 
     assertGuest();
