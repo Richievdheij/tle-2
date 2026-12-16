@@ -3,6 +3,7 @@
         title="Manage users"
         intro="View accounts and manage their roles."
         :crumbs="[['label' => 'Dashboard', 'href' => route('dashboard')], ['label' => 'Manage users']]"
+        :back="false"
     />
 
     <div class="container tw:pb-16">
@@ -23,7 +24,7 @@
                     <x-table.cell :text="$user->role" />
 
                     <x-table.cell type="action" align="end">
-                        @if ($user->id !== auth()->id() && in_array($user->role, ['support', 'supporter'], true))
+                        @can('updateRole', $user)
                             <form method="POST" action="{{ route('admin.users.update-role', $user) }}">
                                 @method('PATCH')
                                 @csrf
@@ -35,7 +36,7 @@
                                     {{ $user->role === 'support' ? 'Remove support access' : 'Make support' }}
                                 </x-button>
                             </form>
-                        @endif
+                        @endcan
                     </x-table.cell>
                 </x-table.row>
             @endforeach
