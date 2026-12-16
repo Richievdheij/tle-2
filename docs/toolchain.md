@@ -19,8 +19,8 @@ Five rules adopted with it:
 3. Warn-only for two weeks, then hard-fail — and only in CI, never in front of a
    commit. A gate that has never been red for anyone but you has not earned the
    right to block.
-4. The local gate is capped at two minutes and CI at five. Measured today:
-   `composer verify` 5s, `composer ci` 8s.
+4. The local gate is capped at two minutes and CI at five. Measured in
+   December 2026: `composer verify` takes about 20 seconds.
 5. Everyone adds one composer script in their first fortnight, however trivial.
    Someone who has edited a file will read it when it breaks.
 
@@ -38,19 +38,20 @@ verify = commit-messages format:check checks lint analyse rector:check test buil
 ci     = verify test:integration test:browser audit:deps secrets-scan
 ```
 
-| Gate              | Tool                         | What it catches                                     |
-| ----------------- | ---------------------------- | --------------------------------------------------- |
-| `commit-messages` | scripts/check-commit-message | `type(scope): subject`, over the branch's range     |
-| `format-check`    | Pint, Prettier, composer     | Layout, and an invalid or unsorted manifest         |
-| `checks`          | scripts/check-\*.mjs         | The repository invariants — see below               |
-| `lint`            | eslint (flat config)         | JavaScript correctness                              |
-| `analyse`         | Larastan on PHPStan, level 9 | PHP types, and `env()` outside `config/`            |
-| `arch`            | Pest `arch()`                | Naming and layering rules a compiler cannot see     |
-| `test`            | Pest, SQLite in memory       | Behaviour                                           |
-| `build`           | artisan caches + Vite        | That it builds offline, and every Blade file parses |
-| `integration`     | Pest against MySQL           | That it works on the engine production runs         |
-| `audit`           | composer audit, npm audit    | A vulnerable dependency                             |
-| `secrets-scan`    | gitleaks, digest-pinned      | A secret anywhere in history                        |
+| Gate               | Tool                         | What it catches                                     |
+| ------------------ | ---------------------------- | --------------------------------------------------- |
+| `commit-messages`  | scripts/check-commit-message | `type(scope): subject`, over the branch's range     |
+| `format:check`     | Pint, Prettier, composer     | Layout, and an invalid or unsorted manifest         |
+| `checks`           | scripts/check-\*.mjs         | The repository invariants — see below               |
+| `lint`             | eslint (flat config)         | JavaScript correctness                              |
+| `analyse`          | Larastan on PHPStan, level 9 | PHP types, and `env()` outside `config/`            |
+| `rector:check`     | Rector                       | Outdated or needlessly long PHP                     |
+| `arch`             | Pest `arch()`                | Naming and layering rules a compiler cannot see     |
+| `test`             | Pest, SQLite in memory       | Behaviour                                           |
+| `build`            | artisan caches + Vite        | That it builds offline, and every Blade file parses |
+| `test:integration` | Pest against MySQL           | That it works on the engine production runs         |
+| `audit:deps`       | composer audit, npm audit    | A vulnerable dependency                             |
+| `secrets-scan`     | gitleaks, digest-pinned      | A secret anywhere in history                        |
 
 `composer lint` is the JavaScript half and `composer analyse` is the PHP half. PHP has no
 eslint-shaped tool and does not need one: what eslint's type-aware rules catch,
@@ -67,6 +68,7 @@ clean tree.
 | commit grammar self-test  | A grammar that stopped matching reports nothing, forever                                                      |
 | `check-env-contract.mjs`  | A key in one template and not the other; a key nobody reads; a read with no default that no template declares |
 | `check-env-usage.mjs`     | `env()` in a Blade template — null once the config is cached, with no error                                   |
+| `check-line-endings.mjs`  | A file committed with Windows line endings (CRLF)                                                             |
 | `check-migration-hygiene` | A missing `down()`, a duplicate timestamp, a migration filed where it never runs                              |
 | `check-doc-links.mjs`     | Documentation pointing at a file that was renamed                                                             |
 
@@ -122,7 +124,7 @@ deliberately with `composer require --dev laravel/boost:<version>` and read the
 diff.
 
 `php artisan boost:install` appends a guidelines block to BOTH AGENTS.md and
-CLAUDE.md. AGENTS.md is kept under 60 lines by hand, so that block lives in
+CLAUDE.md. AGENTS.md is kept short by hand, so that block lives in
 CLAUDE.md alone; `boost:update` will re-append it to AGENTS.md, and it should be
 removed from there again.
 
@@ -191,9 +193,8 @@ Specific omissions with their reasons:
   rather than skipping when Docker is absent.
 
 - **No automated dependency updates.** Dependabot was configured and then removed
-  deliberately. On a private repository every one of its pull requests spends
-  Actions minutes from a metered quota, and an update nobody reviews is worse than
-  no update at all. This is NOT the same as being unprotected: `composer audit:deps` runs
+  deliberately. Every one of its pull requests asks for a review, and an update
+  nobody reviews is worse than no update at all. This is NOT the same as being unprotected: `composer audit:deps` runs
   `composer audit --locked` and `npm audit --audit-level=high` on every CI run and
   fails on a vulnerable dependency, and Composer itself refuses a known
   vulnerable version during `composer update`. `roave/security-advisories` used to

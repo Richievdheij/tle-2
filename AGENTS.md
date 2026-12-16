@@ -17,7 +17,7 @@ the single list, and CI calls the same scripts one per step.
 | After a pull       | `composer run refresh`                                        |
 | Serve through Herd | `composer herd` (`composer run setup` runs it)                |
 | Find the site URL  | `composer site:status` — the `site` line                      |
-| Check your work    | `composer verify` (about 7 seconds)                           |
+| Check your work    | `composer verify` (about 20 seconds)                          |
 | Fix formatting     | `composer format`                                             |
 | Apply refactorings | `composer rector`                                             |
 | Everything CI runs | `composer ci`                                                 |
