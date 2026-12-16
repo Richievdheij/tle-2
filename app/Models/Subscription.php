@@ -18,6 +18,12 @@ use Illuminate\Support\Carbon;
 #[Fillable(['user_id', 'amount', 'frequency', 'status', 'next_simulation_on'])]
 class Subscription extends Model
 {
+    /** Each plan has its own error bag, so an error shows only at the plan that was changed. */
+    public function errorBag(): string
+    {
+        return 'plan-'.$this->id;
+    }
+
     /** @return HasMany<SubscriptionChange, $this> */
     public function changes(): HasMany
     {

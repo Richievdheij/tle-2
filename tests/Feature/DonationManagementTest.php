@@ -95,13 +95,13 @@ final class DonationManagementTest extends TestCase
             $this->assertSame('paused', $plan->refresh()->status);
             $this->patch($url, ['action' => 'resume'])->assertSessionHas('status');
             $this->assertSame('active', $plan->refresh()->status);
-            $this->patch($url, ['action' => 'cancel'])->assertSessionHasErrors('confirm');
+            $this->patch($url, ['action' => 'cancel'])->assertSessionHasErrorsIn($plan->errorBag(), 'confirm');
             $this->assertDatabaseHas('subscriptions', ['id' => $plan->id, 'status' => 'active']);
             $this->patch($url, ['action' => 'cancel', 'confirm' => '1'])->assertSessionHas('status');
             $this->assertSame('cancelled', $plan->refresh()->status);
             $this->get('/support/donations/'.$owner->id)->assertSeeText($actor->name)->assertSeeText(now()->format('j M Y'))->assertDontSeeText('Cancel monthly donation');
             foreach (['resume', 'cancel', 'amount'] as $action) {
-                $this->patch($url, ['action' => $action, 'confirm' => '1', 'amount' => '50'])->assertSessionHasErrors('action');
+                $this->patch($url, ['action' => $action, 'confirm' => '1', 'amount' => '50'])->assertSessionHasErrorsIn($plan->errorBag(), 'action');
             }
             $this->assertSame(4, $plan->changes()->whereNotNull('created_at')->count());
             $this->assertSame('paid', $gift->refresh()->status);
@@ -117,15 +117,29 @@ final class DonationManagementTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => 'support']));
         $url = '/donations/monthly/'.$plan->id;
         foreach (['0', '-1', '2.756', '1000000', '1e3'] as $amount) {
-            $this->patch($url, ['action' => 'amount', 'amount' => $amount])->assertSessionHasErrors('amount');
+            $this->patch($url, ['action' => 'amount', 'amount' => $amount])->assertSessionHasErrorsIn($plan->errorBag(), 'amount');
         }
         foreach (['resume', 'delete', 'refund'] as $action) {
-            $this->patch($url, ['action' => $action])->assertSessionHasErrors('action');
+            $this->patch($url, ['action' => $action])->assertSessionHasErrorsIn($plan->errorBag(), 'action');
         }
         $plan->update(['frequency' => 'yearly']);
         $this->patch($url, ['action' => 'cancel', 'confirm' => '1'])->assertForbidden();
         $this->assertDatabaseCount('subscription_changes', 0);
         $this->assertSame('active', $plan->refresh()->status);
+    }
+
+    public function test_a_wrong_amount_shows_only_at_the_plan_that_was_changed(): void
+    {
+        $owner = User::factory()->create();
+        $other = $this->monthly($owner);
+        $changed = $this->monthly($owner);
+        $page = $this->actingAs($owner)->from('/donations')->followingRedirects()
+            ->patch('/donations/monthly/'.$changed->id, ['action' => 'amount', 'amount' => '2.756'])
+            ->assertOk()
+            ->assertSeeHtml('id="amount-'.$changed->id.'-error"')
+            ->assertDontSeeHtml('id="amount-'.$other->id.'-error"');
+
+        $this->assertSame(1, substr_count((string) $page->getContent(), 'value="2.756"'));
     }
 
     public function test_monthly_demo_runs_once_when_due_and_respects_pause_and_cancellation(): void

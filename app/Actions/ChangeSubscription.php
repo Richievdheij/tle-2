@@ -20,7 +20,7 @@ final class ChangeSubscription
             $previous = $plan->amount;
 
             if (! in_array($status, ['active', 'paused'], true)) {
-                throw ValidationException::withMessages(['action' => 'This monthly donation has ended.']);
+                throw ValidationException::withMessages(['action' => 'This monthly donation has ended.'])->errorBag($plan->errorBag());
             }
 
             match (true) {
@@ -28,11 +28,11 @@ final class ChangeSubscription
                 $action === 'pause' && $status === 'active' => $plan->status = 'paused',
                 $action === 'resume' && $status === 'paused' => $plan->status = 'active',
                 $action === 'cancel' => $plan->status = 'cancelled',
-                default => throw ValidationException::withMessages(['action' => 'This change is no longer available.']),
+                default => throw ValidationException::withMessages(['action' => 'This change is no longer available.'])->errorBag($plan->errorBag()),
             };
 
             if ($plan->amount === $previous && $plan->status === $status) {
-                throw ValidationException::withMessages(['amount' => 'Choose a different amount.']);
+                throw ValidationException::withMessages(['amount' => 'Choose a different amount.'])->errorBag($plan->errorBag());
             }
 
             if ($action === 'resume' && $plan->next_simulation_on !== null) {

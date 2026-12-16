@@ -1,11 +1,12 @@
 @if ($plans->isNotEmpty())
     <section class="donations__entries" aria-labelledby="monthly-title">
         <h2 class="event-page__title" id="monthly-title">Monthly donations</h2>
-        @if ($errors->any())
-            <x-alert tone="error" title="Unable to update the monthly donation">{{ $errors->first() }}</x-alert>
-        @endif
         @foreach ($plans as $plan)
+            @php($planErrors = $errors->getBag($plan->errorBag()))
             <article class="event-page__card">
+                @if ($planErrors->any())
+                    <x-alert tone="error" title="Unable to update the monthly donation">{{ $planErrors->first() }}</x-alert>
+                @endif
                 <div class="donations__tools">
                     <div>
                         <h3>€{{ $plan->amount }} per month</h3>
@@ -27,7 +28,7 @@
                             @csrf
                             @method('PATCH')
                             <input type="hidden" name="action" value="amount">
-                            <x-field name="amount" :id="'amount-'.$plan->id" label="New amount in euros" inputmode="decimal" placeholder="10.00" required flush />
+                            <x-field name="amount" :id="'amount-'.$plan->id" :bag="$plan->errorBag()" label="New amount in euros" inputmode="decimal" placeholder="10.00" required flush />
                             <x-button type="submit" variant="secondary">Change amount</x-button>
                         </form>
                         <form method="POST" action="{{ route('donations.monthly.update', $plan) }}">
