@@ -3,6 +3,17 @@
 // Form actions and the transient "Saved." message.
 
 .form {
+  // Two fields side by side from tablet, the first 10% narrower; below each other on a phone.
+  &__row {
+    display: grid;
+    align-items: start;
+    column-gap: var(--spacing-md);
+
+    @include from('tablet') {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 10fr);
+    }
+  }
+
   &__actions {
     @include text('body-small');
 

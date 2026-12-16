@@ -26,7 +26,7 @@
             type="password"
             bag="userDeletion"
             label="Password"
-            placeholder="Password"
+            placeholder="Your password"
             required
             autofocus
             autocomplete="current-password"

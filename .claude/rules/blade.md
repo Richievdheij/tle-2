@@ -26,8 +26,8 @@ directives and `{{ }}` expressions as if they were HTML. `composer build` runs
 - **Every route reference is `route('name')`**, never a literal path.
 - **User-facing text is English and written directly**: `<h1>Dashboard</h1>`,
   not `{{ __('Dashboard') }}`. There is no translation layer.
-- **`@csrf` in every POST form.** Its absence is a 419 that reads like a routing
-  bug.
+- **`@csrf` in every POST form.** Over https Laravel also accepts a form without
+  it, so you do not notice locally; the live server runs on http and answers 419.
 
 ## Accessibility, which is not optional here
 

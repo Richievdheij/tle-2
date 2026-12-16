@@ -8,15 +8,15 @@ Seeders populate the database with example data, making it easier to develop and
 
 Run any outstanding migrations:
 
-​`bash
+```bash
 php artisan migrate
-​`
+```
 
 If the seed data includes images stored on the public disk, create the storage link:
 
-​`bash
+```bash
 php artisan storage:link
-​`
+```
 
 You normally need to create this link only once per local installation.
 
@@ -26,9 +26,9 @@ You normally need to create this link only once per local installation.
 
 Run the seeders registered in `DatabaseSeeder`:
 
-​`bash
+```bash
 php artisan db:seed
-​`
+```
 
 They run in the order defined in `DatabaseSeeder`.
 
@@ -36,9 +36,9 @@ They run in the order defined in `DatabaseSeeder`.
 
 For example, to run only the user seeder:
 
-​`bash
+```bash
 php artisan db:seed --class=UserSeeder
-​`
+```
 
 Running the seeders again is safe: accounts are only created when their email is free, and the event seeder skips a database that already has events. To start over with fresh test data:
 
@@ -78,5 +78,5 @@ Log in as `admin@example.com` and follow one event from start to end:
 1. **Host it**: `/host/events/create` (or "Host an event" on the homepage). Fill in the form and request a review.
 2. **Review it**: Dashboard → "Events awaiting review" → **Review** → **Approve event** → confirm in the modal. The event is now on `/events`.
 3. **Join it**: open the event on `/events` → **Join event**. Try it as a guest too, in a private window.
-4. **Wrap it up**: Dashboard → "Your events" → **Wrap up** on the harbour cleanup that is running. Write the summary and the thank-you, choose who gets it, add results and photos, then **Publish**.
+4. **Wrap it up**: Dashboard → "Your events" → **Wrap up** on the harbour cleanup that is running. Write the summary and the thank-you, choose who gets it, add results and photos, then **Publish**. Nobody gets the mail until you choose them; locally it lands in `laravel.log` in `storage/logs/`.
 5. **See the impact**: publishing opens `/events/{id}/impact`; the event page then links to it with "See what we achieved".

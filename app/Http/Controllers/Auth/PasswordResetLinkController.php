@@ -7,6 +7,9 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+
+use function Illuminate\Support\defer;
+
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -24,25 +27,22 @@ class PasswordResetLinkController extends Controller
     /**
      * Handle an incoming password reset link request.
      *
-     * The broker's status is passed through as it is, exactly as Breeze does.
-     * That includes `passwords.user` for an unknown address, so whether an
-     * account exists is as visible here as Laravel itself makes it — no more.
+     * The answer is the same for every address, so the form cannot be used to
+     * find out who has an account. The mail goes out after the response: waiting
+     * for the mail server would give a known address away by its slower answer.
      *
      * @throws ValidationException
      */
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'email' => ['required', 'email'],
+            'email' => ['required', 'string', 'email'],
         ]);
 
-        $status = Password::sendResetLink(
-            $request->only('email')
-        );
+        $credentials = $request->only('email');
 
-        return $status === Password::RESET_LINK_SENT
-            ? back()->with('status', __($status))
-            : back()->withInput($request->only('email'))
-                ->withErrors(['email' => __($status)]);
+        defer(fn () => Password::sendResetLink($credentials));
+
+        return back()->with('status', 'If this address has an account, a reset link is on its way. No email after a few minutes? Check your spam folder.');
     }
 }

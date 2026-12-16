@@ -18,5 +18,14 @@
   &__main {
     inline-size: 100%;
     max-inline-size: var(--auth-max);
+
+    &--wide {
+      max-inline-size: var(--auth-wide-max);
+    }
+  }
+
+  // Only while there is a message: a dismissed one leaves no gap.
+  &__flash:has(.alert) {
+    margin-block-end: var(--spacing-xl);
   }
 }

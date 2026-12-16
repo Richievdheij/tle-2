@@ -3,7 +3,7 @@
 
     <x-icon name="search" size="24" label="Search" />
 
-    Props: name (required): arrow-right|arrow-left|check|close|download|cloud-upload|search|chevron-down|user|users|log-out|calendar|map-pin|menu|spinner|share|clock|edit|trash|plus|more|mail|filter|sort|arrow-up|arrow-down|chart-bars|chart-line|award|heart|facebook|copy, size: 16|24, label.
+    Props: name (required): arrow-right|arrow-left|check|close|download|cloud-upload|search|chevron-down|user|users|log-out|calendar|map-pin|menu|spinner|share|clock|edit|trash|plus|more|mail|filter|sort|arrow-up|arrow-down|chart-bars|chart-line|award|heart|facebook|copy|eye|eye-off, size: 16|24, label.
 --}}
 @props([
     'name',
@@ -123,6 +123,12 @@
         @break
     @case('copy')
         <path d="M5.5 5.5V3.25C5.5 2.84 5.84 2.5 6.25 2.5H12.75C13.16 2.5 13.5 2.84 13.5 3.25V9.75C13.5 10.16 13.16 10.5 12.75 10.5H10.5M3.25 5.5H9.75C10.16 5.5 10.5 5.84 10.5 6.25V12.75C10.5 13.16 10.16 13.5 9.75 13.5H3.25C2.84 13.5 2.5 13.16 2.5 12.75V6.25C2.5 5.84 2.84 5.5 3.25 5.5Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        @break
+    @case('eye')
+        <path d="M1.5 8C2.8 5.2 5.2 3.5 8 3.5C10.8 3.5 13.2 5.2 14.5 8C13.2 10.8 10.8 12.5 8 12.5C5.2 12.5 2.8 10.8 1.5 8ZM10 8C10 9.1 9.1 10 8 10C6.9 10 6 9.1 6 8C6 6.9 6.9 6 8 6C9.1 6 10 6.9 10 8Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        @break
+    @case('eye-off')
+        <path d="M2.5 2.5L13.5 13.5M6.6 6.6C6.2 6.95 6 7.45 6 8C6 9.1 6.9 10 8 10C8.55 10 9.05 9.8 9.4 9.4M6.4 3.7C6.9 3.57 7.45 3.5 8 3.5C10.8 3.5 13.2 5.2 14.5 8C14.1 8.85 13.6 9.6 13 10.2M4.3 4.6C3.1 5.4 2.15 6.6 1.5 8C2.8 10.8 5.2 12.5 8 12.5C9.2 12.5 10.35 12.2 11.35 11.6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
         @break
     @case('facebook')
         <path d="M9.25 14.5V8.75H11.2L11.5 6.5H9.25V5.05C9.25 4.4 9.45 3.95 10.4 3.95H11.6V1.95C11.4 1.92 10.7 1.85 9.9 1.85C8.2 1.85 7 2.9 7 4.8V6.5H5V8.75H7V14.5H9.25Z" fill="currentColor"/>

@@ -10,6 +10,7 @@
             name="email"
             type="email"
             label="Email"
+            placeholder="name@example.com"
             required
             autofocus
             autocomplete="username"
