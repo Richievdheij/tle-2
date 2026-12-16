@@ -19,13 +19,7 @@
             @endif
 
             @unless ($event)
-                <div class="donations__filter">
-                    <label for="frequency">Frequency</label>
-                    <select class="donations__year" name="frequency" id="frequency">
-                        <option value="once">One time</option>
-                        <option value="monthly" @selected(old('frequency') === 'monthly')>Monthly</option>
-                    </select>
-                </div>
+                <x-select name="frequency" label="Frequency" :options="['once' => 'One time', 'monthly' => 'Monthly']" flush />
                 <p class="event-page__hint">Monthly demos start today. You can change, pause or stop them in My donations.</p>
             @endunless
 

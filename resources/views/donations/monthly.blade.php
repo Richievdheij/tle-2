@@ -40,20 +40,20 @@
                         </form>
                     </div>
                     <details class="donations__details">
-                        <summary>Cancel monthly donation</summary>
+                        <summary>Cancel monthly donation <x-icon name="chevron-down" /></summary>
                         <p>You can lower the amount or pause instead. Cancelling stops future donations permanently. Previous receipts stay available.</p>
                         <form method="POST" action="{{ route('donations.monthly.update', $plan) }}">
                             @csrf
                             @method('PATCH')
                             <input type="hidden" name="action" value="cancel">
-                            <x-button type="submit" variant="danger" name="confirm" value="1">Confirm cancellation of plan #{{ $plan->id }}</x-button>
+                            <x-button type="submit" variant="danger" name="confirm" value="1">Confirm cancellation<span class="sr-only"> of plan #{{ $plan->id }}</span></x-button>
                         </form>
                     </details>
                 @endif
 
                 @if ($staff && $plan->changes->isNotEmpty())
                     <details class="donations__details">
-                        <summary>Change history ({{ $plan->changes->count() }})</summary>
+                        <summary>Change history ({{ $plan->changes->count() }}) <x-icon name="chevron-down" /></summary>
                         @foreach ($plan->changes as $change)
                             <div class="donations__row">
                                 <p>{{ $change->actor_name }} · {{ $change->created_at->format('j M Y, H:i') }}</p>

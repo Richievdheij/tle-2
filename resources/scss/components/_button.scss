@@ -96,6 +96,13 @@
     text-underline-offset: 0.15em;
     white-space: normal;
 
+    // Keeps the icon next to the text.
+    &:has(.icon) {
+      display: inline-flex;
+      gap: var(--spacing-xs);
+      white-space: nowrap;
+    }
+
     &:hover {
       color: var(--color-text-primary);
     }

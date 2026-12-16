@@ -14,19 +14,19 @@
         @if ($supporters->isEmpty())
             <p class="event-page__card">No donors found. Try a different name or email address.</p>
         @else
-            <x-table caption="Donor accounts">
+            <x-table stack caption="Donor accounts">
                 <x-slot:head>
                     <x-table.row header>
                         <x-table.column-header>Donor</x-table.column-header>
                         <x-table.column-header>Donation records</x-table.column-header>
-                        <x-table.column-header>Actions</x-table.column-header>
+                        <x-table.column-header><span class="sr-only">Actions</span></x-table.column-header>
                     </x-table.row>
                 </x-slot:head>
                 @foreach ($supporters as $person)
                     <x-table.row>
-                        <x-table.cell type="two-line" :text="$person->name" :subtext="$person->email" />
-                        <x-table.cell type="data" :text="(string) $person->donations_count" />
-                        <x-table.cell type="action">
+                        <x-table.cell type="event" :text="$person->name" :subtext="$person->email" />
+                        <x-table.cell label="Donation records" :text="(string) $person->donations_count" />
+                        <x-table.cell type="action" align="end">
                             <x-button :href="route('support.donations.show', $person)" variant="link" :aria-label="'Manage donations for '.$person->name" arrow>Manage</x-button>
                         </x-table.cell>
                     </x-table.row>

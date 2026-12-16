@@ -14,14 +14,9 @@
         @include('donations.monthly', ['staff' => false])
 
         @if ($years)
-            <div class="donations__tools">
-                <form class="donations__filter" action="{{ route('donations.index') }}" method="GET">
-                    <label for="year">Year</label>
-                    <select class="donations__year" id="year" name="year">
-                        @foreach ($years as $option)
-                            <option value="{{ $option }}" @selected($year === $option)>{{ $option }}</option>
-                        @endforeach
-                    </select>
+            <div class="donations__tools donations__tools--filter">
+                <form class="donations__search" action="{{ route('donations.index') }}" method="GET">
+                    <x-select name="year" label="Year" :options="array_combine($years, $years)" :value="$year" flush />
                     <x-button type="submit" variant="secondary">Show year</x-button>
                 </form>
 
@@ -39,26 +34,26 @@
 
             <section class="donations__entries">
                 <h2 class="event-page__title">Donation history · {{ $year }}</h2>
-                <x-table :caption="'Your donations for '.$year">
+                <x-table stack :caption="'Your donations for '.$year">
                     <x-slot:head>
                         <x-table.row header>
-                            <x-table.column-header>Date</x-table.column-header>
+                            <x-table.column-header width="6rem">Date</x-table.column-header>
                             <x-table.column-header>Donation</x-table.column-header>
                             <x-table.column-header>Amount</x-table.column-header>
                             <x-table.column-header>Status</x-table.column-header>
-                            <x-table.column-header>Receipt</x-table.column-header>
+                            <x-table.column-header><span class="sr-only">Receipt</span></x-table.column-header>
                         </x-table.row>
                     </x-slot:head>
                     @foreach ($gifts as $gift)
                         <x-table.row>
-                            <x-table.cell :text="$gift->created_at->format('j M Y')" />
-                            <x-table.cell type="two-line" :text="$gift->event?->title ?? 'OceanCleanse'" :subtext="'OC-'.$gift->id" />
+                            <x-table.date-cell><x-date-block :date="$gift->created_at" /></x-table.date-cell>
+                            <x-table.cell type="event" :text="$gift->event?->title ?? 'OceanCleanse'" :subtext="'OC-'.$gift->id" />
                             <x-table.cell type="data" :text="'€'.$gift->amount" />
                             <x-table.cell type="tag">
                                 <x-tag :tone="$gift->status === 'paid' ? 'success' : 'info'">{{ ucfirst($gift->status) }}</x-tag>
                             </x-table.cell>
-                            <x-table.cell type="action">
-                                <x-button variant="link" :href="route('donations.receipt', $gift)" :aria-label="'Download receipt OC-'.$gift->id">PDF</x-button>
+                            <x-table.cell type="action" align="end">
+                                <x-button variant="link" icon="download" :href="route('donations.receipt', $gift)" :aria-label="'Download receipt OC-'.$gift->id">Receipt PDF</x-button>
                             </x-table.cell>
                         </x-table.row>
                     @endforeach

@@ -9,7 +9,7 @@
         <section class="event-page__card">
             <h2 class="event-page__title">Donation history</h2>
             @forelse ($gifts as $gift)
-                <div class="donations__row">
+                <div class="donations__row donations__row--center">
                     <div>
                         <strong>{{ $gift->event?->title ?? 'OceanCleanse' }} · €{{ $gift->amount }}</strong>
                         <p class="event-page__hint">OC-{{ $gift->id }} · {{ $gift->created_at->format('j M Y') }} · {{ ucfirst($gift->status) }}</p>
@@ -28,7 +28,7 @@
         <section class="event-page__card">
             <h2 class="event-page__title">Event history</h2>
             @forelse ($events as $entry)
-                <div class="donations__row">
+                <div class="donations__row donations__row--center">
                     <div>
                         <strong>{{ $entry->event->title }}</strong>
                         <p class="event-page__hint">{{ $entry->event->starts_at->format('j M Y') }}</p>
