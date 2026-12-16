@@ -93,11 +93,12 @@ final class DonationTest extends TestCase
             ->assertHeader('Content-Type', 'application/pdf')->getContent();
         $this->assertIsString($pdf);
         $this->assertStringStartsWith('%PDF-', $pdf);
+        $pdf = $this->pdfText($pdf);
         $this->assertStringContainsString("Zo\xEB van \\(Dijk\\)", $pdf);
-        foreach (['10.05', '0.15', '10.20', '1.50', 'Simulated'] as $text) {
+        foreach (['€10.05', '€0.15', '€10.20', '€1.50', 'Simulated'] as $text) {
             $this->assertStringContainsString($text, $pdf);
         }
-        foreach (['700.12', '300.12', '200.15'] as $text) {
+        foreach (['€700.12', '€300.12', '€200.15'] as $text) {
             $this->assertStringNotContainsString($text, $pdf);
         }
         $this->get('/donations/receipts/'.$pending->id)->assertNotFound();
@@ -114,7 +115,7 @@ final class DonationTest extends TestCase
         $this->actingAs($user)->get('/donations?year=2025&page=2')->assertOk()->assertSeeText('549.45');
         $pdf = $this->get('/donations/2025/statement')->assertOk()->getContent();
         $this->assertIsString($pdf);
-        $this->assertSame(55, substr_count($pdf, '(9.99)'));
-        $this->assertGreaterThan(1, substr_count($pdf, '/Type /Page '));
+        $this->assertSame(55, substr_count($this->pdfText($pdf), '€9.99'));
+        $this->assertGreaterThan(1, preg_match_all('/\/Type \/Page\b/', $pdf));
     }
 }

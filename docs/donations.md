@@ -7,7 +7,7 @@ This branch covers signed-in one-time and monthly demo donations, personal state
 3. Choose a year and select **Show year**. Download a PDF for the entire year or use the PDF link for one record. Only account-linked, dated paid and simulated entries appear. The year follows the application calendar in Europe/Amsterdam using the creation date. Pending and cancelled records are excluded.
 4. An event with published results and an open donation link can also start the flow. Closing the link prevents further event donations, including from a form that was already open.
 
-Simulated gifts are never marked paid. They do not contribute to public funds raised or donor thank-you emails. Demo records are removed when the account is deleted. Statements show separate totals and are personal records, not tax certificates. The fixed-layout PDF uses standard fonts and falls back to ASCII transliteration for names outside Windows-1252. Guest payments, recurring billing and company invoices are outside this flow.
+Simulated gifts are never marked paid. They do not contribute to public funds raised or donor thank-you emails. Demo records are removed when the account is deleted. Statements show separate totals and are personal records, not tax certificates. The PDF looks like the impact report: both use `<x-layouts.report>` and `App\Support\PdfDocument`. A name in a script that our font does not have, such as Greek, is written in Latin letters. Guest payments, recurring billing and company invoices are outside this flow.
 
 ## Monthly demo donations
 

@@ -106,7 +106,8 @@ final class DonationManagementTest extends TestCase
             $this->assertSame(4, $plan->changes()->whereNotNull('created_at')->count());
             $this->assertSame('paid', $gift->refresh()->status);
             $this->assertSame('15.00', $gift->amount);
-            $this->actingAs($owner)->get('/donations/'.now()->year.'/statement')->assertOk()->assertSee('15.00');
+            $statement = $this->actingAs($owner)->get('/donations/'.now()->year.'/statement')->assertOk()->getContent();
+            $this->assertStringContainsString('€15.00', $this->pdfText((string) $statement));
         }
     }
 

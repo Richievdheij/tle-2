@@ -216,7 +216,7 @@ Larastan (level 9).
 | `app/Models/`                   | Event, deelnemers, resultaten, foto's, tags, donaties, users   |
 | `app/Support/Events/`           | Impact-cijfers, deelbericht, PDF-rapport, QR-code en agenda    |
 | `resources/views/`              | Blade: layouts, partials en anonieme components                |
-| `resources/views/reports/`      | De opmaak van het PDF-rapport, met eigen CSS voor dompdf       |
+| `resources/views/reports/`      | De inhoud van de PDF's: het impactrapport en de donaties       |
 | `resources/scss/`               | Het design system: tokens, base, layout, components, utilities |
 | `resources/css/`                | Gewone CSS, voor wie liever geen SCSS schrijft                 |
 | `database/`                     | Migrations, factories en seeders                               |
