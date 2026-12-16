@@ -44,7 +44,7 @@ ci     = verify test:integration test:browser audit:deps secrets-scan
 | `format-check`    | Pint, Prettier, composer     | Layout, and an invalid or unsorted manifest         |
 | `checks`          | scripts/check-\*.mjs         | The repository invariants — see below               |
 | `lint`            | eslint (flat config)         | JavaScript correctness                              |
-| `analyse`         | Larastan on PHPStan, level 6 | PHP types, and `env()` outside `config/`            |
+| `analyse`         | Larastan on PHPStan, level 9 | PHP types, and `env()` outside `config/`            |
 | `arch`            | Pest `arch()`                | Naming and layering rules a compiler cannot see     |
 | `test`            | Pest, SQLite in memory       | Behaviour                                           |
 | `build`           | artisan caches + Vite        | That it builds offline, and every Blade file parses |
@@ -170,7 +170,7 @@ exist.
 
 Release tagging and deployment · container image publishing, scanning, SBOM and
 provenance · an encrypted secret store · the dependency upgrade drill ·
-build-output byte reproducibility · end-to-end browser tests · path-gated CI · a
+build-output byte reproducibility · path-gated CI · a
 licence gate · task-graph caching · automated dependency updates · generated API
 documentation · queue and scheduler supervision.
 

@@ -13,9 +13,9 @@
             :back="route('support.events.index')"
         >
             <x-slot:tags>
-                <x-tag :tone="$status['tone']">{{ $status['label'] }}</x-tag>
+                <x-event-status :event="$event" />
                 @foreach ($event->tags as $tag)
-                    <x-tag tone="accent">{{ $tag->name }}</x-tag>
+                    <x-tag tone="category">{{ $tag->name }}</x-tag>
                 @endforeach
             </x-slot:tags>
         </x-event-header>

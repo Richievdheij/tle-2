@@ -37,6 +37,8 @@ class Event extends Model
     /** @use HasFactory<EventFactory> */
     use HasFactory;
 
+    private const int SPOTS_SHOWN_FROM_PERCENT = 40;
+
     /**
      * @return BelongsTo<User, $this>
      */
@@ -134,31 +136,69 @@ class Event extends Model
     }
 
     /**
+     * How many more people can join; null when there is no limit.
+     */
+    public function spotsLeft(): ?int
+    {
+        return $this->capacity === null ? null : max(0, $this->capacity - $this->participantCount());
+    }
+
+    /**
+     * Whether visitors see how full the event is. A mostly empty event puts people off, so only from 40%.
+     */
+    public function showsSpots(): bool
+    {
+        return $this->capacity !== null && $this->participantCount() * 100 >= $this->capacity * self::SPOTS_SHOWN_FROM_PERCENT;
+    }
+
+    /**
+     * How long the event takes, such as "1 hr 30 min"; null without an end time.
+     */
+    public function duration(): ?string
+    {
+        if (! $this->ends_at?->gt($this->starts_at)) {
+            return null;
+        }
+
+        $minutes = (int) $this->starts_at->diffInMinutes($this->ends_at);
+
+        return implode(' ', array_filter([
+            $minutes >= 60 ? intdiv($minutes, 60).' hr' : null,
+            $minutes % 60 > 0 ? ($minutes % 60).' min' : null,
+        ]));
+    }
+
+    public function isComingUp(): bool
+    {
+        return $this->status === 'published' && $this->starts_at->isFuture();
+    }
+
+    /**
      * Sign-up is open while the event is published, has not started and still has room.
      */
     public function isOpenForSignUp(): bool
     {
-        return $this->status === 'published' && $this->starts_at->isFuture() && ! $this->isFull();
+        return $this->isComingUp() && ! $this->isFull();
     }
 
     /**
-     * The status as people read it, with the tone of its tag.
+     * The status as people read it, with the tone and icon of its tag. Only the host can wrap up an ended event.
      *
-     * @return array{label: string, tone: string}
+     * @return array{label: string, tone: string, icon: string|null}
      */
-    public function statusTag(): array
+    public function statusTag(bool $isHost = false): array
     {
-        [$label, $tone] = match (true) {
-            $this->status === 'review' => ['In review', 'warning'],
-            $this->status === 'rejected' => ['Rejected', 'error'],
-            $this->status === 'ended' => ['Completed', 'success'],
-            $this->isOngoing() => ['Going on now', 'info'],
-            $this->status === 'published' && $this->starts_at->isPast() => ['Ready to wrap up', 'info'],
-            $this->status === 'published' => ['Coming up', 'success'],
-            default => [ucfirst($this->status), 'neutral'],
+        [$label, $tone, $icon] = match (true) {
+            $this->status === 'review' => ['In review', 'warning', 'spinner'],
+            $this->status === 'rejected' => ['Rejected', 'error', 'close'],
+            $this->status === 'ended' => ['Completed', 'success', 'check'],
+            $this->isOngoing() => ['Going on now', 'accent', 'clock'],
+            $this->status === 'published' && $this->starts_at->isPast() => $isHost ? ['Ready to wrap up', 'strong', 'edit'] : ['Ended', 'strong', null],
+            $this->status === 'published' => ['Coming up', 'info', 'calendar'],
+            default => [ucfirst($this->status), 'neutral', null],
         };
 
-        return ['label' => $label, 'tone' => $tone];
+        return ['label' => $label, 'tone' => $tone, 'icon' => $icon];
     }
 
     public function hasStarted(): bool

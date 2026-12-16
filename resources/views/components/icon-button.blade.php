@@ -4,7 +4,7 @@
     <x-icon-button icon="edit" label="Edit" />
     <x-icon-button icon="trash" variant="danger" label="Delete" command="show-modal" commandfor="delete-event" />
 
-    Props: icon (required), label (required), variant: ghost|secondary|danger, disabled, href, type: button|submit|reset, tooltip (default true).
+    Props: icon (required), label (required), variant: ghost|primary|secondary|danger, disabled, href, type: button|submit|reset, tooltip (default true).
 --}}
 @props([
     'icon',

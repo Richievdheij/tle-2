@@ -13,6 +13,7 @@
   "require": {
     "php": "^8.4",
     "ext-gd": "*",
+    "bacon/bacon-qr-code": "^3.1",
     "laravel/framework": "^13.27",
     "laravel/tinker": "^3.0"
   },

@@ -80,7 +80,7 @@
     display: grid;
     isolation: isolate;
     overflow: hidden;
-    border-radius: var(--radius-sm);
+    @include squircle(var(--radius-sm));
     background-color: var(--color-bg-inverse);
     color: var(--color-text-inverse);
 

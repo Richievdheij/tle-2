@@ -17,6 +17,7 @@
         type="password"
         bag="updatePassword"
         label="Current Password"
+        placeholder="Your current password"
         required
         autocomplete="current-password"
     />
@@ -27,6 +28,7 @@
         type="password"
         bag="updatePassword"
         label="New Password"
+        placeholder="Choose a new password"
         required
         autocomplete="new-password"
     />
@@ -37,6 +39,7 @@
         type="password"
         bag="updatePassword"
         label="Confirm Password"
+        placeholder="Repeat your new password"
         required
         autocomplete="new-password"
     />

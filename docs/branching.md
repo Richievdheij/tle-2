@@ -96,7 +96,6 @@ Sometimes two people genuinely need the same branch. Then:
 ## The one deliberate exception
 
 In the last 72 hours before a deadline, working-but-red beats blocked-and-clean.
-`git push --no-verify` skips the local gate, and CI still runs on the release
-into `main`. This is agreed out
+Nothing blocks a push, and CI still runs on the release into `main`. This is agreed out
 loud, in advance, so that nobody has to ask permission at the worst moment. See
 [toolchain.md](toolchain.md).

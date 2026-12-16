@@ -5,9 +5,11 @@ declare(strict_types=1);
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\DonationManagementController;
+use App\Http\Controllers\EventCalendarController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventImpactController;
 use App\Http\Controllers\EventParticipantController;
+use App\Http\Controllers\EventShareController;
 use App\Http\Controllers\Host\EventPhotoController;
 use App\Http\Controllers\Host\RecipientController;
 use App\Http\Controllers\Host\WrapUpController;
@@ -85,6 +87,9 @@ Route::middleware('auth')->group(function (): void {
 
 Route::get('/events/{event}/impact', [EventImpactController::class, 'show'])->name('events.impact');
 Route::get('/events/{event}/impact/report', [EventImpactController::class, 'report'])->name('events.impact.report');
+Route::get('/events/{event}/impact/qr', [EventShareController::class, 'qr'])->name('events.impact.qr');
+Route::get('/events/{event}/share-image', [EventShareController::class, 'image'])->name('events.share-image');
+Route::get('/events/{event}/calendar.ics', EventCalendarController::class)->name('events.calendar');
 Route::redirect('/events/create', '/host/events/create');
 Route::resource('/events', EventController::class)->only(['index', 'show']);
 

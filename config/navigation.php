@@ -13,7 +13,6 @@ return [
 
     // The navbar links.
     'main' => [
-        ['label' => 'Projects', 'route' => 'projects.index', 'active' => 'projects.*'],
         ['label' => 'Events', 'route' => 'events.index', 'active' => 'events.*'],
         ['label' => 'Donate', 'route' => 'donate', 'active' => 'donate*'],
     ],
@@ -30,7 +29,6 @@ return [
     // The footer's link columns, keyed by heading.
     'footer' => [
         'Discover' => [
-            ['label' => 'Projects', 'route' => 'projects.index'],
             ['label' => 'Events', 'route' => 'events.index'],
             ['label' => 'Donate', 'route' => 'donate'],
         ],

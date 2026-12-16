@@ -22,7 +22,7 @@
                         <x-button variant="secondary" :href="route('host.events.create')">Host an event</x-button>
                     </div>
                 @else
-                    <x-table caption="Events you host, the latest first">
+                    <x-table stack caption="Events you host, the latest first">
                         <x-slot:head>
                             <x-table.row header>
                                 <x-table.column-header width="6rem">Date</x-table.column-header>
@@ -33,12 +33,11 @@
                             </x-table.row>
                         </x-slot:head>
                         @foreach ($hostedEvents as $event)
-                            @php($status = $event->statusTag())
                             <x-table.row>
                                 <x-table.date-cell><x-date-block :date="$event->starts_at" /></x-table.date-cell>
                                 <x-table.cell type="event" :text="$event->title" :subtext="$event->location" />
-                                <x-table.cell type="tag"><x-tag :tone="$status['tone']">{{ $status['label'] }}</x-tag></x-table.cell>
-                                <x-table.cell :text="$event->capacity ? $event->participantCount().' of '.$event->capacity : (string) $event->participantCount()" />
+                                <x-table.cell type="tag"><x-event-status :event="$event" host /></x-table.cell>
+                                <x-table.cell label="Participants" :text="$event->capacity ? $event->participantCount().' of '.$event->capacity : (string) $event->participantCount()" />
                                 <x-table.cell type="action" align="end">
                                     <div class="dashboard__actions">
                                         @can('wrapUp', $event)
@@ -62,7 +61,7 @@
                         <x-button variant="secondary" :href="route('events.index')">Find an event</x-button>
                     </div>
                 @else
-                    <x-table caption="Events you joined, the latest first">
+                    <x-table stack caption="Events you joined, the latest first">
                         <x-slot:head>
                             <x-table.row header>
                                 <x-table.column-header width="6rem">Date</x-table.column-header>
@@ -73,12 +72,11 @@
                             </x-table.row>
                         </x-slot:head>
                         @foreach ($joinedEvents as $event)
-                            @php($status = $event->statusTag())
                             <x-table.row>
                                 <x-table.date-cell><x-date-block :date="$event->starts_at" /></x-table.date-cell>
                                 <x-table.cell type="event" :text="$event->title" :subtext="$event->location" />
                                 <x-table.cell><x-organizer :name="$event->host->name" /></x-table.cell>
-                                <x-table.cell type="tag"><x-tag :tone="$status['tone']">{{ $status['label'] }}</x-tag></x-table.cell>
+                                <x-table.cell type="tag"><x-event-status :event="$event" /></x-table.cell>
                                 <x-table.cell type="action" align="end">
                                     <x-button variant="secondary" :href="$event->status === 'ended' ? route('events.impact', $event) : route('events.show', $event)" :aria-label="'View '.$event->title">{{ $event->status === 'ended' ? 'See the impact' : 'View' }}</x-button>
                                 </x-table.cell>

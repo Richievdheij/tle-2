@@ -8,10 +8,18 @@
   display: flex;
   align-items: flex-start;
   overflow: hidden;
-  border-inline-start: var(--spacing-2xs) solid var(--alert-bar);
-  border-radius: var(--radius-sm);
+  @include squircle(var(--radius-sm));
   background-color: var(--alert-bg);
   color: var(--color-text-primary);
+
+  // Not a border: that would bend along the rounded corners.
+  &::before {
+    content: '';
+    flex: none;
+    align-self: stretch;
+    inline-size: var(--spacing-2xs);
+    background-color: var(--alert-bar);
+  }
 
   &__body {
     display: flex;
@@ -45,7 +53,7 @@
     place-items: center;
     inline-size: var(--spacing-2xl);
     block-size: var(--spacing-2xl);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-2xs);
     color: var(--color-text-secondary);
 
     &:hover {

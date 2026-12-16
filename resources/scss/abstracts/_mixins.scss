@@ -25,6 +25,16 @@
   }
 }
 
+/// Soft corners: a squircle where the browser supports it, a normal radius elsewhere.
+@mixin squircle($radius) {
+  border-radius: $radius;
+
+  @supports (corner-shape: squircle) {
+    border-radius: calc(#{$radius} * var(--squircle-scale));
+    corner-shape: squircle;
+  }
+}
+
 /// Shared hover transition, always easing out.
 @mixin transition($properties, $duration: var(--duration-fast)) {
   transition-property: $properties;

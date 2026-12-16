@@ -5,7 +5,15 @@
     $ocean = asset('images/home/hero-ocean.webp');
 @endphp
 
-<x-layouts.app :title="'Impact of '.$event->title" flush>
+<x-layouts.app
+    :title="'Impact of '.$event->title"
+    :preview="[
+        'title' => ($result ? 'Look what we did together at ' : 'Impact of ').$event->title,
+        'text' => $result->summary ?? 'After the event you see here what everyone did together.',
+        'image' => route('events.share-image', $event),
+    ]"
+    flush
+>
     <div @class(['impact', 'impact--waiting' => ! $result])>
         <section class="impact__hero" aria-labelledby="impact-title">
             <div class="container impact__topbar">
@@ -30,13 +38,7 @@
             <div class="container impact__hero-inner">
                 <div class="impact__intro">
                     <div class="impact__meta">
-                        @if ($result)
-                            <x-tag tone="success" icon="check">Completed</x-tag>
-                        @elseif ($event->hasStarted())
-                            <x-tag>Ended</x-tag>
-                        @else
-                            <x-tag tone="info">Coming up</x-tag>
-                        @endif
+                        <x-event-status :event="$event" />
                         <x-meta-item icon="calendar">{{ $event->starts_at->format('D j M Y') }}</x-meta-item>
                         <x-meta-item icon="map-pin">{{ $event->location }}</x-meta-item>
                     </div>
@@ -103,7 +105,7 @@
 
                         <div class="impact__actions">
                             <x-button icon="download" :href="route('events.impact.report', $event)" target="_blank">Download report<span class="sr-only"> (PDF, opens in a new tab)</span></x-button>
-                            <x-button variant="secondary" icon="share" disabled>Share the result</x-button>
+                            <x-button variant="secondary" icon="share" command="show-modal" commandfor="share-result">Share the result</x-button>
                         </div>
                     @elseif (! $event->hasStarted())
                         <div class="impact__actions">
@@ -286,25 +288,17 @@
                         </article>
                     @endif
 
-                    {{-- Sharing comes with US-14, so the link and buttons are disabled for now. --}}
                     <article class="impact__card">
                         <h3 class="impact__subtitle">Bring a friend next time</h3>
-                        <p class="impact__small">Send this event to someone who would like to join the next one.</p>
-                        <div class="impact__copy">
-                            <label class="sr-only" for="friend-link">Link to share</label>
-                            <input class="impact__copy-input" id="friend-link" type="text" value="{{ $nextEvent ? route('events.show', $nextEvent) : route('events.index') }}" readonly disabled>
-                            <button class="impact__copy-button" type="button" disabled>
-                                <x-icon name="copy" />
-                                Copy
-                            </button>
-                        </div>
+                        <p class="impact__small">{{ $nextEvent ? 'Send this event to someone who would like to join the next one.' : 'Send our events to someone who would like to join the next one.' }}</p>
+                        <x-copy-field class="impact__copy" id="friend-link" label="Link to share" :value="$invitation->url" />
                         <div class="impact__share">
                             <span class="impact__small">Or send it via</span>
-                            <div class="impact__share-links">
-                                <x-icon-button icon="facebook" label="Share on Facebook" variant="secondary" disabled />
-                                <x-icon-button icon="mail" label="Send by email" variant="secondary" disabled />
-                                <x-icon-button icon="share" label="More ways to share" variant="secondary" disabled />
-                            </div>
+                            <x-share-links :share="$invitation" :only="['WhatsApp', 'Facebook', 'Email']">
+                                <li>
+                                    <x-icon-button icon="share" label="Share the result" variant="primary" command="show-modal" commandfor="share-result" />
+                                </li>
+                            </x-share-links>
                         </div>
                     </article>
                 </div>
@@ -373,7 +367,7 @@
                     <p class="photo-viewer__meta"><span data-photo-viewer-counter>{{ $photos->count() === 1 ? '1 photo' : $photos->count().' photos' }}</span> | Shared by {{ $host->name }}</p>
                 </div>
                 <div class="photo-viewer__tools">
-                    <x-button variant="inverse" icon="share" disabled>Share</x-button>
+                    <x-button variant="inverse" icon="share" command="show-modal" commandfor="share-result">Share</x-button>
                     <button class="photo-viewer__round photo-viewer__round--close" type="button" command="close" commandfor="photos">
                         <x-icon name="close" size="24" label="Close" />
                     </button>
@@ -412,5 +406,9 @@
                 </ul>
             @endif
         </dialog>
+    @endif
+
+    @if ($share)
+        <x-share-dialog name="share-result" title="Share the result" :share="$share" :image="$photos->first()->url ?? $event->image_url ?? $ocean" :qr="route('events.impact.qr', $event)" />
     @endif
 </x-layouts.app>

@@ -12,7 +12,7 @@
   flex-direction: column;
   block-size: 100%;
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  @include squircle(var(--radius-sm));
   background-color: var(--color-bg-surface);
   box-shadow: var(--shadow-ring);
 

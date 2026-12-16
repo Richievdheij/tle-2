@@ -38,7 +38,7 @@ A controller action longer than a few lines is doing someone else's job.
   classes in `App\Models` extending Eloquent. `composer arch` checks all of it.
 - **No `dd`, `dump`, `var_dump`, `print_r`, `ray` or `exit`** anywhere.
 
-## Level 6
+## Level 9
 
 PHPStan wants iterable value types: annotate `array` as `array<string, mixed>` or
 `list<string>`. Add the annotation; do not widen a signature or add a baseline to
