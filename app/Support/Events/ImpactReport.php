@@ -7,11 +7,9 @@ namespace App\Support\Events;
 use App\Enums\ResultType;
 use App\Models\Event;
 use App\Models\EventResultImage;
-use Dompdf\Dompdf;
-use Dompdf\Options;
+use App\Support\PdfDocument;
 use GdImage;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -58,25 +56,20 @@ final readonly class ImpactReport
     /** Twice as many pixels as points on paper, so photos print sharp. */
     private const int DENSITY = 2;
 
-    /** Figtree is 1.2 times as high as its size; this makes a line exactly as high as the CSS says. */
-    private const float FONT_HEIGHT_RATIO = 1 / 1.2;
-
     /**
      * One page for a small event, else two, and three only when it is really full.
      */
     public static function pdf(Event $event): string
     {
         foreach (self::LAYOUTS as $layout) {
-            $pdf = self::render($event, $layout);
+            $pdf = PdfDocument::render(self::html($event, $layout));
 
             if ($pdf->getCanvas()->get_page_count() <= $layout['pages']) {
                 break;
             }
         }
 
-        self::numberPages($pdf);
-
-        return (string) $pdf->output();
+        return PdfDocument::output($pdf);
     }
 
     /**
@@ -120,31 +113,6 @@ final readonly class ImpactReport
             'nextEvent' => $event->nextEvent(),
             'qr' => self::dataUri(QrCode::png(route('events.impact', $event), 400, 0), 'image/png'),
         ])->render();
-    }
-
-    /**
-     * @param  Layout  $layout
-     */
-    private static function render(Event $event, array $layout): Dompdf
-    {
-        $fonts = storage_path('framework/cache/dompdf');
-        File::ensureDirectoryExists($fonts);
-
-        $pdf = new Dompdf(new Options([
-            'chroot' => [resource_path()],
-            'fontDir' => $fonts,
-            'fontCache' => $fonts,
-            'tempDir' => $fonts,
-            'isRemoteEnabled' => false,
-            'defaultPaperSize' => 'a4',
-            'dpi' => 96,
-            'fontHeightRatio' => self::FONT_HEIGHT_RATIO,
-        ]));
-
-        $pdf->loadHtml(self::html($event, $layout), 'UTF-8');
-        $pdf->render();
-
-        return $pdf;
     }
 
     /**
@@ -258,27 +226,5 @@ final readonly class ImpactReport
     private static function dataUri(string $contents, string $type): string
     {
         return "data:{$type};base64,".base64_encode($contents);
-    }
-
-    /**
-     * "Page 1 of 2" in the footer. Only known once every page is there, so not in the template.
-     */
-    private static function numberPages(Dompdf $pdf): void
-    {
-        $canvas = $pdf->getCanvas();
-        $metrics = $pdf->getFontMetrics();
-        $font = $metrics->getFont('Figtree');
-
-        if ($font === null) {
-            return;
-        }
-
-        $canvas->page_script(function (int $page, int $pages) use ($canvas, $metrics, $font): void {
-            $text = "Page {$page} of {$pages}";
-            $size = 9.75;
-            $right = 738 * 0.75;
-
-            $canvas->text($right - $metrics->getTextWidth($text, $font, $size), 1067.5 * 0.75, $text, $font, $size, [80 / 255, 103 / 255, 117 / 255]);
-        });
     }
 }

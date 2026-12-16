@@ -1,0 +1,78 @@
+@use '../abstracts' as *;
+
+// A .field with a <select>: same height, border and text. The open menu looks like .dropdown-menu.
+
+.select {
+  --select-min-width: 8rem;
+  --select-icon-size: 1rem;
+
+  min-inline-size: var(--select-min-width);
+
+  &__control {
+    appearance: none;
+    padding-inline-end: calc(var(--spacing-md) + var(--select-icon-size) + var(--spacing-sm));
+    cursor: pointer;
+  }
+
+  &__chevron {
+    @include transition(transform, var(--duration-base));
+
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--spacing-md);
+    margin-block: auto;
+    color: var(--color-text-primary);
+    pointer-events: none;
+  }
+
+  &__control:open + &__chevron {
+    transform: rotate(180deg);
+  }
+
+  // Firefox keeps its own menu.
+  @supports (appearance: base-select) {
+    &__control,
+    &__control::picker(select) {
+      appearance: base-select;
+    }
+
+    &__control::picker-icon {
+      display: none;
+    }
+
+    &__control::picker(select) {
+      margin-block: var(--spacing-2xs);
+      padding: var(--spacing-xs);
+      border: 0;
+      @include squircle(var(--radius-sm));
+      background-color: var(--color-bg-surface);
+      box-shadow: var(--shadow-menu);
+    }
+
+    &__control option {
+      @include text('body');
+      @include transition(background-color);
+
+      gap: var(--spacing-sm);
+      min-block-size: var(--spacing-3xl);
+      padding: var(--spacing-xs) var(--spacing-sm);
+      @include squircle(var(--radius-xs));
+      color: var(--color-text-primary);
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--color-bg-subtle);
+      }
+
+      &:checked {
+        font-weight: var(--font-weight-semibold);
+      }
+
+      &::checkmark {
+        order: 1;
+        margin-inline-start: auto;
+      }
+    }
+  }
+}

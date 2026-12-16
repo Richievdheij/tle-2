@@ -3,7 +3,7 @@
 
     <x-breadcrumb :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => $event->title]]" />
 
-    Props: crumbs (list of ['label', 'href']; last needs no href), back: true (previous URL)|string (URL)|false (hidden), label (nav name, default "Breadcrumb").
+    Props: crumbs (list of ['label', 'href']; last needs no href), back: true (previous URL)|string (URL)|false (hidden: for a page from the header or account menu), label (nav name, default "Breadcrumb").
 --}}
 @props([
     'crumbs' => [],

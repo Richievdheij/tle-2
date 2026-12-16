@@ -24,7 +24,7 @@
 
         <x-slot:actions>
             <x-button variant="accent" :href="url('events')" arrow>Find an event</x-button>
-            <x-button variant="inverse" :href="url('donate')">Donate</x-button>
+            <x-button variant="inverse" :href="route('donate')">Donate</x-button>
         </x-slot:actions>
     </x-hero>
 
@@ -97,7 +97,7 @@
                     <div class="help-routes__body">
                         <p class="help-routes__text">Can't make it to an event? A donation helps the next one
                             happen.</p>
-                        <x-arrow-link :href="url('donate')" inverse stretched>Donate</x-arrow-link>
+                        <x-arrow-link :href="route('donate')" inverse stretched>Donate</x-arrow-link>
                     </div>
                 </div>
             </li>

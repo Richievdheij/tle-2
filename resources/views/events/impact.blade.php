@@ -283,8 +283,8 @@
                         <article class="impact__card impact__card--donate">
                             <h3 class="impact__subtitle">Donate to OceanCleanse</h3>
                             <p>Couldn't make it, or want to do a bit more? You can still donate through this event.</p>
-                            <p class="impact__note"><x-icon name="heart" /> {{ $host->first_name }} keeps the donation link open. Every euro goes to cleanups like this one.</p>
-                            <x-button class="impact__card-button" variant="accent" :href="Route::has('donate') ? route('donate') : null" :disabled="! Route::has('donate')">Donate</x-button>
+                            <p class="impact__note"><x-icon name="heart" /> {{ $host->first_name }} keeps the donation link open. This demo saves your donation without charging you.</p>
+                            <x-button class="impact__card-button" variant="accent" :href="route('donate', ['event' => $event->id])">Donate</x-button>
                         </article>
                     @endif
 

@@ -248,6 +248,11 @@
     --table-stack-actions: 14rem;
 
     container-type: inline-size;
+
+    // Without a date there is nothing to keep room for on the left.
+    &:not(:has(.table__date-cell)) {
+      --table-stack-date: calc(-1 * var(--spacing-sm));
+    }
   }
 
   @container (width < 50rem) {

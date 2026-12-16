@@ -1,14 +1,10 @@
 # Datamodel
 
-Dit document heeft twee diagrammen, allebei in Mermaid, die GitHub direct
-tekent:
+Het diagram hieronder toont de tables die de migrations aanmaken. Het is in
+Mermaid, dat GitHub direct tekent, en wordt gegenereerd: pas het nooit met de
+hand aan. Daaronder staat wat je er niet uit kunt aflezen.
 
-1. **Huidige database**: de tables die de migrations nu aanmaken. Dit diagram
-   wordt gegenereerd, dus pas je het nooit met de hand aan.
-2. **Gepland model**: events, registrations en donations. Dit diagram is met de
-   hand geschreven en is de basis voor de volgende migrations.
-
-## Zo lees je de diagrammen
+## Zo lees je het diagram
 
 - `PK` is de primary key, `FK` een foreign key en `UK` een unique index op één
   column. Een column met `nullable` mag leeg (null) zijn.
@@ -23,8 +19,8 @@ tekent:
 
 ## Huidige database
 
-Op dit moment bevat de database de authenticatie en users, plus de tables die
-Laravel zelf gebruikt: `sessions` voor ingelogde sessies,
+De database bevat users, events en donaties, plus de tables die Laravel zelf
+gebruikt: `sessions` voor ingelogde sessies,
 `password_reset_tokens` voor wachtwoordherstel, en `cache`, `jobs` en
 `failed_jobs` voor de cache en de queue.
 
@@ -158,6 +154,19 @@ erDiagram
         text payload
         int last_activity
     }
+    "subscription_changes" {
+        int id PK
+        int subscription_id FK
+        int actor_id FK "nullable"
+        string actor_name
+        string action
+        decimal old_amount
+        decimal new_amount
+        string old_status
+        string new_status
+        datetime created_at "nullable"
+        datetime updated_at "nullable"
+    }
     "subscriptions" {
         int id PK
         int user_id FK
@@ -166,6 +175,7 @@ erDiagram
         string status
         datetime created_at "nullable"
         datetime updated_at "nullable"
+        date next_simulation_on "nullable"
     }
     "tags" {
         int id PK
@@ -195,9 +205,11 @@ erDiagram
     "events" ||--o{ "event_tag" : "event_id"
     "events" ||--o| "event_results" : "event_id"
     "subscriptions" |o--o{ "donations" : "subscription_id"
+    "subscriptions" ||--o{ "subscription_changes" : "subscription_id"
     "tags" ||--o{ "event_tag" : "tag_id"
     "users" |o--o{ "donations" : "user_id"
     "users" |o--o{ "event_participants" : "user_id"
+    "users" |o--o{ "subscription_changes" : "actor_id"
     "users" |o..o{ "sessions" : "user_id"
     "users" ||--o{ "events" : "host_id"
     "users" ||--o{ "subscriptions" : "user_id"
@@ -205,143 +217,60 @@ erDiagram
 
 <!-- erd:end -->
 
-## Gepland model: events, registrations en donations
+## Zo werkt het model
 
-Nog niet gebouwd. Dit is het basismodel voor de volgende migrations, met alleen
-de columns die de schermen in Figma nodig hebben. `users` bestaat al; alleen de
-column `role` komt erbij.
+Wat je niet uit het diagram kunt aflezen.
 
-```mermaid
-erDiagram
-    users {
-        int id PK
-        string name
-        string email UK
-        string password
-        string role "user or support, default user"
-    }
-    events {
-        int id PK
-        int host_id FK "users.id"
-        string title
-        text description
-        string location
-        datetime starts_at
-        datetime ends_at "nullable"
-        int capacity "nullable, empty means no limit"
-        string photo_path "nullable"
-        string photo_alt "nullable, required with a photo"
-        string status "draft, published or cancelled"
-        decimal collected_kg "nullable, filled in at the weigh-in"
-        datetime weighed_at "nullable"
-    }
-    event_registrations {
-        int id PK
-        int event_id FK
-        int user_id FK "nullable, empty for a guest"
-        string name
-        string email
-        string status "registered, cancelled, present or no_show"
-        datetime created_at "moment of sign-up"
-        datetime cancelled_at "nullable"
-    }
-    donations {
-        int id PK
-        int user_id FK "nullable, empty for a guest"
-        int event_id FK "nullable, set when given through an event"
-        string donor_name "nullable"
-        string donor_email
-        int amount_cents
-        bool is_anonymous "hides the name in public"
-        string status "pending, paid or failed"
-        datetime created_at
-    }
-
-    users ||--o{ events : "hosts"
-    users |o--o{ event_registrations : "signs up"
-    events ||--o{ event_registrations : "has"
-    users |o--o{ donations : "gives"
-    events |o--o{ donations : "receives"
-```
-
-### De tables
-
-**`users`**: iedereen met een account. Er zijn twee rollen in `role`:
-
-- `user`: de standaard. Een user kan zich aanmelden voor events, doneren en
-  zelf events aanmaken.
-- `support`: een supportmedewerker van het platform. Die kan alle events,
-  registrations en donations inzien, om vragen van deelnemers en donateurs te
-  beantwoorden.
-
-Host is geen rol. Wie een event aanmaakt, is de host van dat event
+**`users`**: iedereen met een account. `role` is `supporter`, `support` of
+`admin`. Host is geen rol: wie een event aanmaakt, is de host van dat event
 (`events.host_id`). In de interface heet de host "Organizer".
 
-**`events`**: een cleanup-actie.
+**`events`**: een cleanup-actie. `status` bepaalt wat zichtbaar is: `review`
+en `rejected` zien alleen de host, support en admins, `published` en `ended`
+ziet iedereen.
+`capacity` mag leeg zijn, dan is er geen limiet.
 
-- `status` bepaalt wat zichtbaar is. Een `draft` ziet alleen de host, een
-  `published` event staat op de site, en een `cancelled` event blijft zichtbaar
-  met die melding.
-- `capacity` bepaalt of het event "Registration open" of "Full" toont. Het
-  aantal deelnemers telt de registrations met status `registered` of
-  `present`.
-- Na afloop vult de host bij de weigh-in in hoeveel kilo afval er is opgehaald
-  (`collected_kg`, `weighed_at`). Daaruit komen de impact-cijfers.
+**`event_participants`**: één aanmelding voor één event.
 
-**`event_registrations`**: één aanmelding voor één event.
-
-- Aanmelden kan **met of zonder account**. Bij een user staat `user_id`
-  ingevuld; een guest heeft geen `user_id`. `name` en `email` worden altijd
-  opgeslagen, zodat de host iedereen op dezelfde manier ziet en kan mailen.
+- Aanmelden kan met of zonder account. Een gast heeft geen `user_id`; `name` en
+  `email` worden altijd opgeslagen.
 - Een unique index op `event_id` + `email` voorkomt dat iemand zich twee keer
   aanmeldt.
-- `status` begint als `registered`. Annuleren zet hem op `cancelled` en vult
-  `cancelled_at`. Op de dag zelf zet de host hem op `present` of `no_show`.
-- Een guest annuleert via een signed link in de bevestigingsmail, daar is geen
-  extra column voor nodig.
-- De timeline telt aanmeldingen op `created_at` en annuleringen op
-  `cancelled_at`.
+- `status` is `registered`, `present`, `cancelled` of `no_show`.
+- `show_name` bepaalt of de naam op de site staat, `gets_thank_you` of iemand de
+  bedankmail krijgt.
 
-**`donations`**: geld dat via de donate-pagina binnenkomt.
+**`event_results`** en **`event_result_images`**: wat de host bij het afronden
+invult. Zolang `published_at` leeg is, is het een concept. `donations_open`
+bepaalt of je via het event kunt doneren.
 
-- Doneren kan ook **zonder account**: dan is `user_id` leeg en staan naam en
-  e-mail in `donor_name` en `donor_email`. Het e-mailadres is nodig voor de
-  bevestiging.
-- `event_id` is ingevuld als iemand via een event doneert. Zo kan de host zien
-  wat het event heeft opgebracht, en telt de timeline donaties per dag.
-- Bedragen staan in centen (`amount_cents`), dus € 25,00 is `2500`. Zo zijn er
-  geen afrondingsfouten.
-- Alleen donations met status `paid` tellen mee in totalen en milestones.
-  Milestones zoals "First gift" worden berekend uit iemands betaalde donations
-  en hebben dus geen eigen table nodig.
+**`donations`**: één donatie.
 
-### Wie ziet wat
+- `status` is `simulated` voor alles wat via de site binnenkomt. Alleen `paid`
+  telt mee in de impact-cijfers. Dat zijn nu alleen donaties uit de testdata.
+- `event_id` is ingevuld als iemand via een event doneert, `subscription_id` als
+  de donatie bij een maandelijkse donatie hoort.
+- `user_id` mag leeg zijn en `donor_name` en `donor_email` bestaan al, zodat
+  doneren als gast erbij kan. Die pagina is nog niet gebouwd.
 
-| Wie                        | Registrations                              | Donations                                                                 |
-| -------------------------- | ------------------------------------------ | ------------------------------------------------------------------------- |
-| Bezoeker of guest          | Alleen het aantal deelnemers, nooit namen  | Totalen, en namen alleen als `is_anonymous` uit staat                     |
-| User                       | Eigen registrations                        | Eigen donations, ook de anonieme                                          |
-| Host (van dat event)       | Naam, e-mail en status van alle deelnemers | Totaal, bedragen en namen bij het eigen event; anoniem blijft "Anonymous" |
-| Support (`role = support`) | Alles, van elk event                       | Alles, ook naam en e-mail achter een anonieme donation                    |
+**`subscriptions`**: een maandelijkse donatie. `status` is `active`, `paused` of
+`cancelled`. Op `next_simulation_on` maakt de scheduler de volgende donatie, zie
+[donations.md](donations.md#monthly-donations).
 
-Anoniem doneren verbergt dus alleen de naam naar buiten en naar de host. De
-gegevens blijven bewaard, omdat support ze nodig heeft voor vragen en
-terugbetalingen. Dit leg je vast in Laravel policies (in `app/Policies/`), niet
-in de views.
+**`subscription_changes`**: elke wijziging van een maandelijkse donatie, met wie
+het deed en de waarden ervoor en erna. De naam staat er los bij, zodat die
+blijft staan als dat account verdwijnt.
+
+Wie wat mag zien en wijzigen, staat in [policy.md](policy.md).
 
 ### Als een user het account verwijdert
 
-Het profiel heeft al een knop om je account te verwijderen. Daarom:
+De gesimuleerde donaties en de maandelijkse donaties met hun wijzigingen worden
+verwijderd, daarna het account zelf.
 
-- `event_registrations.user_id` en `donations.user_id` worden `null`
-  (`nullOnDelete`). De aanmelding en de donation blijven bestaan met de naam en
-  het e-mailadres van dat moment, net als bij een guest. Zo kloppen de totalen
-  en de administratie.
-- Een user die host is van een event dat nog moet komen, kan het account pas
-  verwijderen als dat event is geannuleerd of overgedragen (`restrictOnDelete`
-  op `events.host_id`).
-
-### Bewust nog niet opgenomen
-
-Projects (de project cards met een fundraising goal), tags en categorieën, en
-de details van een payment provider. Die voeg je toe zodra dat werk begint.
+**Dit werkt nog niet voor iedereen.** Host iemand een event, heeft die zich voor
+een event aangemeld of een betaalde donatie, dan houdt de database het
+verwijderen tegen en ziet de user een foutpagina. Om dit op te lossen kan
+`user_id` leeg worden (`nullOnDelete`), zodat de aanmelding en de donatie
+blijven bestaan. Voor een host moet het team nog kiezen wat er met het event
+gebeurt.

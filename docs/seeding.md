@@ -50,11 +50,11 @@ php artisan migrate:fresh --seed
 
 Every account has the password `password`.
 
-| Account               | Role      | What you can try                                                 |
-| --------------------- | --------- | ---------------------------------------------------------------- |
-| `test@example.com`    | supporter | Host your own events, join other events, wrap up a running event |
-| `support@example.com` | support   | Review events: approve or reject them                            |
-| `admin@example.com`   | admin     | Review events, host events and wrap up a running event           |
+| Account               | Role      | What you can try                                                         |
+| --------------------- | --------- | ------------------------------------------------------------------------ |
+| `test@example.com`    | supporter | Host your own events, join other events, wrap up a running event, donate |
+| `support@example.com` | support   | Review events: approve or reject them; manage monthly donations          |
+| `admin@example.com`   | admin     | Review events, host events and wrap up a running event                   |
 
 `sanne@`, `mo@` and `lotte@example.com` are other hosts, so the events page and the review queue have content.
 
@@ -80,3 +80,10 @@ Log in as `admin@example.com` and follow one event from start to end:
 3. **Join it**: open the event on `/events` → **Join event**. Try it as a guest too, in a private window.
 4. **Wrap it up**: Dashboard → "Your events" → **Wrap up** on the harbour cleanup that is running. Write the summary and the thank-you, choose who gets it, add results and photos, then **Publish**. Nobody gets the mail until you choose them; locally it lands in `laravel.log` in `storage/logs/`.
 5. **See the impact**: publishing opens `/events/{id}/impact`; the event page then links to it with "See what we achieved". Share it from there, or choose **Download report** for the PDF.
+
+## Donations in a demo
+
+1. **Donate**: log in as `test@example.com` → **Donate** → choose **Monthly** and an amount → **Simulate donation**.
+2. **See it**: **My donations** shows the plan and the history. Download a receipt or the PDF of the whole year.
+3. **Change it**: change the amount, pause it or cancel it on the same page.
+4. **Help a donor**: log in as `support@example.com` → account menu → **Manage donations** → **Manage**. Every change is saved under **Change history**.

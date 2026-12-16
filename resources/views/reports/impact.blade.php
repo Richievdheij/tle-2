@@ -1,43 +1,14 @@
-{{-- The impact report of one event, turned into a PDF by App\Support\Events\ImpactReport. Tables, because dompdf knows no flexbox or grid. --}}
+{{-- The impact report of one event, turned into a PDF by App\Support\Events\ImpactReport. --}}
 @use('App\Enums\ResultType')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Impact report | {{ $event->title }}</title>
-    <meta name="author" content="OceanCleanse">
-    <style>
-        @font-face { font-family: 'Figtree'; font-weight: 400; src: url('{{ resource_path('fonts/figtree-regular.ttf') }}'); }
-        @font-face { font-family: 'Figtree'; font-weight: 600; src: url('{{ resource_path('fonts/figtree-semibold.ttf') }}'); }
+<x-layouts.report :title="'Impact report | '.$event->title" heading="Impact report" :footer="$event->title">
+    <x-slot:styles>
+        body { font-size: {{ $layout['text'] }}px; line-height: {{ $layout['text'] === 13 ? 20 : 18 }}px; }
 
-        @page { margin: 116px 56px 76px 128px; }
-
-        body { margin: 0; overflow-wrap: break-word; color: #003755; font: 400 {{ $layout['text'] }}px/{{ $layout['text'] === 13 ? 20 : 18 }}px 'Figtree', 'DejaVu Sans', sans-serif; }
-        h1, h2, p { margin: 0; }
-        h1, h2, strong { font-weight: 600; }
-        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-        td { padding: 0; vertical-align: top; }
-        a { color: #006e7d; text-decoration: none; }
-
-        .waves { position: fixed; top: -116px; left: -128px; width: 76px; height: 1123px; }
-        .header { position: fixed; top: -68px; left: 0; width: 610px; height: 36px; }
-        .header__title { padding-top: 8px; font-size: 16px; font-weight: 600; line-height: 20px; text-align: right; }
-        .footer { position: fixed; top: 940px; left: 0; width: 610px; padding-top: 12px; border-top: 1px solid #dde4e8; color: #506775; font-size: 13px; }
-        .footer__title { width: 500px; height: 18px; overflow: hidden; }
-
-        .together { page-break-inside: avoid; }
-
-        .title { font-size: 30px; line-height: 34px; }
-        .title--long { font-size: 18px; line-height: 22px; }
         .intro { margin-top: {{ $layout['gap'] }}px; }
         .intro__photo { display: block; border-radius: 10px; }
         .intro__summary { padding-right: 28px; font-size: 15px; line-height: 23px; }
         .intro__summary--long { font-size: 13px; line-height: 20px; }
-
-        .details { margin-top: 18px; border-bottom: 1px solid #dde4e8; }
-        .details td { padding: 6px 16px 6px 0; border-top: 1px solid #dde4e8; font-weight: 600; }
-        .details .details__label { padding-right: 0; color: #506775; font-weight: 400; }
 
         .section { position: relative; margin-top: {{ $layout['gap'] }}px; padding: {{ $layout['gap'] }}px 0 0 130px; border-top: 1px solid #dde4e8; }
         .section__title { position: absolute; top: {{ $layout['gap'] }}px; left: 0; width: 112px; color: #006e7d; font-size: 14px; line-height: 20px; }
@@ -81,23 +52,7 @@
         .online__label { width: 106px; color: #b3c2ca; }
         .online__value { font-weight: 600; }
         .online a { color: #33d5e7; }
-
-        .method { color: #506775; font-size: 11px; line-height: 17px; }
-    </style>
-</head>
-<body>
-    <img class="waves" src="{{ resource_path('reports/waves.svg') }}" alt="">
-
-    <div class="header">
-        <table>
-            <tr>
-                <td><img src="{{ resource_path('reports/logo.svg') }}" width="229" height="36" alt="OceanCleanse"></td>
-                <td class="header__title">Impact report</td>
-            </tr>
-        </table>
-    </div>
-
-    <div class="footer"><div class="footer__title">{{ Str::limit($event->title, 60) }}</div></div>
+    </x-slot:styles>
 
     <h1 @class(['title', 'title--long' => mb_strlen($event->title) > 70])>{{ $event->title }}</h1>
 
@@ -247,5 +202,4 @@
             </tr>
         </table>
     </div>
-</body>
-</html>
+</x-layouts.report>

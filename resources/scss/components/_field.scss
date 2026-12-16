@@ -68,7 +68,8 @@
       outline: none;
     }
 
-    &:read-only:not(:disabled) {
+    // A <select> counts as read-only in CSS.
+    &:read-only:not(:disabled, select) {
       background-color: var(--color-bg-subtle);
     }
 

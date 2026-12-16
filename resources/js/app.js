@@ -2,6 +2,7 @@
 
 import { initialiseCharacterCounts } from './components/character-count.js'
 import { initialiseCopyLinks } from './components/copy-link.js'
+import { initialiseDonation } from './components/donation.js'
 import { initialiseEventFilters } from './components/event-filters.js'
 import { initialiseFieldErrors } from './components/field-errors.js'
 import { initialiseHostRows } from './components/host-row.js'
@@ -134,6 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initialiseHostRows()
   initialiseHostTables()
   initialiseTooltips()
+  initialiseDonation()
   initialiseEventFilters()
   initialiseFieldErrors()
   initialiseCharacterCounts()

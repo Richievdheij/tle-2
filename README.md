@@ -33,7 +33,7 @@ De site is in het Engels. Er zijn drie rollen (`users.role`) plus de gast:
 | ----------- | ---------------------------------------------------------------------- |
 | Gast        | Events bekijken, zich aanmelden voor een event, impactpagina's lezen   |
 | `supporter` | Alles van de gast, plus zelf events hosten en een eigen event afronden |
-| `support`   | Alles van de supporter, plus events beoordelen: goedkeuren of afwijzen |
+| `support`   | Alles van de supporter, plus events beoordelen en donaties beheren     |
 | `admin`     | Alles van support, plus elk event op elk moment afronden               |
 
 **Host is geen rol.** Wie een event aanmaakt, is de host van dat event
@@ -67,18 +67,26 @@ voor een event (met of zonder account), een event in je agenda zetten, een event
 afronden met foto's en resultaten, de bedankmail, de impactpagina en het
 impactrapport als PDF.
 
+**Doneren werkt ook**, met een account: eenmalig of maandelijks, je donaties
+bekijken, een bewijs of jaaroverzicht als PDF, en een maandelijkse donatie
+wijzigen, pauzeren of stoppen. Support kan dat voor een donateur doen. De
+betaling is gesimuleerd: er wordt nooit geld afgeschreven. Hoe het werkt, staat
+in [docs/donations.md](docs/donations.md).
+
 **Nog niet gebouwd:**
 
-- **Doneren.** De tables `donations` en `subscriptions` en hun models bestaan,
-  en de seeders vullen ze met dummy data voor de impact-cijfers. Er is nog geen
-  donatiepagina: de knop "Donate" op de homepage wijst naar `/donate`, en die
-  route bestaat niet.
-- **Echte betalingen.** Er is geen betaalprovider gekoppeld.
+- **Doneren als gast of namens een bedrijf.** Doneren kan nu alleen met een
+  account, en zonder bedrijfsnaam, KvK-nummer en factuurnummer.
+- **Echte betalingen.** Er is geen betaalprovider gekoppeld: een donatie wordt
+  gesimuleerd en telt niet mee in de impact-cijfers.
 - **Een event annuleren of verwijderen.** Een event eindigen kan wel, door het
   af te ronden. Hoe annuleren moet werken, staat in
   [docs/policy.md](docs/policy.md#cancelling-an-event-not-built-yet).
 - **Een event wijzigen, en je afmelden.** De regel wie een event mag wijzigen
   staat al in `EventPolicy`, de pagina's bestaan nog niet.
+- **Een account verwijderen na een aanmelding.** Dat geeft nu een fout zodra
+  iemand een event host, zich voor een event heeft aangemeld of een betaalde
+  donatie heeft. Zie [docs/erd.md](docs/erd.md#als-een-user-het-account-verwijdert).
 - **Gebruikers beheren.** Een rol verander je nu in de database, zie
   [Naar productie](#naar-productie).
 - **Events op de homepage.** De drie events onder "Upcoming events" staan vast
@@ -211,17 +219,17 @@ Larastan (level 9).
 | `app/Http/Controllers/`         | Publieke pagina's en het dashboard                             |
 | `app/Http/Controllers/Host/`    | Een event afronden: resultaten, foto's en ontvangers           |
 | `app/Http/Controllers/Support/` | Events beoordelen                                              |
-| `app/Policies/EventPolicy.php`  | Wie wat mag met een event                                      |
+| `app/Policies/`                 | Wie wat mag met een event of een maandelijkse donatie          |
 | `app/Models/`                   | Event, deelnemers, resultaten, foto's, tags, donaties, users   |
 | `app/Support/Events/`           | Impact-cijfers, deelbericht, PDF-rapport, QR-code en agenda    |
 | `resources/views/`              | Blade: layouts, partials en anonieme components                |
-| `resources/views/reports/`      | De opmaak van het PDF-rapport, met eigen CSS voor dompdf       |
+| `resources/views/reports/`      | De inhoud van de PDF's: het impactrapport en de donaties       |
 | `resources/scss/`               | Het design system: tokens, base, layout, components, utilities |
 | `resources/css/`                | Gewone CSS, voor wie liever geen SCSS schrijft                 |
 | `database/`                     | Migrations, factories en seeders                               |
 | `tests/`                        | Pest: Unit-, Feature-, Arch- en Browser-tests                  |
 | `scripts/`                      | De checks en de hulpscripts achter de composer scripts         |
-| `docs/`                         | Datamodel, policies, seeding, branching, Tailwind en toolchain |
+| `docs/`                         | Datamodel, policies, donaties, seeding, branching en meer      |
 
 **Datamodel.** Het actuele ERD staat in [docs/erd.md](docs/erd.md) en wordt uit
 de migrations gegenereerd. `php artisan erd:generate` tekent het opnieuw na een
@@ -319,6 +327,13 @@ elke check bestaat en wat hij bewust niet doet: [docs/toolchain.md](docs/toolcha
    php artisan tinker --execute 'App\Models\User::where("email", "jij@example.com")->update(["role" => "admin"]);'
    ```
 
+7. Zet de scheduler aan, anders lopen de maandelijkse donaties niet door. Voeg
+   deze regel toe met `crontab -e`:
+
+   ```bash
+   * * * * * cd /pad/naar/tle-2 && php artisan schedule:run >> /dev/null 2>&1
+   ```
+
 **Een nieuwe versie plaatsen:** haal de code op, herhaal stap 1 en draai
 `php artisan migrate --force`. Draai na een wijziging in `.env` altijd
 `php artisan config:clear`.
@@ -343,7 +358,8 @@ branchmodel in [docs/branching.md](docs/branching.md). Hoe we het werk plannen
 | [CONTRIBUTING.md](CONTRIBUTING.md)                 | Branches, commits, pull requests en reviews in het kort |
 | [SECURITY.md](SECURITY.md)                         | Een beveiligingsprobleem melden, en wat al geregeld is  |
 | [docs/erd.md](docs/erd.md)                         | Het datamodel als Mermaid-diagram                       |
-| [docs/policy.md](docs/policy.md)                   | Wie wat mag met een event                               |
+| [docs/policy.md](docs/policy.md)                   | Wie wat mag met een event of een maandelijkse donatie   |
+| [docs/donations.md](docs/donations.md)             | Hoe doneren, de PDF's en maandelijkse donaties werken   |
 | [docs/seeding.md](docs/seeding.md)                 | Testaccounts, testdata en een demo van begin tot eind   |
 | [docs/branching.md](docs/branching.md)             | `main`, `develop`, feature branches en hotfixes         |
 | [docs/tailwind.md](docs/tailwind.md)               | Tailwind gebruiken naast het eigen design system        |

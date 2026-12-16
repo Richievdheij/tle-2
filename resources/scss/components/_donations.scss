@@ -1,0 +1,158 @@
+@use '../abstracts' as *;
+
+.donations {
+  --donations-image-height: 18rem;
+  --donations-choice-height: 3.5rem;
+
+  display: grid;
+  align-items: start;
+  gap: var(--spacing-xl);
+  padding-block-end: var(--spacing-4xl);
+  overflow-wrap: anywhere;
+
+  &--create {
+    @include from('tablet') {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+  }
+
+  &__form,
+  &__cover {
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-surface);
+    box-shadow: var(--shadow-ring);
+  }
+
+  &__form,
+  &__entries,
+  &__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-inline-size: 0;
+  }
+
+  &__form,
+  &__caption {
+    padding: var(--spacing-xl);
+  }
+
+  &__choices:not([hidden]),
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+  }
+
+  &__choices:not([hidden]) {
+    @include from('tablet') {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__stats {
+    @include until('tablet') {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__choice {
+    @include button-reset;
+    @include text('body-bold');
+
+    min-block-size: var(--donations-choice-height);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--color-bg-accent-subtle);
+    }
+
+    &[aria-pressed='true'] {
+      background-color: var(--color-bg-inverse);
+      color: var(--color-text-inverse);
+    }
+  }
+
+  &__account,
+  &__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  &__tools {
+    justify-content: space-between;
+
+    // Buttons line up with the dropdown, not with its label.
+    &--filter {
+      align-items: end;
+    }
+  }
+
+  &__cover {
+    overflow: clip;
+  }
+
+  &__photo {
+    inline-size: 100%;
+    block-size: var(--donations-image-height);
+    object-fit: cover;
+  }
+
+  &__caption {
+    --wave-height: var(--spacing-3xl);
+
+    position: relative;
+    gap: var(--spacing-xs);
+    padding-block-end: calc(var(--spacing-xl) + var(--wave-height));
+    background-color: var(--color-bg-accent-subtle);
+  }
+}
+
+.donations {
+  &__row,
+  &__search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--spacing-md);
+  }
+
+  &__row {
+    justify-content: space-between;
+    padding-block-start: var(--spacing-md);
+    border-block-start: 1px solid var(--color-border-subtle);
+
+    &--center {
+      align-items: center;
+    }
+  }
+
+  &__details {
+    .icon {
+      @include transition(transform, var(--duration-base));
+    }
+
+    summary {
+      @include summary-reset;
+      @include text('body-bold');
+
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      inline-size: fit-content;
+    }
+
+    &[open] > summary .icon {
+      transform: rotate(180deg);
+    }
+
+    &[open] > * + * {
+      margin-block-start: var(--spacing-md);
+    }
+  }
+}

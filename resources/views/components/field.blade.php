@@ -3,7 +3,7 @@
 
     <x-field name="email" type="email" label="Email address" hint="We send your receipts here." required />
 
-    Props: name (required), label (defaults to name), type (default text), value (old($name) wins), hint, error (defaults to the bag's error for name), id (defaults to name), bag (error bag, for validateWithBag), mark (a red star: required), maxlength (adds the character counter, red at the limit), flush (no space below). Type password always gets a button that shows what was typed.
+    Props: name (required), label (defaults to name), type (default text), value (old($name) wins), hint, error (defaults to the bag's error for name), id (defaults to name), bag (error bag, for validateWithBag; old($name) then only counts when that bag has errors), mark (a red star: required), maxlength (adds the character counter, red at the limit), flush (no space below). Type password always gets a button that shows what was typed.
     Other attributes (required, autocomplete, placeholder, disabled) land on the <input>. Clearing a saved value shows that value as the placeholder.
 --}}
 @props([
@@ -25,7 +25,8 @@
     $fieldErrors = $errors->getBag($bag);
     $message = $error ?? ($fieldErrors->has($name) ? $fieldErrors->first($name) : null);
     $hasError = $message !== null;
-    $text = old($name, $value);
+    // A form with its own bag takes back its old input only when that form failed.
+    $text = $bag === 'default' || $fieldErrors->any() ? old($name, $value) : $value;
     $placeholder = filled($value) && $type !== 'password' ? $value : $attributes->get('placeholder');
     $describedBy = array_filter([
         $hint && ! $hasError ? $id.'-hint' : null,

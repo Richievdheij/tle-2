@@ -9,7 +9,8 @@
 >
     <x-page-header
         title="Events"
-        :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events', 'href' => route('events.index')]]"
+        :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events']]"
+        :back="false"
     >
         <x-slot:actions>
             <x-button variant="accent" icon="plus" iconPosition="start" :href="route('host.events.create')">Host an event</x-button>
