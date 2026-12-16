@@ -19,16 +19,16 @@ paar werkdagen, niet binnen uren.
 
 ## Wat al geregeld is
 
-| Wat                                           | Waar                                                                          |
-| --------------------------------------------- | ----------------------------------------------------------------------------- |
-| Wie wat mag                                   | `app/Policies/EventPolicy.php`, uitgelegd in [docs/policy.md](docs/policy.md) |
-| Inloggen: maximaal 5 pogingen                 | `app/Http/Requests/Auth/LoginRequest.php`                                     |
-| Wachtwoord resetten: limieten                 | `app/Providers/AppServiceProvider.php`, zie hieronder                         |
-| Formulieren alleen vanaf de eigen site        | `@csrf` in elk formulier: zonder https geeft Laravel anders een 419           |
-| Versleutelde sessies, secure cookies op https | `.env.production.example`                                                     |
-| Geen secrets in git                           | `composer secrets-scan` (gitleaks, `.gitleaks.toml`)                          |
-| Kwetsbare dependencies                        | `composer audit:deps`                                                         |
-| Productie weigert lege credentials            | `node scripts/env.mjs production`                                             |
+| Wat                                           | Waar                                                                |
+| --------------------------------------------- | ------------------------------------------------------------------- |
+| Wie wat mag                                   | `app/Policies/`, uitgelegd in [docs/policy.md](docs/policy.md)      |
+| Inloggen: maximaal 5 pogingen                 | `app/Http/Requests/Auth/LoginRequest.php`                           |
+| Wachtwoord resetten: limieten                 | `app/Providers/AppServiceProvider.php`, zie hieronder               |
+| Formulieren alleen vanaf de eigen site        | `@csrf` in elk formulier: zonder https geeft Laravel anders een 419 |
+| Versleutelde sessies, secure cookies op https | `.env.production.example`                                           |
+| Geen secrets in git                           | `composer secrets-scan` (gitleaks, `.gitleaks.toml`)                |
+| Kwetsbare dependencies                        | `composer audit:deps`                                               |
+| Productie weigert lege credentials            | `node scripts/env.mjs production`                                   |
 
 ### Wachtwoord resetten
 

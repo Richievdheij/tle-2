@@ -29,12 +29,12 @@ op dummy data en gebruikt geen echt geld en geen echte betaalgegevens.
 
 De site is in het Engels. Er zijn drie rollen (`users.role`) plus de gast:
 
-| Wie         | Wat je kunt                                                            |
-| ----------- | ---------------------------------------------------------------------- |
-| Gast        | Events bekijken, zich aanmelden voor een event, impactpagina's lezen   |
-| `supporter` | Alles van de gast, plus zelf events hosten en een eigen event afronden |
-| `support`   | Alles van de supporter, plus events beoordelen en donaties beheren     |
-| `admin`     | Alles van support, plus elk event op elk moment afronden               |
+| Wie         | Wat je kunt                                                                        |
+| ----------- | ---------------------------------------------------------------------------------- |
+| Gast        | Events bekijken, zich aanmelden voor een event, impactpagina's lezen               |
+| `supporter` | Alles van de gast, plus doneren, zelf events hosten en een eigen event afronden    |
+| `support`   | Alles van de supporter, plus events beoordelen en donaties beheren                 |
+| `admin`     | Alles van support, plus elk event op elk moment afronden en bepalen wie support is |
 
 **Host is geen rol.** Wie een event aanmaakt, is de host van dat event
 (`events.host_id`).
@@ -73,12 +73,22 @@ wijzigen, pauzeren of stoppen. Support kan dat voor een donateur doen. De
 betaling is gesimuleerd: er wordt nooit geld afgeschreven. Hoe het werkt, staat
 in [docs/donations.md](docs/donations.md).
 
+**Gebruikers beheren** kan als admin, via **Manage users** in het accountmenu.
+Je ziet daar alle accounts met hun rol, en maakt iemand support of haalt dat weer
+weg. De rol van een admin verander je alleen in de database, zie
+[Naar productie](#naar-productie).
+
 **Nog niet gebouwd:**
 
 - **Doneren als gast of namens een bedrijf.** Doneren kan nu alleen met een
   account, en zonder bedrijfsnaam, KvK-nummer en factuurnummer.
 - **Echte betalingen.** Er is geen betaalprovider gekoppeld: een donatie wordt
   gesimuleerd en telt niet mee in de impact-cijfers.
+- **Een reden bij het afwijzen.** Support kan een event afwijzen, maar geen reden
+  invullen. De host ziet op het dashboard alleen dat het is afgewezen, en krijgt
+  ook bij goedkeuring geen apart bericht.
+- **Supporters opzoeken die nooit doneerden.** Onder **Manage donations** vindt
+  support alleen mensen met een donatie.
 - **Een event annuleren of verwijderen.** Een event eindigen kan wel, door het
   af te ronden. Hoe annuleren moet werken, staat in
   [docs/policy.md](docs/policy.md#cancelling-an-event-not-built-yet).
@@ -87,8 +97,9 @@ in [docs/donations.md](docs/donations.md).
 - **Een account verwijderen na een aanmelding.** Dat geeft nu een fout zodra
   iemand een event host, zich voor een event heeft aangemeld of een betaalde
   donatie heeft. Zie [docs/erd.md](docs/erd.md#als-een-user-het-account-verwijdert).
-- **Gebruikers beheren.** Een rol verander je nu in de database, zie
-  [Naar productie](#naar-productie).
+- **Een adminomgeving met cijfers.** De admin gebruikt losse pagina's in het
+  accountmenu. Een eigen startpagina en een overzicht van alle impact en donaties
+  zijn er nog niet.
 - **Events op de homepage.** De drie events onder "Upcoming events" staan vast
   in `home.blade.php`. De echte events staan op `/events`.
 - **Over ons, contact, FAQ, privacy, cookies en toegankelijkheid.** De links
@@ -155,8 +166,8 @@ Setup seedt deze accounts. Allemaal met het wachtwoord `password`.
 | Account               | Rol       | Hiermee probeer je                                  |
 | --------------------- | --------- | --------------------------------------------------- |
 | `test@example.com`    | supporter | Events hosten, aanmelden, een lopend event afronden |
-| `support@example.com` | support   | Events beoordelen: goedkeuren of afwijzen           |
-| `admin@example.com`   | admin     | Beoordelen, hosten en elk event afronden            |
+| `support@example.com` | support   | Events beoordelen en donaties beheren               |
+| `admin@example.com`   | admin     | Alles van support, elk event afronden, rollen geven |
 
 `sanne@`, `mo@` en `lotte@example.com` zijn andere hosts, zodat de eventpagina
 en de review-wachtrij gevuld zijn. Welke events er klaarstaan en een demo van
@@ -215,11 +226,12 @@ Larastan (level 9).
 
 | Pad                             | Wat er staat                                                   |
 | ------------------------------- | -------------------------------------------------------------- |
-| `routes/web.php`                | Alle pagina's, gegroepeerd: publiek, ingelogd, host en support |
-| `app/Http/Controllers/`         | Publieke pagina's en het dashboard                             |
+| `routes/web.php`                | Alle pagina's: publiek, ingelogd, host, support en admin       |
+| `app/Http/Controllers/`         | Publieke pagina's, het dashboard, profiel en donaties          |
 | `app/Http/Controllers/Host/`    | Een event afronden: resultaten, foto's en ontvangers           |
 | `app/Http/Controllers/Support/` | Events beoordelen                                              |
-| `app/Policies/`                 | Wie wat mag met een event of een maandelijkse donatie          |
+| `app/Http/Controllers/Admin/`   | Gebruikers en hun rol beheren                                  |
+| `app/Policies/`                 | Wie wat mag met een event, maandelijkse donatie of gebruiker   |
 | `app/Models/`                   | Event, deelnemers, resultaten, foto's, tags, donaties, users   |
 | `app/Support/Events/`           | Impact-cijfers, deelbericht, PDF-rapport, QR-code en agenda    |
 | `resources/views/`              | Blade: layouts, partials en anonieme components                |
@@ -327,6 +339,9 @@ elke check bestaat en wat hij bewust niet doet: [docs/toolchain.md](docs/toolcha
    php artisan tinker --execute 'App\Models\User::where("email", "jij@example.com")->update(["role" => "admin"]);'
    ```
 
+   Daarna maakt deze admin anderen support via **Manage users**. Nog een admin
+   toevoegen kan alleen met het commando hierboven.
+
 7. Zet de scheduler aan, anders lopen de maandelijkse donaties niet door. Voeg
    deze regel toe met `crontab -e`:
 
@@ -358,7 +373,7 @@ branchmodel in [docs/branching.md](docs/branching.md). Hoe we het werk plannen
 | [CONTRIBUTING.md](CONTRIBUTING.md)                 | Branches, commits, pull requests en reviews in het kort |
 | [SECURITY.md](SECURITY.md)                         | Een beveiligingsprobleem melden, en wat al geregeld is  |
 | [docs/erd.md](docs/erd.md)                         | Het datamodel als Mermaid-diagram                       |
-| [docs/policy.md](docs/policy.md)                   | Wie wat mag met een event of een maandelijkse donatie   |
+| [docs/policy.md](docs/policy.md)                   | Wie wat mag met events, donaties en gebruikers          |
 | [docs/donations.md](docs/donations.md)             | Hoe doneren, de PDF's en maandelijkse donaties werken   |
 | [docs/seeding.md](docs/seeding.md)                 | Testaccounts, testdata en een demo van begin tot eind   |
 | [docs/branching.md](docs/branching.md)             | `main`, `develop`, feature branches en hotfixes         |

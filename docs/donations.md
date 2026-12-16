@@ -32,7 +32,7 @@ Select **Donate → Monthly** and enter an amount. The first donation is saved r
 
 ## Support
 
-Support and admins open **Manage donations** in the account menu and search a donor by name or email. They see the donor's details, donations, receipts and events, and can change a monthly donation for them. Every change is saved with who made it and when, under **Change history**. What they may see and change is in [policy.md](policy.md#subscriptionpolicy).
+Support and admins open **Manage donations** in the account menu and search a donor by name or email. Only people who donated or have a monthly donation are in the list. They see the donor's details, donations, receipts and events, and can change a monthly donation for them. Every change is saved with who made it and when, under **Change history**. What they may see and change is in [policy.md](policy.md#subscriptionpolicy).
 
 ## Tests
 
