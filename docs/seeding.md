@@ -79,4 +79,4 @@ Log in as `admin@example.com` and follow one event from start to end:
 2. **Review it**: Dashboard → "Events awaiting review" → **Review** → **Approve event** → confirm in the modal. The event is now on `/events`.
 3. **Join it**: open the event on `/events` → **Join event**. Try it as a guest too, in a private window.
 4. **Wrap it up**: Dashboard → "Your events" → **Wrap up** on the harbour cleanup that is running. Write the summary and the thank-you, choose who gets it, add results and photos, then **Publish**. Nobody gets the mail until you choose them; locally it lands in `laravel.log` in `storage/logs/`.
-5. **See the impact**: publishing opens `/events/{id}/impact`; the event page then links to it with "See what we achieved".
+5. **See the impact**: publishing opens `/events/{id}/impact`; the event page then links to it with "See what we achieved". Share it from there, or choose **Download report** for the PDF.
