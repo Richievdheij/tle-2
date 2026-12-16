@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\DonationManagementController;
@@ -69,6 +70,9 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/support/events/{event}', [EventReviewController::class, 'show'])->name('support.events.show');
     Route::patch('/support/events/{event}/approve', [EventReviewController::class, 'approve'])->name('support.events.approve');
     Route::patch('/support/events/{event}/reject', [EventReviewController::class, 'reject'])->name('support.events.reject');
+
+    Route::get('/admin/users', [UserManagementController::class, 'index'])->name('admin.users.index');
+    Route::patch('/admin/users/{user}/role', [UserManagementController::class, 'updateRole'])->name('admin.users.update-role');
 
     Route::prefix('host/events/{event}/wrap-up')
         ->name('host.events.wrap-up.')
