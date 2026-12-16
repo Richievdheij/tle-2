@@ -1,4 +1,11 @@
-<x-layouts.app flush>
+<x-layouts.app
+    :preview="[
+        'title' => 'Events',
+        'text' => 'Find a cleanup or collection drive near you. Sign up in a minute, no account needed.',
+        'image' => asset('images/brand/share.jpg'),
+    ]"
+    flush
+>
     <x-page-header
         title="Events"
         :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events', 'href' => route('events.index')]]"

@@ -6,7 +6,14 @@
     $donateWave = 'M11.0 0.0C10.0 4.2 9.3 8.3 9.1 12.5C8.9 16.7 9.1 20.8 9.8 25.0C10.4 29.2 11.6 33.3 12.9 37.5C14.2 41.7 16.0 45.8 17.7 50.0C19.4 54.2 21.3 58.3 23.0 62.5C24.7 66.7 26.4 70.8 27.6 75.0C28.9 79.2 29.9 83.3 30.5 87.5C31.0 91.7 31.1 95.8 30.8 100.0';
 @endphp
 
-<x-layouts.app flush>
+<x-layouts.app
+    :preview="[
+        'title' => 'Join the largest ocean cleanup in history',
+        'text' => 'OceanCleanse brings people together to clean up beaches, rivers and seas. Join an event, host your own or donate.',
+        'image' => asset('images/brand/share.jpg'),
+    ]"
+    flush
+>
     <x-hero
         wave="accent"
         image="images/home/hero-ocean.webp"

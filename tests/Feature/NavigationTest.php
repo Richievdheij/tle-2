@@ -29,6 +29,18 @@ it('shows a signed-in user the user menu with their profile and log out', functi
         ->assertDontSeeHtml('href="'.route('login').'"');
 });
 
+it('links only icons that exist and are not empty', function (): void {
+    preg_match_all('#<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"#', (string) get('/')->getContent(), $links);
+    preg_match_all('#"src": "([^"]+)"#', (string) file_get_contents(public_path('manifest.json')), $icons);
+    $files = [...array_map(fn (string $url): string => (string) parse_url($url, PHP_URL_PATH), $links[1]), ...$icons[1]];
+
+    expect($files)->toHaveCount(7);
+
+    foreach ($files as $file) {
+        expect((int) @filesize(public_path($file)))->toBeGreaterThan(0, $file);
+    }
+});
+
 it('marks the current page in the navigation', function (): void {
     $user = User::factory()->create();
 
