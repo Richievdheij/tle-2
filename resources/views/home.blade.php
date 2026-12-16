@@ -17,6 +17,7 @@
     <x-hero
         wave="accent"
         image="images/home/hero-ocean.webp"
+        mobileImage="images/home/hero-ocean-mobile.webp"
         intro="OceanCleanse brings people together to clean up beaches, rivers and seas. Join an event, host your own for a cause you care about, or donate. You make an impact, even without giving money.">
 
         <x-slot:title>Join the largest <span class="water-text water-text--inverse">ocean</span> cleanup in history</x-slot:title>
