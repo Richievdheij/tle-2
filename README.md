@@ -53,7 +53,8 @@ review ──▶ published ──▶ (begonnen) ──▶ ended
    begint of vol zit.
 4. Zodra het begonnen is, rondt de host het af ("wrap up"): samenvatting,
    bedankje, resultaten en foto's. Publiceren zet het op `ended`.
-5. De impactpagina (`/events/{id}/impact`) laat zien wat het event opleverde.
+5. De impactpagina (`/events/{id}/impact`) laat zien wat het event opleverde. Die is te
+   delen via social media, mail, een link of een QR-code.
 
 Wie wat mag, staat in [docs/policy.md](docs/policy.md).
 
@@ -198,7 +199,7 @@ Larastan (level 9).
 | `app/Http/Controllers/Support/` | Events beoordelen                                              |
 | `app/Policies/EventPolicy.php`  | Wie wat mag met een event                                      |
 | `app/Models/`                   | Event, deelnemers, resultaten, foto's, tags, donaties, users   |
-| `app/Support/Events/`           | De impact-cijfers van een event                                |
+| `app/Support/Events/`           | De impact-cijfers en het deelbericht van een event             |
 | `resources/views/`              | Blade: layouts, partials en anonieme components                |
 | `resources/scss/`               | Het design system: tokens, base, layout, components, utilities |
 | `resources/css/`                | Gewone CSS, voor wie liever geen SCSS schrijft                 |

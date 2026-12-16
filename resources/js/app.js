@@ -13,6 +13,7 @@ import { initialisePeople } from './components/people.js'
 import { initialisePhotoPickers } from './components/photo-upload.js'
 import { initialisePhotoViewers } from './components/photo-viewer.js'
 import { initialiseRecipients } from './components/recipients.js'
+import { initialiseShare } from './components/share.js'
 import { initialiseTooltips } from './components/tooltip.js'
 import { initialiseWrapUp } from './components/wrap-up.js'
 
@@ -143,6 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initialisePhotoPickers()
   initialisePhotoViewers()
   initialiseRecipients()
+  initialiseShare()
   initialiseWrapUp()
   initialiseImagePreviews()
 })

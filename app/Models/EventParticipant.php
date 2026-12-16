@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Casts\PersonName;
 use App\Enums\ParticipantStatus;
 use Database\Factories\EventParticipantFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -60,6 +61,7 @@ class EventParticipant extends Model
     protected function casts(): array
     {
         return [
+            'name' => PersonName::class,
             'status' => ParticipantStatus::class,
             'show_name' => 'boolean',
             'gets_thank_you' => 'boolean',

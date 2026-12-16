@@ -32,6 +32,15 @@
 
   &__icon {
     flex: none;
+
+    // Waiting takes days here, so it turns slower than a loading button.
+    &.icon--spinner {
+      animation-duration: 2.4s;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
   }
 
   &--strong {

@@ -66,7 +66,7 @@
                         </span>
                         <x-avatar :name="$participant->name" size="sm" />
                         <span class="recipients__name">{{ $participant->name }}</span>
-                        <span class="recipients__status"><x-tag :tone="$participant->status->tone()">{{ $participant->status->label() }}</x-tag></span>
+                        <span class="recipients__status"><x-tag :tone="$participant->status->tone()" :icon="$participant->status->icon()">{{ $participant->status->label() }}</x-tag></span>
                     </label>
                 </li>
             @endforeach

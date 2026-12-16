@@ -8,6 +8,7 @@ use App\Enums\ParticipantStatus;
 use App\Models\Event;
 use App\Models\EventParticipant;
 use App\Support\Events\EventFigures;
+use App\Support\Events\ShareMessage;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -32,6 +33,8 @@ class EventImpactController extends Controller
             'result' => $result,
             'photos' => $result === null ? collect() : $event->photos,
             'figures' => $result === null ? null : EventFigures::for($event),
+            'share' => $result === null ? null : ShareMessage::forImpact($event),
+            'invitation' => ShareMessage::forInvitation($nextEvent),
             'named' => $result === null ? collect() : $event->participants->filter(fn (EventParticipant $participant): bool => $participant->show_name && $participant->status->tookPart()),
             'nextEvent' => $nextEvent,
             'isHostsNextEvent' => $hostsNextEvent !== null,

@@ -6,6 +6,7 @@
     $started = $event->hasStarted();
     $ended = $event->status === 'ended';
     $isPublic = in_array($event->status, ['published', 'ended'], true);
+    $canWrapUp = auth()->user()?->can('wrapUp', $event) ?? false;
 
     $lead = match (true) {
         $ended => 'Discover what we achieved together.',
@@ -16,7 +17,15 @@
     };
 @endphp
 
-<x-layouts.app :title="$event->title" flush>
+<x-layouts.app
+    :title="$event->title"
+    :preview="[
+        'title' => $event->title,
+        'text' => $event->starts_at->format('D j M Y, H:i').' | '.$event->location.'. '.$event->goal,
+        'image' => route('events.share-image', $event),
+    ]"
+    flush
+>
     <div class="cleanup">
         <x-event-header
             :event="$event"
@@ -92,7 +101,17 @@
                 </div>
             </section>
 
-            <div class="cleanup__columns">
+            <div @class(['cleanup__columns', 'cleanup__columns--host' => $canWrapUp])>
+                @if ($canWrapUp)
+                    <section class="cleanup__panel cleanup__host">
+                        <h2 class="event-page__title">Your event</h2>
+                        <p>Say thank you and show what you achieved together.</p>
+                        <div class="cleanup__wrap-up">
+                            <x-button :href="route('host.events.wrap-up.edit', $event)" block>Wrap up your event</x-button>
+                        </div>
+                    </section>
+                @endif
+
                 <div class="cleanup__main">
                     <article class="cleanup__panel">
                         <section class="cleanup__section">
@@ -143,14 +162,6 @@
                             </div>
                         @endif
                     </section>
-
-                    @can('wrapUp', $event)
-                        <section class="event-page__card">
-                            <h2 class="event-page__title">Your event</h2>
-                            <p class="event-page__hint">Say thank you and show what you achieved together.</p>
-                            <x-button :href="route('host.events.wrap-up.edit', $event)" block>Wrap up your event</x-button>
-                        </section>
-                    @endcan
                 </div>
 
                 <aside class="cleanup__panel cleanup__welcome" aria-label="Taking part">

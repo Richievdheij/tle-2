@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Mail;
 
 use App\Models\Event;
+use App\Support\Events\CoverPhoto;
+use GdImage;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -96,43 +97,16 @@ class ThankYouMail extends Mailable
      */
     private function photo(): string
     {
-        $source = file_get_contents($this->photoPath()) ?: '';
-        $image = @imagecreatefromstring($source);
+        $path = CoverPhoto::path($this->event);
+        $photo = CoverPhoto::crop($path, self::PHOTO_WIDTH, self::PHOTO_HEIGHT);
         $waves = imagecreatefrompng(public_path('images/mail/wave-photo.png'));
 
-        if ($image === false || $waves === false) {
-            return $source;
+        if (! $photo instanceof GdImage || $waves === false) {
+            return file_get_contents($path) ?: '';
         }
 
-        $width = imagesx($image);
-        $height = imagesy($image);
-        $scale = max(self::PHOTO_WIDTH / $width, self::PHOTO_HEIGHT / $height);
-        $cropWidth = (int) round(self::PHOTO_WIDTH / $scale);
-        $cropHeight = (int) round(self::PHOTO_HEIGHT / $scale);
-
-        $photo = imagecreatetruecolor(self::PHOTO_WIDTH, self::PHOTO_HEIGHT);
-        imagecopyresampled($photo, $image, 0, 0, intdiv($width - $cropWidth, 2), intdiv($height - $cropHeight, 2), self::PHOTO_WIDTH, self::PHOTO_HEIGHT, $cropWidth, $cropHeight);
         imagecopy($photo, $waves, 0, self::PHOTO_HEIGHT - imagesy($waves), 0, 0, imagesx($waves), imagesy($waves));
 
-        ob_start();
-        imagejpeg($photo, null, 82);
-
-        return (string) ob_get_clean();
-    }
-
-    /**
-     * The cover photo, else the event's own photo, else the ocean.
-     */
-    private function photoPath(): string
-    {
-        $disk = Storage::disk('public');
-
-        foreach ([$this->event->photos()->value('path'), $this->event->image_path] as $path) {
-            if (is_string($path) && $path !== '' && $disk->exists($path)) {
-                return $disk->path($path);
-            }
-        }
-
-        return public_path('images/mail/ocean.jpg');
+        return CoverPhoto::toJpeg($photo);
     }
 }

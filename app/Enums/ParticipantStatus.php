@@ -34,6 +34,18 @@ enum ParticipantStatus: string
         };
     }
 
+    /**
+     * The icon of its <x-tag>, for the statuses that are final.
+     */
+    public function icon(): ?string
+    {
+        return match ($this) {
+            self::Registered => null,
+            self::Present => 'check',
+            self::Cancelled, self::NoShow => 'close',
+        };
+    }
+
     public function tookPart(): bool
     {
         return $this === self::Registered || $this === self::Present;

@@ -55,6 +55,25 @@
     }
   }
 
+  // The host's card comes first on a phone, and on top of the right column from tablet.
+  &__columns--host {
+    @include from('tablet') {
+      grid-template-rows: auto 1fr;
+    }
+  }
+
+  &__columns--host &__main {
+    @include from('tablet') {
+      grid-area: 1 / 1 / span 2;
+    }
+  }
+
+  &__columns--host &__host {
+    @include from('tablet') {
+      grid-area: 1 / 2;
+    }
+  }
+
   &__panel {
     @include squircle(var(--radius-sm));
 
@@ -138,8 +157,13 @@
 
   &__section,
   &__impact,
+  &__host,
   &__welcome {
     padding: var(--cleanup-pad);
+  }
+
+  &__wrap-up {
+    margin-block-start: var(--spacing-md);
   }
 
   &__impact {

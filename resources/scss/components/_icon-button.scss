@@ -25,6 +25,15 @@
     background-color: var(--icon-button-bg-hover);
   }
 
+  &--primary {
+    --icon-button-bg-hover: var(--color-bg-primary-hover);
+    --icon-button-fg: var(--color-text-inverse);
+
+    &:not(:hover, :disabled, [aria-disabled='true']) {
+      background-color: var(--color-bg-primary);
+    }
+  }
+
   &--secondary {
     --icon-button-bg-hover: var(--color-bg-accent-subtle);
     --icon-button-border: var(--color-border-primary);
