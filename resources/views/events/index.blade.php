@@ -1,4 +1,12 @@
-<x-layouts.app flush>
+<x-layouts.app
+    title="Events"
+    :preview="[
+        'title' => 'Events',
+        'text' => 'Find a cleanup or collection drive near you. Sign up in a minute, no account needed.',
+        'image' => asset('images/brand/share.jpg'),
+    ]"
+    flush
+>
     <x-page-header
         title="Events"
         :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Events', 'href' => route('events.index')]]"
@@ -46,6 +54,7 @@
                             :image="$event->image_url ?? asset('images/home/event-beach.webp')"
                             :alt="$event->title"
                             :tags="$event->tags"
+                            :level="2"
                         />
                     </div>
                 @empty
@@ -59,8 +68,8 @@
             </div>
         </div>
         <section class="tw:flex tw:flex-col tw:items-center tw:gap-3 tw:border-t tw:border-(--color-border-subtle) tw:pt-8 tw:text-center">
-            <p class="field__label">Haven't found a suitable event? Make your own</p>
-            <x-button variant="secondary" :href="route('host.events.create')">here</x-button>
+            <p class="field__label">Haven't found a suitable event?</p>
+            <x-button variant="secondary" :href="route('host.events.create')">Host your own event</x-button>
         </section>
     </div>
 </x-layouts.app>

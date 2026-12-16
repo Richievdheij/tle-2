@@ -30,7 +30,7 @@
 <article {{ $attributes->class('event-card') }}>
     <div class="event-card__media">
         @if ($image)
-            <img class="event-card__photo" src="{{ $image }}" alt="{{ $alt }}" loading="lazy">
+            <img class="event-card__photo" src="{{ $image }}" alt="{{ $alt }}" width="960" height="640" loading="lazy">
         @endif
 
         @if ($badge)
