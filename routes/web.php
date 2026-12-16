@@ -79,4 +79,4 @@ Route::prefix('events/{event}/join')
         Route::post('/', [EventParticipantController::class, 'store'])->middleware('throttle:6,1')->name('store');
     });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

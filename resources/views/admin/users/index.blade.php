@@ -26,6 +26,7 @@
                         @if ($user->id !== auth()->id() && in_array($user->role, ['support', 'supporter'], true))
                             <form method="POST" action="{{ route('admin.users.update-role', $user) }}">
                                 @method('PATCH')
+                                @csrf
 
                                 <input type="hidden" name="role"
                                        value="{{ $user->role === 'support' ? 'supporter' : 'support' }}">
@@ -40,6 +41,6 @@
             @endforeach
         </x-table>
 
-        {{ $users->links() }}
+        <x-pagination :paginator="$users" />
     </div>
 </x-layouts.app>
