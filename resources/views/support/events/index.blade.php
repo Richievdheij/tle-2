@@ -3,6 +3,7 @@
         title="Review events"
         intro="Hosts submitted these events. Open one to check every detail before you approve or reject it."
         :crumbs="[['label' => 'Dashboard', 'href' => route('dashboard')], ['label' => 'Review events']]"
+        :back="false"
     >
         <x-slot:details>
             <x-tag :tone="$events->isEmpty() ? 'success' : 'warning'" :icon="$events->isEmpty() ? 'check' : 'spinner'">{{ $events->count() }} waiting for review</x-tag>
