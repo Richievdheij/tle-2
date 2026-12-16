@@ -63,7 +63,7 @@ Route::middleware('auth')->group(function (): void {
 });
 
 Route::get('/events/{event}/impact', [EventImpactController::class, 'show'])->name('events.impact');
-Route::get('/events/{event}/impact/report', [EventImpactController::class, 'report'])->name('events.impact.report');
+Route::get('/events/{event}/impact/report', [EventImpactController::class, 'report'])->middleware('throttle:30,1')->name('events.impact.report');
 Route::get('/events/{event}/impact/qr', [EventShareController::class, 'qr'])->name('events.impact.qr');
 Route::get('/events/{event}/share-image', [EventShareController::class, 'image'])->name('events.share-image');
 Route::get('/events/{event}/calendar.ics', EventCalendarController::class)->name('events.calendar');

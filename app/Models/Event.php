@@ -212,6 +212,16 @@ class Event extends Model
     }
 
     /**
+     * The event to invite people to after this one: the host's own next one, or else the soonest one of anybody.
+     */
+    public function nextEvent(): ?self
+    {
+        $others = self::query()->upcoming()->whereKeyNot($this->id);
+
+        return (clone $others)->whereBelongsTo($this->host, 'host')->first() ?? $others->first();
+    }
+
+    /**
      * Approved events that have not started yet, the soonest first.
      *
      * @param  Builder<self>  $query

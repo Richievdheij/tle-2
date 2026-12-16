@@ -6,11 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use App\Support\Events\CoverPhoto;
-use BaconQrCode\Common\ErrorCorrectionLevel;
-use BaconQrCode\Renderer\Color\Rgb;
-use BaconQrCode\Renderer\GDLibRenderer;
-use BaconQrCode\Renderer\RendererStyle\Fill;
-use BaconQrCode\Writer;
+use App\Support\Events\QrCode;
 use GdImage;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
@@ -33,10 +29,7 @@ class EventShareController extends Controller
         Gate::authorize('view', $event);
         abort_if($event->results?->published_at === null, 404);
 
-        $renderer = new GDLibRenderer(self::QR_SIZE, fill: Fill::uniformColor(new Rgb(255, 255, 255), new Rgb(0, 55, 85)));
-        $code = new Writer($renderer)->writeString(route('events.impact', $event), ecLevel: ErrorCorrectionLevel::M());
-
-        return response($code, 200, [
+        return response(QrCode::png(route('events.impact', $event), self::QR_SIZE), 200, [
             'Content-Type' => 'image/png',
             'Content-Disposition' => 'inline; filename="qr-oceancleanse-'.Str::slug($event->title).'.png"',
         ]);
