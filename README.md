@@ -33,7 +33,7 @@ De site is in het Engels. Er zijn drie rollen (`users.role`) plus de gast:
 | ----------- | ---------------------------------------------------------------------- |
 | Gast        | Events bekijken, zich aanmelden voor een event, impactpagina's lezen   |
 | `supporter` | Alles van de gast, plus zelf events hosten en een eigen event afronden |
-| `support`   | Alles van de supporter, plus events beoordelen: goedkeuren of afwijzen |
+| `support`   | Alles van de supporter, plus events beoordelen en donaties beheren     |
 | `admin`     | Alles van support, plus elk event op elk moment afronden               |
 
 **Host is geen rol.** Wie een event aanmaakt, is de host van dat event
@@ -65,15 +65,16 @@ Wie wat mag, staat in [docs/policy.md](docs/policy.md).
 events zoeken en filteren, een event hosten, de review door support, aanmelden
 voor een event (met of zonder account), een event in je agenda zetten, een event
 afronden met foto's en resultaten, de bedankmail, de impactpagina en het
-impactrapport als PDF.
+impactrapport als PDF. Met een account ook: eenmalig of maandelijks doneren
+(gesimuleerd), je donaties en bewijzen als PDF, en support die maandelijkse
+donaties beheert. Zie [docs/donations.md](docs/donations.md).
 
 **Nog niet gebouwd:**
 
-- **Doneren.** De tables `donations` en `subscriptions` en hun models bestaan,
-  en de seeders vullen ze met dummy data voor de impact-cijfers. Er is nog geen
-  donatiepagina: de knop "Donate" op de homepage wijst naar `/donate`, en die
-  route bestaat niet.
-- **Echte betalingen.** Er is geen betaalprovider gekoppeld.
+- **Doneren als gast of namens een bedrijf.** Doneren kan nu alleen met een
+  account, en zonder bedrijfsnaam, KvK-nummer en factuurnummer.
+- **Echte betalingen.** Er is geen betaalprovider gekoppeld: een donatie wordt
+  gesimuleerd en telt niet mee in de impact-cijfers.
 - **Een event annuleren of verwijderen.** Een event eindigen kan wel, door het
   af te ronden. Hoe annuleren moet werken, staat in
   [docs/policy.md](docs/policy.md#cancelling-an-event-not-built-yet).
@@ -211,7 +212,7 @@ Larastan (level 9).
 | `app/Http/Controllers/`         | Publieke pagina's en het dashboard                             |
 | `app/Http/Controllers/Host/`    | Een event afronden: resultaten, foto's en ontvangers           |
 | `app/Http/Controllers/Support/` | Events beoordelen                                              |
-| `app/Policies/EventPolicy.php`  | Wie wat mag met een event                                      |
+| `app/Policies/`                 | Wie wat mag met een event of een maandelijkse donatie          |
 | `app/Models/`                   | Event, deelnemers, resultaten, foto's, tags, donaties, users   |
 | `app/Support/Events/`           | Impact-cijfers, deelbericht, PDF-rapport, QR-code en agenda    |
 | `resources/views/`              | Blade: layouts, partials en anonieme components                |
