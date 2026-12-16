@@ -26,7 +26,7 @@ git pull
 
 git switch -c feature/12                # one issue, one branch
 # ... work, committing as you go ...
-composer verify                         # about five seconds
+composer verify                         # about 20 seconds
 git push -u origin feature/12
 # open a pull request into develop
 ```
@@ -64,12 +64,14 @@ fix/27
 hotfix/31
 ```
 
+Work without an issue gets a short name instead, such as `fix/logo-contrast`.
+
 Keep a branch small enough that it merges within a few days. A branch that lives
 for three weeks stops being a branch and becomes a second project.
 
 ## How this connects to the toolchain
 
-- **`composer verify` before every push.** Run it yourself; it takes about five
+- **`composer verify` before every push.** Run it yourself; it takes about 20
   seconds. There are no git hooks.
 - **`composer commit-messages` judges what your branch adds.** It resolves the range
   against `origin/develop` or `origin/main`, so it reports on your commits and not
@@ -96,7 +98,6 @@ Sometimes two people genuinely need the same branch. Then:
 ## The one deliberate exception
 
 In the last 72 hours before a deadline, working-but-red beats blocked-and-clean.
-`git push --no-verify` skips the local gate, and CI still runs on the release
-into `main`. This is agreed out
+Nothing blocks a push, and CI still runs on the release into `main`. This is agreed out
 loud, in advance, so that nobody has to ask permission at the worst moment. See
 [toolchain.md](toolchain.md).

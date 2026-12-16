@@ -3,8 +3,8 @@
 
     <x-field name="email" type="email" label="Email address" hint="We send your receipts here." required />
 
-    Props: name (required), label (defaults to name), type (default text), value (old($name) wins), hint, error (defaults to the bag's error for name), id (defaults to name), bag (error bag, for validateWithBag), mark (a red star: required), maxlength (adds the character counter, red at the limit), flush (no space below).
-    Other attributes (required, autocomplete, placeholder, disabled) land on the <input>.
+    Props: name (required), label (defaults to name), type (default text), value (old($name) wins), hint, error (defaults to the bag's error for name), id (defaults to name), bag (error bag, for validateWithBag; old($name) then only counts when that bag has errors), mark (a red star: required), maxlength (adds the character counter, red at the limit), flush (no space below). Type password always gets a button that shows what was typed.
+    Other attributes (required, autocomplete, placeholder, disabled) land on the <input>. Clearing a saved value shows that value as the placeholder.
 --}}
 @props([
     'name',
@@ -25,7 +25,9 @@
     $fieldErrors = $errors->getBag($bag);
     $message = $error ?? ($fieldErrors->has($name) ? $fieldErrors->first($name) : null);
     $hasError = $message !== null;
-    $text = old($name, $value);
+    // A form with its own bag takes back its old input only when that form failed.
+    $text = $bag === 'default' || $fieldErrors->any() ? old($name, $value) : $value;
+    $placeholder = filled($value) && $type !== 'password' ? $value : $attributes->get('placeholder');
     $describedBy = array_filter([
         $hint && ! $hasError ? $id.'-hint' : null,
         $hasError ? $id.'-error' : null,
@@ -42,15 +44,28 @@
         @endif
     </div>
 
-    <input
-        {{ $attributes->class('field__control') }}
-        id="{{ $id }}"
-        name="{{ $name }}"
-        type="{{ $type }}"
-        value="{{ $text }}"
-        @if ($hasError) aria-invalid="true" @endif
-        @if ($describedBy) aria-describedby="{{ implode(' ', $describedBy) }}" @endif
-    >
+    <div class="field__box">
+        <input
+            {{ $attributes->except('placeholder')->class('field__control') }}
+            id="{{ $id }}"
+            name="{{ $name }}"
+            type="{{ $type }}"
+            value="{{ $text }}"
+            @if (filled($placeholder)) placeholder="{{ $placeholder }}" @endif
+            @if ($hasError) aria-invalid="true" @endif
+            @if ($describedBy) aria-describedby="{{ implode(' ', $describedBy) }}" @endif
+        >
+
+        @if ($type === 'password')
+            {{-- Hidden until password-reveal.js runs: without script the button does nothing. --}}
+            <span class="field__reveal" data-password-reveal hidden>
+                <button class="icon-button" type="button" aria-controls="{{ $id }}" aria-label="Show password">
+                    <span data-when="hidden"><x-icon name="eye" /></span>
+                    <span data-when="shown" hidden><x-icon name="eye-off" /></span>
+                </button>
+            </span>
+        @endif
+    </div>
 
     @if ($hasError)
         <p class="field__error" id="{{ $id }}-error">{{ $message }}</p>

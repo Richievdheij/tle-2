@@ -8,15 +8,15 @@ Seeders populate the database with example data, making it easier to develop and
 
 Run any outstanding migrations:
 
-​`bash
+```bash
 php artisan migrate
-​`
+```
 
 If the seed data includes images stored on the public disk, create the storage link:
 
-​`bash
+```bash
 php artisan storage:link
-​`
+```
 
 You normally need to create this link only once per local installation.
 
@@ -26,9 +26,9 @@ You normally need to create this link only once per local installation.
 
 Run the seeders registered in `DatabaseSeeder`:
 
-​`bash
+```bash
 php artisan db:seed
-​`
+```
 
 They run in the order defined in `DatabaseSeeder`.
 
@@ -36,9 +36,9 @@ They run in the order defined in `DatabaseSeeder`.
 
 For example, to run only the user seeder:
 
-​`bash
+```bash
 php artisan db:seed --class=UserSeeder
-​`
+```
 
 Running the seeders again is safe: accounts are only created when their email is free, and the event seeder skips a database that already has events. To start over with fresh test data:
 
@@ -50,11 +50,11 @@ php artisan migrate:fresh --seed
 
 Every account has the password `password`.
 
-| Account               | Role      | What you can try                                                 |
-| --------------------- | --------- | ---------------------------------------------------------------- |
-| `test@example.com`    | supporter | Host your own events, join other events, wrap up a running event |
-| `support@example.com` | support   | Review events: approve or reject them                            |
-| `admin@example.com`   | admin     | Review events, host events and wrap up a running event           |
+| Account               | Role      | What you can try                                                         |
+| --------------------- | --------- | ------------------------------------------------------------------------ |
+| `test@example.com`    | supporter | Host your own events, join other events, wrap up a running event, donate |
+| `support@example.com` | support   | Review events: approve or reject them; manage monthly donations          |
+| `admin@example.com`   | admin     | Everything support can, wrap up any event, and decide who is support     |
 
 `sanne@`, `mo@` and `lotte@example.com` are other hosts, so the events page and the review queue have content.
 
@@ -76,7 +76,20 @@ The other hosts add events to join (with room, full, without a limit and empty) 
 Log in as `admin@example.com` and follow one event from start to end:
 
 1. **Host it**: `/host/events/create` (or "Host an event" on the homepage). Fill in the form and request a review.
-2. **Review it**: Dashboard → "Events awaiting review" → **Review** → **Approve event** → confirm in the modal. The event is now on `/events`.
-3. **Join it**: open the event on `/events` → **Join event**. Try it as a guest too, in a private window.
-4. **Wrap it up**: Dashboard → "Your events" → **Wrap up** on the harbour cleanup that is running. Write the summary and the thank-you, choose who gets it, add results and photos, then **Publish**.
-5. **See the impact**: publishing opens `/events/{id}/impact`; the event page then links to it with "See what we achieved".
+2. **Review it**: account menu → **Review events** → **Review** → **Approve event** → confirm in the modal. The event is now on `/events`.
+3. **Join it**: open the event on `/events` → **Join for free** → **Join event**. Try it as a guest too, in a private window.
+4. **Wrap it up**: Dashboard → "Events you host" → **Wrap up** on the harbour cleanup that is running. Write the summary and the thank-you, choose who gets it, add results and photos, then **Publish**. Nobody gets the mail until you choose them; locally it lands in `laravel.log` in `storage/logs/`.
+5. **See the impact**: publishing opens `/events/{id}/impact`; the event page then links to it with **See our impact**. Share it from there, or choose **Download report** for the PDF.
+
+## Donations in a demo
+
+1. **Donate**: log in as `test@example.com` → **Donate** → choose **Monthly** and an amount → **Simulate donation**.
+2. **See it**: **My donations** shows the plan and the history. Download a receipt or the PDF of the whole year.
+3. **Change it**: change the amount, pause it or cancel it on the same page.
+4. **Help a donor**: log in as `support@example.com` → account menu → **Manage donations** → **Manage**. Every change is saved under **Change history**.
+
+## Managing users in a demo
+
+1. **Give a role**: log in as `admin@example.com` → account menu → **Manage users** → **Make support** next to a supporter.
+2. **See the difference**: log in as that person. The account menu now has **Manage donations** and **Review events**.
+3. **Take it away**: back as the admin, choose **Remove support access**. Your own account has no button, so you cannot lock yourself out.

@@ -4,6 +4,7 @@
     <x-alert tone="success" title="Change saved">Your monthly gift is now €15.00.</x-alert>
 
     Props: tone: info|success|warning|error, title, dismissible (default true; closed by resources/js/app.js), variant: success|danger (legacy alias for tone).
+    Optional $actions slot renders buttons below the text.
     Role follows the tone (alert for error/warning, status otherwise) unless you pass role.
 --}}
 @props([
@@ -30,6 +31,10 @@
         @endif
 
         <div class="alert__text">{{ $slot }}</div>
+
+        @isset($actions)
+            <div>{{ $actions }}</div>
+        @endisset
     </div>
 
     @if ($dismissible)

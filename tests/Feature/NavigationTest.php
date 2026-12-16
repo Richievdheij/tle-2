@@ -29,6 +29,18 @@ it('shows a signed-in user the user menu with their profile and log out', functi
         ->assertDontSeeHtml('href="'.route('login').'"');
 });
 
+it('links only icons that exist and are not empty', function (): void {
+    preg_match_all('#<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"#', (string) get('/')->getContent(), $links);
+    preg_match_all('#"src": "([^"]+)"#', (string) file_get_contents(public_path('manifest.json')), $icons);
+    $files = [...array_map(fn (string $url): string => (string) parse_url($url, PHP_URL_PATH), $links[1]), ...$icons[1]];
+
+    expect($files)->toHaveCount(7);
+
+    foreach ($files as $file) {
+        expect((int) @filesize(public_path($file)))->toBeGreaterThan(0, $file);
+    }
+});
+
 it('marks the current page in the navigation', function (): void {
     $user = User::factory()->create();
 
@@ -40,20 +52,19 @@ it('marks the current page in the navigation', function (): void {
 it('renders a navigation link whose route does not exist yet as a placeholder', function (): void {
     $html = get('/')->getContent();
 
-    expect(Route::has('projects.index'))->toBeFalse()
-        ->and($html)->toContain('Projects')
-        ->and($html)->toMatch('#<a\s+class="nav-link"\s*>\s*<span class="nav-link__label">Projects</span>#');
+    expect(Route::has('faq'))->toBeFalse()
+        ->and($html)->toMatch('#<a\s+class="footer-link footer-link--link"\s*>FAQ</a>#');
 });
 
 it('links a navigation entry as soon as its route exists', function (): void {
-    Route::get('/projecten', fn (): string => '')->name('projects.index');
+    Route::get('/questions', fn (): string => '')->name('faq');
     Route::getRoutes()->refreshNameLookups();
 
-    get('/')->assertSeeHtml('href="'.url('/projecten').'"');
+    get('/')->assertSeeHtml('href="'.url('/questions').'"');
 });
 
 it('carries the same links in the hamburger menu', function (): void {
-    get('/')->assertSeeHtmlInOrder(['class="mobile-menu"', 'Projects', 'Events', 'Donate', 'href="'.route('login').'"']);
+    get('/')->assertSeeHtmlInOrder(['class="mobile-menu"', 'Events', 'Donate', 'href="'.route('login').'"']);
 });
 
 it('fills the footer with the link columns and the copyright', function (): void {

@@ -27,9 +27,22 @@ enum ParticipantStatus: string
     public function tone(): string
     {
         return match ($this) {
-            self::Registered, self::Present => 'success',
+            self::Registered => 'info',
+            self::Present => 'success',
             self::Cancelled => 'neutral',
             self::NoShow => 'error',
+        };
+    }
+
+    /**
+     * The icon of its <x-tag>, for the statuses that are final.
+     */
+    public function icon(): ?string
+    {
+        return match ($this) {
+            self::Registered => null,
+            self::Present => 'check',
+            self::Cancelled, self::NoShow => 'close',
         };
     }
 

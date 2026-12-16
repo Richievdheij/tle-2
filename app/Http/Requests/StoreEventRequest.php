@@ -24,7 +24,7 @@ class StoreEventRequest extends FormRequest
             'starts_at' => ['required', 'date_format:H:i'],
             'ends_at' => ['required', 'date_format:H:i', 'after:starts_at'],
             'capacity' => ['nullable', 'integer', 'min:1', 'max:10000'],
-            'img_link' => ['required', 'image', 'max:2048'],
+            'img_link' => ['nullable', 'image', 'max:2048'],
             'goal' => ['required', 'string', 'max:255'],
             'impact' => ['required', 'string', 'max:500'],
             'tags' => ['array'],
@@ -53,11 +53,10 @@ class StoreEventRequest extends FormRequest
         return Date::parse($this->string('date').' '.$this->string('ends_at'));
     }
 
-    public function coverImage(): UploadedFile
+    public function coverImage(): ?UploadedFile
     {
         $image = $this->file('img_link');
-        abort_unless($image instanceof UploadedFile, 422);
 
-        return $image;
+        return $image instanceof UploadedFile ? $image : null;
     }
 }

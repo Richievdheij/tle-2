@@ -13,7 +13,6 @@ return [
 
     // The navbar links.
     'main' => [
-        ['label' => 'Projects', 'route' => 'projects.index', 'active' => 'projects.*'],
         ['label' => 'Events', 'route' => 'events.index', 'active' => 'events.*'],
         ['label' => 'Donate', 'route' => 'donate', 'active' => 'donate*'],
     ],
@@ -23,13 +22,14 @@ return [
         ['label' => 'My profile', 'route' => 'profile.edit', 'active' => 'profile.*', 'icon' => 'user'],
         ['label' => 'My donations', 'route' => 'donations.index', 'active' => 'donations.*', 'icon' => 'download'],
         ['label' => 'My events', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'calendar'],
+        ['label' => 'Manage donations', 'route' => 'support.donations.index', 'active' => 'support.donations.*', 'icon' => 'heart', 'roles' => ['support', 'admin']],
         ['label' => 'Review events', 'route' => 'support.events.index', 'active' => 'support.events.*', 'icon' => 'calendar', 'roles' => ['support', 'admin']],
+        ['label' => 'Manage users', 'route' => 'admin.users.index', 'active' => 'admin.users.*', 'icon' => 'user', 'roles' => ['admin']],
     ],
 
     // The footer's link columns, keyed by heading.
     'footer' => [
         'Discover' => [
-            ['label' => 'Projects', 'route' => 'projects.index'],
             ['label' => 'Events', 'route' => 'events.index'],
             ['label' => 'Donate', 'route' => 'donate'],
         ],

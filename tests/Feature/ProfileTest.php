@@ -113,3 +113,11 @@ it('reopens the delete dialog with the error after a wrong password', function (
         ->from('/profile')
         ->followingRedirects()->delete('/profile', ['password' => 'wrong-password'])->assertSeeHtml('data-modal-show')->assertSeeHtml('id="delete_user_password-error"')->assertDontSeeHtml('id="update_password_password-error"');
 });
+
+it('sends a token with every form, because over http Laravel refuses a form without one', function (): void {
+    $html = (string) actingAs(User::factory()->create())->get('/profile')->assertOk()->getContent();
+
+    preg_match_all('/<form[^>]*method="POST".*?<\/form>/s', $html, $forms);
+
+    expect($forms[0])->not->toBeEmpty()->each->toContain('name="_token"');
+});

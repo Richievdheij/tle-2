@@ -29,12 +29,12 @@ op dummy data en gebruikt geen echt geld en geen echte betaalgegevens.
 
 De site is in het Engels. Er zijn drie rollen (`users.role`) plus de gast:
 
-| Wie         | Wat je kunt                                                               |
-| ----------- | ------------------------------------------------------------------------- |
-| Gast        | Events bekijken, zich aanmelden voor een event, impactpagina's lezen      |
-| `supporter` | Alles van de gast, plus zelf events hosten en een eigen event afronden    |
-| `support`   | Events beoordelen: goedkeuren of afwijzen                                 |
-| `admin`     | Events beoordelen, zelf events hosten en elk event op elk moment afronden |
+| Wie         | Wat je kunt                                                                        |
+| ----------- | ---------------------------------------------------------------------------------- |
+| Gast        | Events bekijken, zich aanmelden voor een event, impactpagina's lezen               |
+| `supporter` | Alles van de gast, plus doneren, zelf events hosten en een eigen event afronden    |
+| `support`   | Alles van de supporter, plus events beoordelen en donaties beheren                 |
+| `admin`     | Alles van support, plus elk event op elk moment afronden en bepalen wie support is |
 
 **Host is geen rol.** Wie een event aanmaakt, is de host van dat event
 (`events.host_id`).
@@ -53,25 +53,59 @@ review ──▶ published ──▶ (begonnen) ──▶ ended
    begint of vol zit.
 4. Zodra het begonnen is, rondt de host het af ("wrap up"): samenvatting,
    bedankje, resultaten en foto's. Publiceren zet het op `ended`.
-5. De impactpagina (`/events/{id}/impact`) laat zien wat het event opleverde.
+5. De impactpagina (`/events/{id}/impact`) laat zien wat het event opleverde. Die is te
+   delen via social media, mail, een link of een QR-code, en te downloaden als
+   PDF-rapport.
 
 Wie wat mag, staat in [docs/policy.md](docs/policy.md).
 
 ## Stand van zaken
 
-**Werkt:** registreren en inloggen, profiel, events zoeken en filteren, een
-event hosten, de review door support, aanmelden voor een event (met of zonder
-account), een event afronden met foto's en resultaten, en de impactpagina.
+**Werkt:** registreren en inloggen, een vergeten wachtwoord resetten, profiel,
+events zoeken en filteren, een event hosten, de review door support, aanmelden
+voor een event (met of zonder account), een event in je agenda zetten, een event
+afronden met foto's en resultaten, de bedankmail, de impactpagina en het
+impactrapport als PDF.
+
+**Doneren werkt ook**, met een account: eenmalig of maandelijks, je donaties
+bekijken, een bewijs of jaaroverzicht als PDF, en een maandelijkse donatie
+wijzigen, pauzeren of stoppen. Support kan dat voor een donateur doen. De
+betaling is gesimuleerd: er wordt nooit geld afgeschreven. Hoe het werkt, staat
+in [docs/donations.md](docs/donations.md).
+
+**Gebruikers beheren** kan als admin, via **Manage users** in het accountmenu.
+Je ziet daar alle accounts met hun rol, en maakt iemand support of haalt dat weer
+weg. De rol van een admin verander je alleen in de database, zie
+[Naar productie](#naar-productie).
 
 **Nog niet gebouwd:**
 
-- **Doneren.** De tables `donations` en `subscriptions` en hun models bestaan,
-  en de seeders vullen ze met dummy data voor de impact-cijfers. Er is nog geen
-  donatiepagina: de knop "Donate" op de homepage wijst naar `/donate`, en die
-  route bestaat niet.
-- **Echte betalingen.** Er is geen betaalprovider gekoppeld.
-- **Echte mail.** Lokaal gaan mails naar het logbestand (zie
-  [Accounts en e-mail](#accounts-en-e-mail)). E-mailverificatie staat uit.
+- **Doneren als gast of namens een bedrijf.** Doneren kan nu alleen met een
+  account, en zonder bedrijfsnaam, KvK-nummer en factuurnummer.
+- **Echte betalingen.** Er is geen betaalprovider gekoppeld: een donatie wordt
+  gesimuleerd en telt niet mee in de impact-cijfers.
+- **Een reden bij het afwijzen.** Support kan een event afwijzen, maar geen reden
+  invullen. De host ziet op het dashboard alleen dat het is afgewezen, en krijgt
+  ook bij goedkeuring geen apart bericht.
+- **Supporters opzoeken die nooit doneerden.** Onder **Manage donations** vindt
+  support alleen mensen met een donatie.
+- **Een event annuleren of verwijderen.** Een event eindigen kan wel, door het
+  af te ronden. Hoe annuleren moet werken, staat in
+  [docs/policy.md](docs/policy.md#cancelling-an-event-not-built-yet).
+- **Een event wijzigen, en je afmelden.** De regel wie een event mag wijzigen
+  staat al in `EventPolicy`, de pagina's bestaan nog niet.
+- **Een account verwijderen na een aanmelding.** Dat geeft nu een fout zodra
+  iemand een event host, zich voor een event heeft aangemeld of een betaalde
+  donatie heeft. Zie [docs/erd.md](docs/erd.md#als-een-user-het-account-verwijdert).
+- **Een adminomgeving met cijfers.** De admin gebruikt losse pagina's in het
+  accountmenu. Een eigen startpagina en een overzicht van alle impact en donaties
+  zijn er nog niet.
+- **Events op de homepage.** De drie events onder "Upcoming events" staan vast
+  in `home.blade.php`. De echte events staan op `/events`.
+- **Over ons, contact, FAQ, privacy, cookies en toegankelijkheid.** De links
+  staan in de footer, de pagina's bestaan nog niet. Maak je er een met de
+  route-naam uit `config/navigation.php`, dan werkt de link vanzelf.
+- **E-mailverificatie.** Staat uit, zie [Accounts en e-mail](#accounts-en-e-mail).
 
 ## Snel starten
 
@@ -132,8 +166,8 @@ Setup seedt deze accounts. Allemaal met het wachtwoord `password`.
 | Account               | Rol       | Hiermee probeer je                                  |
 | --------------------- | --------- | --------------------------------------------------- |
 | `test@example.com`    | supporter | Events hosten, aanmelden, een lopend event afronden |
-| `support@example.com` | support   | Events beoordelen: goedkeuren of afwijzen           |
-| `admin@example.com`   | admin     | Beoordelen, hosten en elk event afronden            |
+| `support@example.com` | support   | Events beoordelen en donaties beheren               |
+| `admin@example.com`   | admin     | Alles van support, elk event afronden, rollen geven |
 
 `sanne@`, `mo@` en `lotte@example.com` zijn andere hosts, zodat de eventpagina
 en de review-wachtrij gevuld zijn. Welke events er klaarstaan en een demo van
@@ -180,6 +214,7 @@ seconde als er niets veranderd is. Er zijn geen git hooks: git doet alleen git.
 | Een fout over een ontbrekende table of column | `php artisan migrate`                                                                 |
 | Mails of links wijzen naar de verkeerde URL   | `composer run setup` zet `APP_URL` op de Herd-URL                                     |
 | Foto's laden niet                             | `php artisan storage:link`                                                            |
+| Een formulier geeft "419 Page Expired"        | Zet `@csrf` in het formulier; zonder https is dat nodig                               |
 | `npm run dev` start niet                      | Check dat `node -v` 24 of hoger is en draai `composer run refresh`                    |
 
 ## Hoe de code in elkaar zit
@@ -191,20 +226,22 @@ Larastan (level 9).
 
 | Pad                             | Wat er staat                                                   |
 | ------------------------------- | -------------------------------------------------------------- |
-| `routes/web.php`                | Alle pagina's, gegroepeerd: publiek, ingelogd, host en support |
-| `app/Http/Controllers/`         | Publieke pagina's en het dashboard                             |
+| `routes/web.php`                | Alle pagina's: publiek, ingelogd, host, support en admin       |
+| `app/Http/Controllers/`         | Publieke pagina's, het dashboard, profiel en donaties          |
 | `app/Http/Controllers/Host/`    | Een event afronden: resultaten, foto's en ontvangers           |
 | `app/Http/Controllers/Support/` | Events beoordelen                                              |
-| `app/Policies/EventPolicy.php`  | Wie wat mag met een event                                      |
+| `app/Http/Controllers/Admin/`   | Gebruikers en hun rol beheren                                  |
+| `app/Policies/`                 | Wie wat mag met een event, maandelijkse donatie of gebruiker   |
 | `app/Models/`                   | Event, deelnemers, resultaten, foto's, tags, donaties, users   |
-| `app/Support/Events/`           | De impact-cijfers van een event                                |
+| `app/Support/Events/`           | Impact-cijfers, deelbericht, PDF-rapport, QR-code en agenda    |
 | `resources/views/`              | Blade: layouts, partials en anonieme components                |
+| `resources/views/reports/`      | De inhoud van de PDF's: het impactrapport en de donaties       |
 | `resources/scss/`               | Het design system: tokens, base, layout, components, utilities |
 | `resources/css/`                | Gewone CSS, voor wie liever geen SCSS schrijft                 |
 | `database/`                     | Migrations, factories en seeders                               |
 | `tests/`                        | Pest: Unit-, Feature-, Arch- en Browser-tests                  |
 | `scripts/`                      | De checks en de hulpscripts achter de composer scripts         |
-| `docs/`                         | Datamodel, policies, seeding, branching, Tailwind en toolchain |
+| `docs/`                         | Datamodel, policies, donaties, seeding, branching en meer      |
 
 **Datamodel.** Het actuele ERD staat in [docs/erd.md](docs/erd.md) en wordt uit
 de migrations gegenereerd. `php artisan erd:generate` tekent het opnieuw na een
@@ -217,7 +254,14 @@ migration; `composer test` faalt zolang het niet klopt.
 | `routes/auth.php`                         | Alle auth-routes                        |
 | `app/Http/Controllers/Auth/`              | Eén controller per flow                 |
 | `app/Http/Requests/Auth/LoginRequest.php` | Inloggen, maximaal vijf pogingen        |
+| `app/Providers/AppServiceProvider.php`    | De limieten voor wachtwoord resetten    |
+| `app/Listeners/SendThankYouEmails.php`    | Wie de bedankmail van een event krijgt  |
+| `app/Mail/`, `resources/views/mail/`      | De bedankmail zelf                      |
 | `resources/views/auth/`, `profile/`       | De pagina's, op de guest- en app-layout |
+
+De site verstuurt twee mails: de link om een wachtwoord te resetten, en het
+bedankje als een host een event voor het eerst publiceert. Beide gaan weg nadat
+de pagina is getoond, dus een queue worker is niet nodig.
 
 **Mail lokaal.** `.env.example` zet `MAIL_MAILER=log`: er wordt niets verstuurd,
 de mails komen in `laravel.log` in `storage/logs/`. Vind een link met:
@@ -250,6 +294,10 @@ is.
    </x-layouts.app>
    ```
 
+   Geef met `:preview` een titel, tekst en afbeelding mee als de pagina een
+   eigen omschrijving nodig heeft in Google en in een gedeelde link.
+   `events/index.blade.php` is een voorbeeld.
+
 3. Kies components uit `resources/views/components/`. Bovenaan elk bestand
    staat hoe je hem gebruikt en welke props hij heeft.
 4. Extra styling? Zet het in `resources/css/app.css` (gewone CSS), of maak
@@ -263,23 +311,47 @@ vertaallaag.
 
 ## Tests en checks
 
-| Commando          | Wat het doet                                                        |
-| ----------------- | ------------------------------------------------------------------- |
-| `composer test`   | Unit-, Feature- en Arch-tests                                       |
-| `composer verify` | Opmaak, lint, statische analyse en tests: draai dit vóór het pushen |
-| `composer ci`     | Alles wat CI draait                                                 |
+| Commando          | Wat het doet                                                           |
+| ----------------- | ---------------------------------------------------------------------- |
+| `composer test`   | Unit-, Feature- en Arch-tests                                          |
+| `composer verify` | Opmaak, lint, statische analyse, tests en build: draai vóór het pushen |
+| `composer ci`     | Alles wat CI draait                                                    |
 
 CI draait alleen op de release-pull request van `develop` naar `main`. Waarom
 elke check bestaat en wat hij bewust niet doet: [docs/toolchain.md](docs/toolchain.md).
 
 ## Naar productie
 
-1. Maak de `.env` van de server op basis van `.env.production.example`.
-   `node scripts/env.mjs production` helpt daarbij en weigert te stoppen zolang
-   een verplichte waarde leeg is.
-2. Installeer en bouw: `composer install --no-dev --optimize-autoloader`,
+1. Installeer en bouw: `composer install --no-dev --optimize-autoloader`,
    `npm ci` en `npm run build`.
-3. Draai `php artisan migrate --force` en `php artisan storage:link`.
+2. Kopieer `.env.production.example` naar `.env` op de server en vul elke lege
+   waarde in. De `APP_KEY` maak je met `php artisan key:generate --show`.
+3. Vul de `MAIL_*`-waarden in met je eigen mailaccount. Het team gebruikt Gmail:
+   host `smtp.gmail.com`, poort `587`, en het adres als `MAIL_USERNAME` en
+   `MAIL_FROM_ADDRESS`. Het app-wachtwoord van het teamaccount vraag je aan
+   Richie. Gaat er iets mis met een mail, dan staat dat in `storage/logs/`.
+4. Draai `php artisan migrate --force` en `php artisan storage:link`.
+5. Zet de tags klaar waar de events op filteren:
+   `php artisan db:seed --class=TagSeeder --force`.
+6. Maak de eerste admin: registreer een account op de site en geef het de rol.
+
+   ```bash
+   php artisan tinker --execute 'App\Models\User::where("email", "jij@example.com")->update(["role" => "admin"]);'
+   ```
+
+   Daarna maakt deze admin anderen support via **Manage users**. Nog een admin
+   toevoegen kan alleen met het commando hierboven.
+
+7. Zet de scheduler aan, anders lopen de maandelijkse donaties niet door. Voeg
+   deze regel toe met `crontab -e`:
+
+   ```bash
+   * * * * * cd /pad/naar/tle-2 && php artisan schedule:run >> /dev/null 2>&1
+   ```
+
+**Een nieuwe versie plaatsen:** haal de code op, herhaal stap 1 en draai
+`php artisan migrate --force`. Draai na een wijziging in `.env` altijd
+`php artisan config:clear`.
 
 **Seed productie niet met `DatabaseSeeder`.** Die maakt de testaccounts aan,
 allemaal met het wachtwoord `password`, ook een admin. Zie
@@ -301,7 +373,8 @@ branchmodel in [docs/branching.md](docs/branching.md). Hoe we het werk plannen
 | [CONTRIBUTING.md](CONTRIBUTING.md)                 | Branches, commits, pull requests en reviews in het kort |
 | [SECURITY.md](SECURITY.md)                         | Een beveiligingsprobleem melden, en wat al geregeld is  |
 | [docs/erd.md](docs/erd.md)                         | Het datamodel als Mermaid-diagram                       |
-| [docs/policy.md](docs/policy.md)                   | Wie wat mag met een event                               |
+| [docs/policy.md](docs/policy.md)                   | Wie wat mag met events, donaties en gebruikers          |
+| [docs/donations.md](docs/donations.md)             | Hoe doneren, de PDF's en maandelijkse donaties werken   |
 | [docs/seeding.md](docs/seeding.md)                 | Testaccounts, testdata en een demo van begin tot eind   |
 | [docs/branching.md](docs/branching.md)             | `main`, `develop`, feature branches en hotfixes         |
 | [docs/tailwind.md](docs/tailwind.md)               | Tailwind gebruiken naast het eigen design system        |

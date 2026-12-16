@@ -1,14 +1,20 @@
 // Progressive enhancement only: every function improves markup that already works without it.
 
 import { initialiseCharacterCounts } from './components/character-count.js'
+import { initialiseCopyLinks } from './components/copy-link.js'
+import { initialiseDonation } from './components/donation.js'
+import { initialiseEventFilters } from './components/event-filters.js'
 import { initialiseFieldErrors } from './components/field-errors.js'
 import { initialiseHostRows } from './components/host-row.js'
 import { initialiseHostTables } from './components/host-table.js'
 import { initialiseImagePreviews } from './components/image-preview.js'
 import { initialiseOwnResults } from './components/own-results.js'
+import { initialisePasswordReveals } from './components/password-reveal.js'
+import { initialisePeople } from './components/people.js'
 import { initialisePhotoPickers } from './components/photo-upload.js'
 import { initialisePhotoViewers } from './components/photo-viewer.js'
 import { initialiseRecipients } from './components/recipients.js'
+import { initialiseShare } from './components/share.js'
 import { initialiseTooltips } from './components/tooltip.js'
 import { initialiseWrapUp } from './components/wrap-up.js'
 
@@ -129,12 +135,18 @@ document.addEventListener('DOMContentLoaded', () => {
   initialiseHostRows()
   initialiseHostTables()
   initialiseTooltips()
+  initialiseDonation()
+  initialiseEventFilters()
   initialiseFieldErrors()
   initialiseCharacterCounts()
+  initialiseCopyLinks()
   initialiseOwnResults()
+  initialisePasswordReveals()
+  initialisePeople()
   initialisePhotoPickers()
   initialisePhotoViewers()
   initialiseRecipients()
+  initialiseShare()
   initialiseWrapUp()
   initialiseImagePreviews()
 })

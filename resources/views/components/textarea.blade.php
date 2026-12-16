@@ -3,7 +3,7 @@
 
     <x-textarea name="message" label="Say thank you" hint="Everyone can read this." maxlength="2000" required />
 
-    Props: name (required), label (required), maxlength (required), hint, value (old($name) wins), large (room for a longer text). Other attributes (required adds a red star, placeholder) land on the <textarea>.
+    Props: name (required), label (required), maxlength (required), hint, value (old($name) wins), large (room for a longer text). Other attributes (required adds a red star, placeholder) land on the <textarea>. Clearing a saved text shows that text as the placeholder.
 --}}
 @props([
     'name',
@@ -17,6 +17,7 @@
 @php
     $text = old($name, $value);
     $text = is_string($text) ? $text : '';
+    $placeholder = filled($value) ? $value : $attributes->get('placeholder');
     $message = $errors->first($name);
 @endphp
 
@@ -29,9 +30,10 @@
     </div>
 
     <textarea
-        {{ $attributes->class('field__control textarea__control') }}
+        {{ $attributes->except('placeholder')->class('field__control textarea__control') }}
         id="{{ $name }}"
         name="{{ $name }}"
+        @if (filled($placeholder)) placeholder="{{ $placeholder }}" @endif
         aria-describedby="{{ $hint ? $name.'-hint ' : '' }}{{ $name }}-error {{ $name }}-count"
         @if ($message) aria-invalid="true" @endif
     >{{ $text }}</textarea>

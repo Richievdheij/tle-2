@@ -14,7 +14,7 @@
   place-items: center;
   inline-size: var(--spacing-3xl);
   block-size: var(--spacing-3xl);
-  border-radius: var(--radius-xs);
+  @include squircle(var(--radius-xs));
   color: var(--icon-button-fg);
   text-decoration: none;
 
@@ -23,6 +23,15 @@
 
   &:hover {
     background-color: var(--icon-button-bg-hover);
+  }
+
+  &--primary {
+    --icon-button-bg-hover: var(--color-bg-primary-hover);
+    --icon-button-fg: var(--color-text-inverse);
+
+    &:not(:hover, :disabled, [aria-disabled='true']) {
+      background-color: var(--color-bg-primary);
+    }
   }
 
   &--secondary {

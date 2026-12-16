@@ -20,7 +20,6 @@ it('registers, logs out, logs back in and opens the profile', function (): void 
         ->type('last_name', 'Lovelace')
         ->type('email', 'ada@example.com')
         ->type('password', 'a-long-password')
-        ->type('password_confirmation', 'a-long-password')
         ->click('main form button[type="submit"]')
         ->assertPathIs('/dashboard')
         ->assertSee('Events you host')

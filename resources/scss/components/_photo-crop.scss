@@ -44,7 +44,7 @@
     block-size: var(--photo-crop-thumb);
     aspect-ratio: 3 / 2;
     overflow: hidden;
-    border-radius: var(--radius-xs);
+    @include squircle(var(--radius-xs));
     opacity: 0.6;
 
     &:hover {

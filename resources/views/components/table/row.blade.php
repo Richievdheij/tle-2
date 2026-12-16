@@ -7,6 +7,6 @@
     'header' => false,
 ])
 
-<tr {{ $attributes->class(['table__row', 'table__row--header' => $header]) }}>
+<tr {{ $attributes->class(['table__row', 'table__row--header' => $header]) }} role="row">
     {{ $slot }}
 </tr>

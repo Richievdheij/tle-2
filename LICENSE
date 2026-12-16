@@ -69,6 +69,11 @@ somebody else's work is not something a copyright notice can do.
       proprietary work provided the copyright notice is retained, which this
       section does.
 
+  Fonts in `resources/fonts/` — SIL Open Font License 1.1, https://openfontlicense.org.
+      Figtree, Copyright 2022 The Figtree Project Authors
+      (https://github.com/erikdkennedy/figtree). Roboto Mono, Copyright 2015 The
+      Roboto Mono Project Authors (https://github.com/googlefonts/robotomono).
+
   Dependencies installed by Composer and npm — various licences.
       Nothing under `vendor/` or `node_modules/` is tracked in this repository.
       Each package is governed by its own licence; run `composer licenses` to

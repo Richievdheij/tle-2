@@ -6,6 +6,7 @@
             name="email"
             type="email"
             label="Email"
+            placeholder="name@example.com"
             required
             autofocus
             autocomplete="username"
@@ -15,6 +16,7 @@
             name="password"
             type="password"
             label="Password"
+            placeholder="Your password"
             required
             autocomplete="current-password"
         />

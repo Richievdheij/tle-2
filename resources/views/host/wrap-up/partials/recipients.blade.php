@@ -22,7 +22,7 @@
             ['Cancelled', $cancelled, 'Signed off in time', 'cancelled'],
         ] as [$label, $count, $description, $statuses])
             <label class="recipients__group">
-                <input class="recipients__radio" type="radio" name="recipient-group" form="recipient-tools" value="{{ $statuses }}" @checked($loop->first)>
+                <input class="recipients__radio" type="radio" name="recipient-group" form="recipient-tools" value="{{ $statuses }}">
                 <span>
                     <span class="recipients__group-name">{{ $label }} <span class="recipients__group-count">({{ $count }})</span></span>
                     <span class="recipients__group-text">{{ $description }}</span>
@@ -66,7 +66,7 @@
                         </span>
                         <x-avatar :name="$participant->name" size="sm" />
                         <span class="recipients__name">{{ $participant->name }}</span>
-                        <span class="recipients__status"><x-tag :tone="$participant->status->tone()">{{ $participant->status->label() }}</x-tag></span>
+                        <span class="recipients__status"><x-tag :tone="$participant->status->tone()" :icon="$participant->status->icon()">{{ $participant->status->label() }}</x-tag></span>
                     </label>
                 </li>
             @endforeach

@@ -6,8 +6,11 @@
 @forward 'button';
 @forward 'card';
 @forward 'checkbox';
+@forward 'cleanup';
+@forward 'copy-field';
 @forward 'dashboard';
 @forward 'date-block';
+@forward 'donations';
 @forward 'dropdown-menu';
 @forward 'event-card';
 @forward 'event-header';
@@ -38,6 +41,7 @@
 @forward 'page-header';
 @forward 'pagination';
 @forward 'participants';
+@forward 'people';
 @forward 'photo-crop';
 @forward 'photo-picker';
 @forward 'photo-viewer';
@@ -47,6 +51,9 @@
 @forward 'results';
 @forward 'search-bar';
 @forward 'segmented-control';
+@forward 'select';
+@forward 'share-dialog';
+@forward 'share-links';
 @forward 'skeleton';
 @forward 'stat-tile';
 @forward 'switch';

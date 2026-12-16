@@ -14,23 +14,25 @@
         </x-table.row>
     </x-table>
 
-    Props: caption (sr-only unless showCaption), showCaption, $head slot (rendered in <thead>).
+    Props: caption (sr-only unless showCaption), showCaption, stack (no sideways scrolling: on narrow screens every row becomes a block), $head slot (rendered in <thead>).
+    The roles look double, but a stacked table loses its own in some browsers.
 --}}
 @props([
     'caption' => null,
     'showCaption' => false,
+    'stack' => false,
 ])
 
-<div {{ $attributes->class('table') }}>
-    <table class="table__table">
+<div {{ $attributes->class(['table', 'table--stack' => $stack]) }}>
+    <table class="table__table" role="table">
         @if ($caption)
             <caption @class(['table__caption', 'sr-only' => ! $showCaption])>{{ $caption }}</caption>
         @endif
 
         @isset($head)
-            <thead class="table__head">{{ $head }}</thead>
+            <thead class="table__head" role="rowgroup">{{ $head }}</thead>
         @endisset
 
-        <tbody class="table__body">{{ $slot }}</tbody>
+        <tbody class="table__body" role="rowgroup">{{ $slot }}</tbody>
     </table>
 </div>

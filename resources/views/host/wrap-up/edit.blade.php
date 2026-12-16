@@ -32,13 +32,7 @@
                 <p class="wrap-up__lead">Nice work, {{ $event->host->first_name }}! Say thank you and show what you did together. It takes about five minutes.</p>
 
                 <div class="wrap-up__meta">
-                    @if ($isPublished)
-                        <x-tag tone="success">Published</x-tag>
-                    @elseif ($event->isOngoing())
-                        <x-tag tone="info">Going on now</x-tag>
-                    @else
-                        <x-tag tone="info">Ended, not published yet</x-tag>
-                    @endif
+                    <x-event-status :event="$event" host />
                     <div class="wrap-up__when">
                         <x-meta-item icon="calendar">{{ $event->starts_at->format('D j M Y') }}</x-meta-item>
                         <x-meta-item icon="clock">
@@ -77,7 +71,7 @@
                                 </h2>
                                 <p class="wrap-up__hint">
                                     <span data-recipients-chosen>{{ $selected }}</span> of {{ $signedUp }} who signed up{{ $figures->otherDonors > 0 ? ', and '.$figures->otherDonors.' who only donated' : '' }}.
-                                    <span class="wrap-up__before">You can leave people out.</span>
+                                    <span class="wrap-up__before">Nobody gets it until you choose.</span>
                                     <strong class="wrap-up__after wrap-up__saved">Your choice is saved.</strong>
                                 </p>
                             </div>

@@ -52,6 +52,8 @@
 
   &__title {
     @include text('heading-3');
+
+    font-weight: var(--font-weight-semibold);
   }
 
   &__empty {
@@ -61,7 +63,7 @@
     justify-content: space-between;
     gap: var(--spacing-md);
     padding: var(--spacing-xl);
-    border-radius: var(--radius-sm);
+    @include squircle(var(--radius-sm));
     background-color: var(--color-bg-surface);
     box-shadow: var(--shadow-ring);
   }

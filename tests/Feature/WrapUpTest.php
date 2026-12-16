@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Actions\WrapUpEvent;
 use App\Events\EventWrappedUp;
 use App\Models\Donation;
 use App\Models\Event;
 use App\Models\EventParticipant;
+use App\Models\EventResult;
 use App\Models\User;
 use App\Support\Events\EventFigures;
 use Illuminate\Http\UploadedFile;
@@ -49,7 +51,7 @@ it('lets only the host wrap up the event', function (): void {
     get(route('host.events.wrap-up.edit', $event))->assertRedirect(route('login'));
     actingAs(User::factory()->create())->get(route('host.events.wrap-up.edit', $event))->assertForbidden();
     actingAs(User::factory()->create())->put(route('host.events.wrap-up.update', $event), wrapUpInput())->assertForbidden();
-    actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertOk()->assertSee('Ended, not published yet');
+    actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))->assertOk()->assertSee('Ready to wrap up');
 });
 
 it('lets an admin wrap up any event at any time, while support only reviews', function (): void {
@@ -91,6 +93,25 @@ it('announces only the first publication, so nobody gets the thank-you twice', f
     EventFacade::assertDispatchedTimes(EventWrappedUp::class, 1);
 });
 
+it('announces the first publication once, also when two confirmations overlap', function (): void {
+    EventFacade::fake([EventWrappedUp::class]);
+    $event = overEvent();
+    $event->results()->create(['summary' => 'A draft.']);
+    $isPublishedByOther = false;
+
+    // The other request publishes right after this one has read the results: both saw them unpublished.
+    EventResult::retrieved(function (EventResult $result) use (&$isPublishedByOther): void {
+        if (! $isPublishedByOther) {
+            $isPublishedByOther = true;
+            EventResult::query()->whereKey($result->getKey())->update(['published_at' => now()]);
+        }
+    });
+
+    resolve(WrapUpEvent::class)->handle($event, ['summary' => 'We cleared the beach.', 'message' => 'Thank you all!'], [], 0, publish: true);
+
+    EventFacade::assertNotDispatched(EventWrappedUp::class);
+});
+
 it('works out the results from sign-ups and paid donations', function (): void {
     $event = overEvent();
     $donor = EventParticipant::factory()->for($event)->create();
@@ -113,7 +134,7 @@ it('works out the results from sign-ups and paid donations', function (): void {
 
     actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))
         ->assertSeeText('€46')
-        ->assertSeeTextInOrder(['Your thank-you goes to', '5 people']);
+        ->assertSeeTextInOrder(['Your thank-you goes to', '1 person']);
 });
 
 it('saves an unfinished draft without ending the event', function (): void {
@@ -123,6 +144,7 @@ it('saves an unfinished draft without ending the event', function (): void {
     actingAs($event->host)
         ->put(route('host.events.wrap-up.update', $event), ['action' => 'draft', 'summary' => str_repeat('a', 400), 'own_results' => [$halfResult]])
         ->assertSessionHasNoErrors()
+        ->assertSessionMissing('share_url')
         ->assertRedirect(route('host.events.wrap-up.edit', $event));
 
     $result = $event->results()->sole();
@@ -165,7 +187,7 @@ it('publishes the results and ends the event, also before its planned end', func
             ['name' => '', 'type' => 'number', 'amount' => ''],
             ['name' => 'of our goal reached', 'type' => 'percent', 'amount' => '1000'],
         ],
-    ]))->assertSessionHasNoErrors()->assertRedirect(route('events.impact', $event));
+    ]))->assertSessionHasNoErrors()->assertRedirect(route('events.impact', $event))->assertSessionHas('share_url', route('events.impact', $event));
 
     $result = $event->results()->sole();
     expect($result->published_at)->not->toBeNull()
@@ -198,14 +220,14 @@ it('refuses to publish what does not fit', function (array $overrides, string $f
     'three own results' => [['own_results' => array_fill(0, 3, ['name' => 'bags', 'type' => 'number', 'amount' => '1'])], 'own_results'],
 ]);
 
-it('thanks the people who signed up and the people who only donated', function (): void {
+it('chooses nobody who signed up until the host does, but always thanks who only donated', function (): void {
     $event = overEvent();
     EventParticipant::factory()->count(2)->for($event)->create();
     Donation::factory()->for($event)->create();
 
     actingAs($event->host)->get(route('host.events.wrap-up.edit', $event))
-        ->assertSeeText('Your thank-you goes to 3 people')
-        ->assertSeeText('2 of 2 who signed up, and 1 who only donated.');
+        ->assertSeeText('Your thank-you goes to 1 person')
+        ->assertSeeText('0 of 2 who signed up, and 1 who only donated.');
 });
 
 it('leaves the participants of another event alone', function (): void {
@@ -219,7 +241,7 @@ it('leaves the participants of another event alone', function (): void {
 
 it('saves who gets the thank-you right away and keeps showing that', function (): void {
     $event = overEvent();
-    $stranger = EventParticipant::factory()->for(overEvent())->create();
+    $stranger = EventParticipant::factory()->for(overEvent())->create(['gets_thank_you' => true]);
     [$chosen, $leftOut] = EventParticipant::factory()->count(2)->for($event)->create()->all();
     $url = route('host.events.wrap-up.recipients.update', $event);
 

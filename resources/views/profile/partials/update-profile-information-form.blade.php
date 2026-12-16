@@ -7,9 +7,12 @@
 </header>
 
 {{-- Separate form (forms cannot nest), submitted by a button in the profile form via the `form` attribute. --}}
-<form id="send-verification" method="POST" action="{{ route('verification.send') }}"></form>
+<form id="send-verification" method="POST" action="{{ route('verification.send') }}">
+    @csrf
+</form>
 
 <form class="form" method="POST" action="{{ route('profile.update') }}" novalidate>
+    @csrf
     @method('patch')
 
     <x-field
@@ -72,6 +75,7 @@
         <x-field
             name="billing_address"
             label="Billing address"
+            placeholder="Street and house number"
             :value="$user->billing_address"
             autocomplete="street-address"
         />
@@ -79,6 +83,7 @@
         <x-field
             name="city"
             label="City"
+            placeholder="Your town or city"
             :value="$user->city"
             autocomplete="address-level2"
         />
@@ -86,6 +91,7 @@
         <x-field
             name="zip_code"
             label="ZIP code"
+            placeholder="Your ZIP or postal code"
             :value="$user->zip_code"
             autocomplete="postal-code"
         />
@@ -93,6 +99,7 @@
         <x-field
             name="country"
             label="Country"
+            placeholder="Your country"
             :value="$user->country"
             autocomplete="country-name"
         />

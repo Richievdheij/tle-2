@@ -40,7 +40,7 @@
     max-inline-size: 100%;
     block-size: var(--host-table-search-height);
     padding-inline: var(--spacing-sm);
-    border-radius: var(--radius-xs);
+    @include squircle(var(--radius-xs));
     background-color: var(--color-bg-surface);
     box-shadow: var(--shadow-ring);
     color: var(--color-text-primary);
@@ -99,7 +99,7 @@
     justify-content: space-between;
     gap: var(--spacing-md);
     padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-md);
-    border-radius: var(--radius-xs);
+    @include squircle(var(--radius-xs));
     background-color: var(--color-bg-selected);
   }
 
@@ -118,7 +118,7 @@
 
   &__surface {
     overflow-x: auto;
-    border-radius: var(--radius-sm);
+    @include squircle(var(--radius-sm));
     background-color: var(--color-bg-surface);
     box-shadow: var(--shadow-ring);
   }

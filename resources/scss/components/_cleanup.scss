@@ -1,0 +1,256 @@
+@use '../abstracts' as *;
+
+// The event detail page: the facts in a bar, then the goal, the people and why to join.
+.cleanup {
+  --cleanup-gap: var(--spacing-md);
+  --cleanup-pad: clamp(1.125rem, 2vw, 1.875rem);
+  --cleanup-icon-size: 2.75rem;
+  --cleanup-icon-size-small: 1.625rem;
+  --cleanup-water: 2.25rem;
+
+  overflow-wrap: anywhere;
+
+  @include from('tablet') {
+    --cleanup-gap: var(--spacing-xl);
+  }
+
+  // The bar below the header already says when and where.
+  .event-header__when {
+    display: none;
+  }
+
+  .event-header__intro {
+    gap: var(--spacing-sm);
+    padding-block: var(--spacing-xl) calc(var(--wave-height) + var(--spacing-2xl));
+  }
+
+  .event-header__heading {
+    text-wrap: balance;
+  }
+
+  .event-page__title {
+    margin-block-end: var(--spacing-xs);
+  }
+
+  &__body,
+  &__main,
+  &__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cleanup-gap);
+    align-items: start;
+  }
+
+  &__body {
+    padding-block: var(--spacing-lg) var(--spacing-2xl);
+  }
+
+  &__columns {
+    @include from('tablet') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include from('desktop') {
+      grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+    }
+  }
+
+  // The host's card comes first on a phone, and on top of the right column from tablet.
+  &__columns--host {
+    @include from('tablet') {
+      grid-template-rows: auto 1fr;
+    }
+  }
+
+  &__columns--host &__main {
+    @include from('tablet') {
+      grid-area: 1 / 1 / span 2;
+    }
+  }
+
+  &__columns--host &__host {
+    @include from('tablet') {
+      grid-area: 1 / 2;
+    }
+  }
+
+  &__panel {
+    @include squircle(var(--radius-sm));
+
+    overflow: clip;
+    background-color: var(--color-bg-surface);
+    box-shadow: var(--shadow-ring);
+  }
+
+  &__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-sm);
+    align-items: center;
+    padding: var(--spacing-lg) var(--cleanup-pad);
+
+    @include from('tablet') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    @include from('desktop') {
+      grid-template-columns: 1.2fr 1fr 1.15fr minmax(14rem, 1fr);
+    }
+  }
+
+  &__fact,
+  &__person,
+  &__reason,
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-inline-size: 0;
+  }
+
+  &__fact + &__fact {
+    @include from('desktop') {
+      padding-inline-start: var(--spacing-lg);
+      border-inline-start: 1px solid var(--color-border-subtle);
+    }
+  }
+
+  &__fact strong {
+    @include text('body-bold');
+
+    @include from('tablet') {
+      @include text('heading-5');
+    }
+  }
+
+  &__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--cleanup-icon-size);
+    block-size: var(--cleanup-icon-size);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-accent-subtle);
+    color: var(--color-text-link);
+  }
+
+  &__label {
+    @include text('overline');
+
+    display: block;
+    margin-block-end: var(--spacing-2xs);
+    color: var(--color-text-link);
+  }
+
+  &__action {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-xs);
+    margin-block-start: var(--spacing-xs);
+    text-align: center;
+
+    @include from('tablet') {
+      margin-block-start: 0;
+    }
+  }
+
+  &__section,
+  &__impact,
+  &__host,
+  &__welcome {
+    padding: var(--cleanup-pad);
+  }
+
+  &__wrap-up {
+    margin-block-start: var(--spacing-md);
+  }
+
+  &__impact {
+    --wave-height: var(--cleanup-water);
+
+    position: relative;
+    padding-block-end: calc(var(--cleanup-pad) + var(--wave-height));
+    background-color: var(--color-bg-accent-subtle);
+  }
+
+  &__team {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) var(--cleanup-pad);
+    overflow: visible; // room for the names on hover
+  }
+
+  // As big as the faces it stands in for.
+  &__team &__icon {
+    inline-size: var(--spacing-3xl);
+    block-size: var(--spacing-3xl);
+  }
+
+  &__spots,
+  &__people {
+    flex-basis: 100%;
+  }
+
+  &__left {
+    margin-inline-start: auto;
+  }
+
+  // The bar comes from the navy sign-up card; on white its track is light.
+  &__spots {
+    --event-page-bar-height: 0.625rem;
+    --color-border-inverse: var(--color-bg-accent-subtle);
+  }
+
+  &__reasons {
+    display: grid;
+    gap: var(--spacing-md);
+    margin-block-start: var(--spacing-sm);
+  }
+
+  &__reason {
+    align-items: flex-start;
+    color: var(--color-text-secondary);
+
+    strong {
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__reason &__icon {
+    inline-size: var(--cleanup-icon-size-small);
+    block-size: var(--cleanup-icon-size-small);
+  }
+
+  &__welcome &__label {
+    margin-block-start: var(--spacing-lg);
+  }
+
+  &__links {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-lg);
+    margin-block-start: var(--spacing-lg);
+    padding-block-start: var(--spacing-md);
+    border-block-start: 1px solid var(--color-border-subtle);
+
+    a {
+      @include transition(color);
+
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      color: var(--color-text-link);
+      font-weight: var(--font-weight-semibold);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+
+      &:hover {
+        color: var(--color-text-primary);
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+}

@@ -57,6 +57,18 @@ class EventResult extends Model
             ->each(fn (EventResultImage $image, int $position): bool => $image->update(['position' => $position]));
     }
 
+    /**
+     * Publishes the results if nobody did yet, in one update: of two requests at the same moment only one gets true.
+     */
+    public function publishOnce(): bool
+    {
+        $isFirst = self::query()->whereKey($this->getKey())->whereNull('published_at')->update(['published_at' => now()]) === 1;
+
+        $this->refresh();
+
+        return $isFirst;
+    }
+
     protected function casts(): array
     {
         return [

@@ -15,7 +15,10 @@
   --spacing-7xl: 7.5rem; //  120px
 
   --radius-none: 0; //   images, sections
-  --radius-xs: 2px; //   buttons, fields
-  --radius-sm: 5px; //   cards, panels
+  --radius-2xs: 4px; //  tags, checkboxes, parts inside a control
+  --radius-xs: 6px; //   buttons, fields
+  --radius-sm: 8px; //   cards, panels
   --radius-full: 999px; // avatars, badges, icon buttons
+
+  --squircle-scale: 1.75; // a squircle needs a larger radius to look as round
 }
