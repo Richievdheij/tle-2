@@ -1,24 +1,39 @@
 # Donations
 
-This branch covers signed-in one-time and monthly demo donations, personal statements and donor support for issues #21, #22, #23 and #25. It uses the existing donations table, account navigation, session alerts and local assets. No payment credentials or external services are required.
+Donating works for everyone with an account, once or monthly. Every payment is simulated: no money is charged, the form never asks for card details and the app never contacts a payment provider.
 
-1. Sign in, open **Donate**, and choose a preset or enter an amount in euros. Decimal commas and points are supported.
-2. Select **Simulate donation**. The success notice confirms the amount and the new entry appears under **My donations**. The form never requests card details. A reused submission ID is rejected for 24 hours while the configured cache retains it.
-3. Choose a year and select **Show year**. Download a PDF for the entire year or use the PDF link for one record. Only account-linked, dated paid and simulated entries appear. The year follows the application calendar in Europe/Amsterdam using the creation date. Pending and cancelled records are excluded.
-4. An event with published results and an open donation link can also start the flow. Closing the link prevents further event donations, including from a form that was already open.
+Not built yet: donating as a guest, donating for a company (company name, KvK number and invoice number) and real payments.
 
-Simulated gifts are never marked paid. They do not contribute to public funds raised or donor thank-you emails. Demo records are removed when the account is deleted. Statements show separate totals and are personal records, not tax certificates. The PDF looks like the impact report: both use `<x-layouts.report>` and `App\Support\PdfDocument`. A name in a script that our font does not have, such as Greek, is written in Latin letters. Guest payments, recurring billing and company invoices are outside this flow.
+## Donate
 
-## Monthly demo donations
+1. Log in and open **Donate**. Choose a preset or enter an amount in euros, with a comma or a point.
+2. Select **Simulate donation**. A notice confirms the amount, and the donation appears under **My donations**. Sending the same form twice saves it once.
 
-Run `php artisan migrate` before using the branch. Sign in, select **Donate → Monthly** and submit an amount. The first demo entry and the monthly plan are created together. Event donations remain one-time gifts.
+You can also donate through an event, from its impact page. That works once the results are published, and only while the host keeps the donation link open. A donation through an event is always one-time.
 
-The Laravel scheduler runs `php artisan donations:simulate` daily at 08:00 Amsterdam time. Run `php artisan schedule:work` locally for automatic processing. Only active monthly plans with a due simulation date generate a new demo entry. A row lock prevents duplicate runs. The next date is one calendar month after processing, capped at the end of the month. Missed months are never backfilled. Existing plans without a simulation date are excluded. This app never contacts a payment provider.
+## Receipts and the annual statement
 
-## Access and changes
+Under **My donations**, choose a year and select **Show year**. Download a receipt for one donation, or one PDF for the whole year.
 
-- **My donations** lets account holders update their own monthly amount, pause, resume or confirm cancellation. Resuming a demo schedules the next entry one month ahead. Cancellation is final. Previous gifts and receipts stay unchanged.
-- **Manage donations** in the account menu is restricted to support and admin. Search by name or email to see donor contact details, account-linked event participation, recorded donations and individual receipts. Staff can manage monthly plans on behalf of the donor. They cannot change individual payments or download someone else's annual statement.
-- The subscription policy enforces both roles and ownership. Each successful change records the acting account, name at the time, date, old and new amounts and statuses in the same transaction. Staff can inspect this under **Change history**. Removing a demo account deletes its demo plans and their change history.
+- Only paid and simulated donations appear, each with its own total. Pending and cancelled ones do not.
+- The year follows the date of the donation in Europe/Amsterdam.
+- The PDF is for personal records. It is not a tax certificate.
+- It has the same style as the impact report: both use `<x-layouts.report>` and `App\Support\PdfDocument`. A name in a script that our font does not have, such as Greek, is written in Latin letters.
 
-Run the feature tests with `composer test -- --filter=Donation` and compile assets with `composer build`.
+A simulated donation is never marked as paid. It does not count in the impact figures, and the donor gets no thank-you email for it.
+
+## Monthly donations
+
+Select **Donate → Monthly** and enter an amount. The first donation is saved right away, the next one follows a month later.
+
+- **The scheduler makes the next donations.** It runs `php artisan donations:simulate` every day at 08:00. Locally, start it with `php artisan schedule:work`; on a server it needs a cron job, see "Naar productie" in the [README](../README.md#naar-productie).
+- Only active plans whose date has come get a new donation, and never twice. Missed months are not made up for.
+- A donor changes the amount, pauses, resumes or cancels under **My donations**. Resuming plans the next donation one month ahead. Cancelling is final. Earlier donations and receipts stay the same.
+
+## Support
+
+Support and admins open **Manage donations** in the account menu and search a donor by name or email. They see the donor's details, donations, receipts and events, and can change a monthly donation for them. Every change is saved with who made it and when, under **Change history**. What they may see and change is in [policy.md](policy.md#subscriptionpolicy).
+
+## Tests
+
+`composer test -- --filter=Donation`

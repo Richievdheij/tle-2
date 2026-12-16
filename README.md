@@ -65,9 +65,13 @@ Wie wat mag, staat in [docs/policy.md](docs/policy.md).
 events zoeken en filteren, een event hosten, de review door support, aanmelden
 voor een event (met of zonder account), een event in je agenda zetten, een event
 afronden met foto's en resultaten, de bedankmail, de impactpagina en het
-impactrapport als PDF. Met een account ook: eenmalig of maandelijks doneren
-(gesimuleerd), je donaties en bewijzen als PDF, en support die maandelijkse
-donaties beheert. Zie [docs/donations.md](docs/donations.md).
+impactrapport als PDF.
+
+**Doneren werkt ook**, met een account: eenmalig of maandelijks, je donaties
+bekijken, een bewijs of jaaroverzicht als PDF, en een maandelijkse donatie
+wijzigen, pauzeren of stoppen. Support kan dat voor een donateur doen. De
+betaling is gesimuleerd: er wordt nooit geld afgeschreven. Hoe het werkt, staat
+in [docs/donations.md](docs/donations.md).
 
 **Nog niet gebouwd:**
 
@@ -80,6 +84,9 @@ donaties beheert. Zie [docs/donations.md](docs/donations.md).
   [docs/policy.md](docs/policy.md#cancelling-an-event-not-built-yet).
 - **Een event wijzigen, en je afmelden.** De regel wie een event mag wijzigen
   staat al in `EventPolicy`, de pagina's bestaan nog niet.
+- **Een account verwijderen na een aanmelding.** Dat geeft nu een fout zodra
+  iemand een event host, zich voor een event heeft aangemeld of een betaalde
+  donatie heeft. Zie [docs/erd.md](docs/erd.md#als-een-user-het-account-verwijdert).
 - **Gebruikers beheren.** Een rol verander je nu in de database, zie
   [Naar productie](#naar-productie).
 - **Events op de homepage.** De drie events onder "Upcoming events" staan vast
@@ -222,7 +229,7 @@ Larastan (level 9).
 | `database/`                     | Migrations, factories en seeders                               |
 | `tests/`                        | Pest: Unit-, Feature-, Arch- en Browser-tests                  |
 | `scripts/`                      | De checks en de hulpscripts achter de composer scripts         |
-| `docs/`                         | Datamodel, policies, seeding, branching, Tailwind en toolchain |
+| `docs/`                         | Datamodel, policies, donaties, seeding, branching en meer      |
 
 **Datamodel.** Het actuele ERD staat in [docs/erd.md](docs/erd.md) en wordt uit
 de migrations gegenereerd. `php artisan erd:generate` tekent het opnieuw na een
@@ -320,6 +327,13 @@ elke check bestaat en wat hij bewust niet doet: [docs/toolchain.md](docs/toolcha
    php artisan tinker --execute 'App\Models\User::where("email", "jij@example.com")->update(["role" => "admin"]);'
    ```
 
+7. Zet de scheduler aan, anders lopen de maandelijkse donaties niet door. Voeg
+   deze regel toe met `crontab -e`:
+
+   ```bash
+   * * * * * cd /pad/naar/tle-2 && php artisan schedule:run >> /dev/null 2>&1
+   ```
+
 **Een nieuwe versie plaatsen:** haal de code op, herhaal stap 1 en draai
 `php artisan migrate --force`. Draai na een wijziging in `.env` altijd
 `php artisan config:clear`.
@@ -344,7 +358,8 @@ branchmodel in [docs/branching.md](docs/branching.md). Hoe we het werk plannen
 | [CONTRIBUTING.md](CONTRIBUTING.md)                 | Branches, commits, pull requests en reviews in het kort |
 | [SECURITY.md](SECURITY.md)                         | Een beveiligingsprobleem melden, en wat al geregeld is  |
 | [docs/erd.md](docs/erd.md)                         | Het datamodel als Mermaid-diagram                       |
-| [docs/policy.md](docs/policy.md)                   | Wie wat mag met een event                               |
+| [docs/policy.md](docs/policy.md)                   | Wie wat mag met een event of een maandelijkse donatie   |
+| [docs/donations.md](docs/donations.md)             | Hoe doneren, de PDF's en maandelijkse donaties werken   |
 | [docs/seeding.md](docs/seeding.md)                 | Testaccounts, testdata en een demo van begin tot eind   |
 | [docs/branching.md](docs/branching.md)             | `main`, `develop`, feature branches en hotfixes         |
 | [docs/tailwind.md](docs/tailwind.md)               | Tailwind gebruiken naast het eigen design system        |
