@@ -158,6 +158,19 @@ erDiagram
         text payload
         int last_activity
     }
+    "subscription_changes" {
+        int id PK
+        int subscription_id FK
+        int actor_id FK "nullable"
+        string actor_name
+        string action
+        decimal old_amount
+        decimal new_amount
+        string old_status
+        string new_status
+        datetime created_at "nullable"
+        datetime updated_at "nullable"
+    }
     "subscriptions" {
         int id PK
         int user_id FK
@@ -166,6 +179,7 @@ erDiagram
         string status
         datetime created_at "nullable"
         datetime updated_at "nullable"
+        date next_simulation_on "nullable"
     }
     "tags" {
         int id PK
@@ -195,9 +209,11 @@ erDiagram
     "events" ||--o{ "event_tag" : "event_id"
     "events" ||--o| "event_results" : "event_id"
     "subscriptions" |o--o{ "donations" : "subscription_id"
+    "subscriptions" ||--o{ "subscription_changes" : "subscription_id"
     "tags" ||--o{ "event_tag" : "tag_id"
     "users" |o--o{ "donations" : "user_id"
     "users" |o--o{ "event_participants" : "user_id"
+    "users" |o--o{ "subscription_changes" : "actor_id"
     "users" |o..o{ "sessions" : "user_id"
     "users" ||--o{ "events" : "host_id"
     "users" ||--o{ "subscriptions" : "user_id"

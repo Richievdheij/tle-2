@@ -8,13 +8,16 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class DonationRequest extends FormRequest
 {
+    public const array AMOUNT_RULES = ['bail', 'required', 'string', 'regex:/\A[0-9]{1,6}(?:\.[0-9]{1,2})?\z/', 'numeric', 'min:0.01'];
+
     /** @return array<string, list<string>> */
     public function rules(): array
     {
         return [
-            'amount' => ['bail', 'required', 'string', 'regex:/\A[0-9]{1,6}(?:\.[0-9]{1,2})?\z/', 'numeric', 'min:0.01'],
+            'amount' => self::AMOUNT_RULES,
+            'frequency' => ['sometimes', 'required', 'in:once,monthly'],
             'intent' => ['required', 'uuid'],
-            'event_id' => ['nullable', 'integer', 'min:1'],
+            'event_id' => ['nullable', 'integer', 'min:1', 'prohibited_if:frequency,monthly'],
         ];
     }
 

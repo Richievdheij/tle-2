@@ -38,19 +38,29 @@ class DonationController extends Controller
         }
 
         try {
-            $gift = $user->donations()->create([
-                'amount' => $request->string('amount')->toString(),
-                'event_id' => $event?->id,
-                'is_anonymous' => false,
-                'status' => 'simulated',
-            ]);
+            $amount = $request->string('amount')->toString();
+            $monthly = $request->input('frequency') === 'monthly';
+            $gift = $user->getConnection()->transaction(function () use ($user, $amount, $monthly, $event): Donation {
+                $plan = $monthly ? $user->subscriptions()->create([
+                    'amount' => $amount, 'frequency' => 'monthly', 'status' => 'active',
+                    'next_simulation_on' => today()->addMonthNoOverflow(),
+                ]) : null;
+
+                return $user->donations()->create([
+                    'amount' => $amount,
+                    'event_id' => $event?->id,
+                    'subscription_id' => $plan?->id,
+                    'is_anonymous' => false,
+                    'status' => 'simulated',
+                ]);
+            });
         } catch (Throwable $exception) {
             Cache::forget($key);
             throw $exception;
         }
 
         return to_route('donations.index', ['year' => $gift->created_at?->year])
-            ->with('status', 'Your €'.Donation::euros($gift->cents()).' demo donation is in your history. No money was charged.');
+            ->with('status', ($monthly ? 'Monthly demo started. ' : '').'Your €'.Donation::euros($gift->cents()).' demo donation is in your history. No money was charged.');
     }
 
     public function index(Request $request, #[CurrentUser] User $user): View
@@ -62,6 +72,7 @@ class DonationController extends Controller
         $gifts = $history->year($year)->with('event:id,title')->paginate(10)->appends(['year' => $year]);
 
         return view('donations.index', [
+            'plans' => $user->subscriptions()->where('frequency', 'monthly')->latest('id')->get(),
             'years' => $years,
             'year' => $year,
             'gifts' => $gifts,

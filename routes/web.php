@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonationController;
+use App\Http\Controllers\DonationManagementController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventImpactController;
 use App\Http\Controllers\EventParticipantController;
@@ -11,7 +12,9 @@ use App\Http\Controllers\Host\EventPhotoController;
 use App\Http\Controllers\Host\RecipientController;
 use App\Http\Controllers\Host\WrapUpController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\Support\EventReviewController;
+use App\Models\Subscription;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,6 +41,17 @@ Route::middleware('auth')->group(function (): void {
         ->where('year', '[1-9][0-9]{3}')->name('donations.statement');
     Route::get('/donations/receipts/{receipt}', [DonationController::class, 'receipt'])
         ->whereNumber('receipt')->name('donations.receipt');
+
+    Route::patch('/donations/monthly/{subscription}', [SubscriptionController::class, 'update'])
+        ->can('update', 'subscription')->name('donations.monthly.update');
+
+    Route::prefix('support/donations')->name('support.donations.')
+        ->middleware('can:manageAny,'.Subscription::class)->group(function (): void {
+            Route::get('/', [DonationManagementController::class, 'index'])->name('index');
+            Route::get('/{supporter}', [DonationManagementController::class, 'show'])->name('show');
+            Route::get('/{supporter}/receipts/{receipt}', [DonationManagementController::class, 'receipt'])
+                ->whereNumber('receipt')->name('receipt');
+        });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

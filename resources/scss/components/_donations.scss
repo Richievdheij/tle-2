@@ -116,3 +116,30 @@
     background-color: var(--color-bg-accent-subtle);
   }
 }
+
+.donations {
+  &__row,
+  &__search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--spacing-md);
+  }
+
+  &__row {
+    justify-content: space-between;
+    padding-block-start: var(--spacing-md);
+    border-block-start: 1px solid var(--color-border-strong);
+  }
+
+  &__details {
+    summary {
+      cursor: pointer;
+      @include text('body-bold');
+    }
+
+    &[open] > * + * {
+      margin-block-start: var(--spacing-md);
+    }
+  }
+}

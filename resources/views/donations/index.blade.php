@@ -11,6 +11,8 @@
     </x-page-header>
 
     <div class="container donations">
+        @include('donations.monthly', ['staff' => false])
+
         @if ($years)
             <div class="donations__tools">
                 <form class="donations__filter" action="{{ route('donations.index') }}" method="GET">

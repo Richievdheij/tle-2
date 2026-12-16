@@ -1,7 +1,7 @@
 <x-layouts.app title="Donate" flush>
     <x-page-header
         title="Make a donation"
-        intro="Try a one-time donation and see how it appears in your annual overview."
+        intro="Try a donation and see how it appears in your annual overview."
         :crumbs="[['label' => 'Home', 'href' => route('home')], ['label' => 'Donate']]"
         :back="false"
     >
@@ -17,6 +17,17 @@
             @if ($event)
                 <input type="hidden" name="event_id" value="{{ $event->id }}">
             @endif
+
+            @unless ($event)
+                <div class="donations__filter">
+                    <label for="frequency">Frequency</label>
+                    <select class="donations__year" name="frequency" id="frequency">
+                        <option value="once">One time</option>
+                        <option value="monthly" @selected(old('frequency') === 'monthly')>Monthly</option>
+                    </select>
+                </div>
+                <p class="event-page__hint">Monthly demos start today. You can change, pause or stop them in My donations.</p>
+            @endunless
 
             <h2 class="event-page__title">Choose an amount</h2>
 

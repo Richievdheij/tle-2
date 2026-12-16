@@ -23,6 +23,7 @@ return [
         ['label' => 'My profile', 'route' => 'profile.edit', 'active' => 'profile.*', 'icon' => 'user'],
         ['label' => 'My donations', 'route' => 'donations.index', 'active' => 'donations.*', 'icon' => 'download'],
         ['label' => 'My events', 'route' => 'dashboard', 'active' => 'dashboard', 'icon' => 'calendar'],
+        ['label' => 'Manage donations', 'route' => 'support.donations.index', 'active' => 'support.donations.*', 'icon' => 'heart', 'roles' => ['support', 'admin']],
         ['label' => 'Review events', 'route' => 'support.events.index', 'active' => 'support.events.*', 'icon' => 'calendar', 'roles' => ['support', 'admin']],
     ],
 
