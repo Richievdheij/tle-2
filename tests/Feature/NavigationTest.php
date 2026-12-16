@@ -40,16 +40,15 @@ it('marks the current page in the navigation', function (): void {
 it('renders a navigation link whose route does not exist yet as a placeholder', function (): void {
     $html = get('/')->getContent();
 
-    expect(Route::has('donate'))->toBeFalse()
-        ->and($html)->toContain('Donate')
-        ->and($html)->toMatch('#<a\s+class="nav-link"\s*>\s*<span class="nav-link__label">Donate</span>#');
+    expect(Route::has('faq'))->toBeFalse()
+        ->and($html)->toMatch('#<a\s+class="footer-link footer-link--link"\s*>FAQ</a>#');
 });
 
 it('links a navigation entry as soon as its route exists', function (): void {
-    Route::get('/doneren', fn (): string => '')->name('donate');
+    Route::get('/questions', fn (): string => '')->name('faq');
     Route::getRoutes()->refreshNameLookups();
 
-    get('/')->assertSeeHtml('href="'.url('/doneren').'"');
+    get('/')->assertSeeHtml('href="'.url('/questions').'"');
 });
 
 it('carries the same links in the hamburger menu', function (): void {
