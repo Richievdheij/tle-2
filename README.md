@@ -29,12 +29,12 @@ op dummy data en gebruikt geen echt geld en geen echte betaalgegevens.
 
 De site is in het Engels. Er zijn drie rollen (`users.role`) plus de gast:
 
-| Wie         | Wat je kunt                                                               |
-| ----------- | ------------------------------------------------------------------------- |
-| Gast        | Events bekijken, zich aanmelden voor een event, impactpagina's lezen      |
-| `supporter` | Alles van de gast, plus zelf events hosten en een eigen event afronden    |
-| `support`   | Events beoordelen: goedkeuren of afwijzen                                 |
-| `admin`     | Events beoordelen, zelf events hosten en elk event op elk moment afronden |
+| Wie         | Wat je kunt                                                            |
+| ----------- | ---------------------------------------------------------------------- |
+| Gast        | Events bekijken, zich aanmelden voor een event, impactpagina's lezen   |
+| `supporter` | Alles van de gast, plus zelf events hosten en een eigen event afronden |
+| `support`   | Alles van de supporter, plus events beoordelen: goedkeuren of afwijzen |
+| `admin`     | Alles van support, plus elk event op elk moment afronden               |
 
 **Host is geen rol.** Wie een event aanmaakt, is de host van dat event
 (`events.host_id`).
@@ -54,7 +54,8 @@ review ──▶ published ──▶ (begonnen) ──▶ ended
 4. Zodra het begonnen is, rondt de host het af ("wrap up"): samenvatting,
    bedankje, resultaten en foto's. Publiceren zet het op `ended`.
 5. De impactpagina (`/events/{id}/impact`) laat zien wat het event opleverde. Die is te
-   delen via social media, mail, een link of een QR-code.
+   delen via social media, mail, een link of een QR-code, en te downloaden als
+   PDF-rapport.
 
 Wie wat mag, staat in [docs/policy.md](docs/policy.md).
 
@@ -63,7 +64,8 @@ Wie wat mag, staat in [docs/policy.md](docs/policy.md).
 **Werkt:** registreren en inloggen, een vergeten wachtwoord resetten, profiel,
 events zoeken en filteren, een event hosten, de review door support, aanmelden
 voor een event (met of zonder account), een event in je agenda zetten, een event
-afronden met foto's en resultaten, de bedankmail en de impactpagina.
+afronden met foto's en resultaten, de bedankmail, de impactpagina en het
+impactrapport als PDF.
 
 **Nog niet gebouwd:**
 
@@ -72,6 +74,18 @@ afronden met foto's en resultaten, de bedankmail en de impactpagina.
   donatiepagina: de knop "Donate" op de homepage wijst naar `/donate`, en die
   route bestaat niet.
 - **Echte betalingen.** Er is geen betaalprovider gekoppeld.
+- **Een event annuleren of verwijderen.** Een event eindigen kan wel, door het
+  af te ronden. Hoe annuleren moet werken, staat in
+  [docs/policy.md](docs/policy.md#cancelling-an-event-not-built-yet).
+- **Een event wijzigen, en je afmelden.** De regel wie een event mag wijzigen
+  staat al in `EventPolicy`, de pagina's bestaan nog niet.
+- **Gebruikers beheren.** Een rol verander je nu in de database, zie
+  [Naar productie](#naar-productie).
+- **Events op de homepage.** De drie events onder "Upcoming events" staan vast
+  in `home.blade.php`. De echte events staan op `/events`.
+- **Over ons, contact, FAQ, privacy, cookies en toegankelijkheid.** De links
+  staan in de footer, de pagina's bestaan nog niet. Maak je er een met de
+  route-naam uit `config/navigation.php`, dan werkt de link vanzelf.
 - **E-mailverificatie.** Staat uit, zie [Accounts en e-mail](#accounts-en-e-mail).
 
 ## Snel starten
@@ -199,8 +213,9 @@ Larastan (level 9).
 | `app/Http/Controllers/Support/` | Events beoordelen                                              |
 | `app/Policies/EventPolicy.php`  | Wie wat mag met een event                                      |
 | `app/Models/`                   | Event, deelnemers, resultaten, foto's, tags, donaties, users   |
-| `app/Support/Events/`           | De impact-cijfers en het deelbericht van een event             |
+| `app/Support/Events/`           | Impact-cijfers, deelbericht, PDF-rapport, QR-code en agenda    |
 | `resources/views/`              | Blade: layouts, partials en anonieme components                |
+| `resources/views/reports/`      | De opmaak van het PDF-rapport, met eigen CSS voor dompdf       |
 | `resources/scss/`               | Het design system: tokens, base, layout, components, utilities |
 | `resources/css/`                | Gewone CSS, voor wie liever geen SCSS schrijft                 |
 | `database/`                     | Migrations, factories en seeders                               |
@@ -259,6 +274,10 @@ is.
    </x-layouts.app>
    ```
 
+   Geef met `:preview` een titel, tekst en afbeelding mee als de pagina een
+   eigen omschrijving nodig heeft in Google en in een gedeelde link.
+   `events/index.blade.php` is een voorbeeld.
+
 3. Kies components uit `resources/views/components/`. Bovenaan elk bestand
    staat hoe je hem gebruikt en welke props hij heeft.
 4. Extra styling? Zet het in `resources/css/app.css` (gewone CSS), of maak
@@ -272,28 +291,37 @@ vertaallaag.
 
 ## Tests en checks
 
-| Commando          | Wat het doet                                                        |
-| ----------------- | ------------------------------------------------------------------- |
-| `composer test`   | Unit-, Feature- en Arch-tests                                       |
-| `composer verify` | Opmaak, lint, statische analyse en tests: draai dit vóór het pushen |
-| `composer ci`     | Alles wat CI draait                                                 |
+| Commando          | Wat het doet                                                           |
+| ----------------- | ---------------------------------------------------------------------- |
+| `composer test`   | Unit-, Feature- en Arch-tests                                          |
+| `composer verify` | Opmaak, lint, statische analyse, tests en build: draai vóór het pushen |
+| `composer ci`     | Alles wat CI draait                                                    |
 
 CI draait alleen op de release-pull request van `develop` naar `main`. Waarom
 elke check bestaat en wat hij bewust niet doet: [docs/toolchain.md](docs/toolchain.md).
 
 ## Naar productie
 
-1. Maak de `.env` van de server op basis van `.env.production.example`.
-   `node scripts/env.mjs production` helpt daarbij en weigert te stoppen zolang
-   een verplichte waarde leeg is.
-2. Installeer en bouw: `composer install --no-dev --optimize-autoloader`,
+1. Installeer en bouw: `composer install --no-dev --optimize-autoloader`,
    `npm ci` en `npm run build`.
-3. Draai `php artisan migrate --force` en `php artisan storage:link`.
-4. Vul de `MAIL_*`-waarden in met het Gmail-account van het team: host
-   `smtp.gmail.com`, poort `587`, en het adres als `MAIL_USERNAME` en
-   `MAIL_FROM_ADDRESS`. Het app-wachtwoord vraag je aan Richie. Draai daarna
-   `php artisan config:clear`. Gaat er iets mis met een mail, dan staat dat in
-   `storage/logs/`.
+2. Kopieer `.env.production.example` naar `.env` op de server en vul elke lege
+   waarde in. De `APP_KEY` maak je met `php artisan key:generate --show`.
+3. Vul de `MAIL_*`-waarden in met je eigen mailaccount. Het team gebruikt Gmail:
+   host `smtp.gmail.com`, poort `587`, en het adres als `MAIL_USERNAME` en
+   `MAIL_FROM_ADDRESS`. Het app-wachtwoord van het teamaccount vraag je aan
+   Richie. Gaat er iets mis met een mail, dan staat dat in `storage/logs/`.
+4. Draai `php artisan migrate --force` en `php artisan storage:link`.
+5. Zet de tags klaar waar de events op filteren:
+   `php artisan db:seed --class=TagSeeder --force`.
+6. Maak de eerste admin: registreer een account op de site en geef het de rol.
+
+   ```bash
+   php artisan tinker --execute 'App\Models\User::where("email", "jij@example.com")->update(["role" => "admin"]);'
+   ```
+
+**Een nieuwe versie plaatsen:** haal de code op, herhaal stap 1 en draai
+`php artisan migrate --force`. Draai na een wijziging in `.env` altijd
+`php artisan config:clear`.
 
 **Seed productie niet met `DatabaseSeeder`.** Die maakt de testaccounts aan,
 allemaal met het wachtwoord `password`, ook een admin. Zie

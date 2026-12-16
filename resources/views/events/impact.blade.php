@@ -104,7 +104,7 @@
                         </p>
 
                         <div class="impact__actions">
-                            <x-button icon="download" :href="route('events.impact.report', $event)" target="_blank">Download report<span class="sr-only"> (PDF, opens in a new tab)</span></x-button>
+                            <x-button icon="download" :href="route('events.impact.report', $event)">Download report<span class="sr-only"> (PDF)</span></x-button>
                             <x-button variant="secondary" icon="share" command="show-modal" commandfor="share-result">Share the result</x-button>
                         </div>
                     @elseif (! $event->hasStarted())
