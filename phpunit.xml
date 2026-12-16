@@ -34,6 +34,8 @@
          from a shell arrives empty in some runners and the specs that need it
          then skip, which reads exactly like a pass. -->
     <php>
+        <!-- All tests share one process, which needs more than the 128M of a single request. -->
+        <ini name="memory_limit" value="256M"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <!-- Pinned so the suite does not inherit a developer's .env locale. -->
