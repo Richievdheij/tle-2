@@ -1,7 +1,8 @@
 // Lets the host choose which part of a photo to show: a box at the standard size, darker around it.
+import { MAX_EDGE, shrinkPhoto } from './shrink-photo.js'
+
 const RATIO = 3 / 2
 const MAX_ZOOM = 3
-const ORIGINAL_EDGE = 2400
 const SHARP_WIDTH = 900
 const THUMB_WIDTH = 240
 const CANVAS_WIDTH = 1500
@@ -49,23 +50,6 @@ function fit(bitmap, box) {
   box.top = clamp(box.top, 0, bitmap.height - box.height)
 
   return box
-}
-
-// A smaller JPG of the whole photo, turned upright. The server cuts the chosen part out of it.
-async function shrink(bitmap) {
-  const scale = Math.min(1, ORIGINAL_EDGE / Math.max(bitmap.width, bitmap.height))
-  const canvas = document.createElement('canvas')
-
-  canvas.width = Math.max(1, Math.round(bitmap.width * scale))
-  canvas.height = Math.max(1, Math.round(bitmap.height * scale))
-
-  const context = canvas.getContext('2d')
-
-  context.fillStyle = 'white'
-  context.fillRect(0, 0, canvas.width, canvas.height)
-  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-
-  return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9))
 }
 
 // The box stays in place; the host drags the photo underneath it.
@@ -141,7 +125,7 @@ function createCropper(dialog) {
 
     small.classList.toggle(
       'is-shown',
-      box.width * Math.min(1, ORIGINAL_EDGE / Math.max(bitmap.width, bitmap.height)) < SHARP_WIDTH,
+      box.width * Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height)) < SHARP_WIDTH,
     )
     zoom.value = largestWidth(bitmap) / box.width
     zoom.setAttribute('aria-valuetext', `${Number(zoom.value).toFixed(1)} times`)
@@ -346,7 +330,7 @@ function showStrip(dialog, urls, current) {
 }
 
 // New photos: one box per photo. The host can go through them one by one, or add them all at once.
-export async function cropPhotos(dialog, files) {
+export async function cropPhotos(dialog, files, onPrepare) {
   const unreadable = []
   const crops = new Map()
   let readable = [...files]
@@ -415,6 +399,7 @@ export async function cropPhotos(dialog, files) {
   }
 
   close()
+  onPrepare()
 
   const photos = []
 
@@ -424,7 +409,7 @@ export async function cropPhotos(dialog, files) {
 
       photos.push({
         name: file.name,
-        file: await shrink(source),
+        file: await shrinkPhoto(source),
         crop: crops.get(file) ?? standardCrop(source),
       })
       source.close()

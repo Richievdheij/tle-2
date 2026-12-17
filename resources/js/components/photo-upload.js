@@ -53,7 +53,9 @@ export function initialisePhotoPickers() {
       isBusy = true
       status.textContent = ''
 
-      const { photos, unreadable } = await cropPhotos(cropDialog, usable.slice(0, room))
+      const { photos, unreadable } = await cropPhotos(cropDialog, usable.slice(0, room), () => {
+        status.textContent = 'Preparing your photos…'
+      })
 
       problems.push(...unreadable.map((name) => `${name} could not be read.`))
 
