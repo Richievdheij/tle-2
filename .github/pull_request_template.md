@@ -22,7 +22,7 @@ Issue: #
 
 ## Checklist
 
-<!-- The Definition of Done: https://github.com/Richievdheij/tle-2/wiki/Werkwijze#definition-of-done -->
+<!-- The Definition of Done: https://github.com/Richievdheij/tle-2/wiki/Way-of-working#definition-of-done -->
 
 - [ ] Acceptance criteria of the issue are met
 - [ ] Works on desktop and mobile
