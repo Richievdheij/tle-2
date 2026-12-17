@@ -40,7 +40,7 @@
                 <div @class(['field', 'field--invalid' => $errors->has('img_link')])>
                     <label class="field__label" for="img_link">Upload Image:</label>
                     <div class="tw:relative tw:flex tw:min-h-20 tw:items-center tw:justify-center tw:rounded-(--radius-xs) tw:border tw:border-(--color-border-strong) tw:bg-(--color-bg-input)">
-                        <p aria-hidden="true">Upload cover image</p>
+                        <p aria-hidden="true" data-image-label>Upload cover image</p>
                         <input class="tw:absolute tw:inset-0 tw:cursor-pointer tw:opacity-0" type="file" name="img_link" id="img_link" accept="image/*" data-image-preview="image_in_input" aria-describedby="img_link-hint">
                     </div>
                     @error('img_link')
