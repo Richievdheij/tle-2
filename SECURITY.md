@@ -1,58 +1,58 @@
-# Beveiliging
+# Security
 
-## Een probleem melden
+## Reporting a problem
 
-Vind je een beveiligingsprobleem, meld het dan **niet** in een openbaar issue of
-pull request. Stuur een privébericht aan de eigenaar van de repository
-(Richievdheij op GitHub) of aan iemand uit het team. Beschrijf wat je zag, hoe je
-het kunt herhalen en welke pagina of welk bestand het betreft.
+If you find a security problem, do **not** report it in a public issue or pull
+request. Send a private message to the owner of the repository (Richievdheij on
+GitHub) or to someone on the team. Describe what you saw, how to repeat it and
+which page or file it concerns.
 
-Dit is een schoolproject zonder vaste bezetting: reken op een reactie binnen een
-paar werkdagen, niet binnen uren.
+This is a school project without permanent staff: expect an answer within a few
+working days, not within hours.
 
-## Wat de site wel en niet bewaart
+## What the site does and does not store
 
-- Geen echt geld en geen echte betaalgegevens. Donaties zijn dummy data.
-- Wel persoonsgegevens: naam en e-mailadres van accounts en van gasten die zich
-  aanmelden voor een event, het factuuradres als iemand dat in het profiel
-  invult, en geüploade foto's.
+- No real money and no real payment details. Donations are dummy data.
+- It does store personal data: the name and email address of accounts and of guests
+  who sign up for an event, the billing address if someone fills it in on their
+  profile, and uploaded photos.
 
-## Wat al geregeld is
+## What is in place
 
-| Wat                                           | Waar                                                                |
-| --------------------------------------------- | ------------------------------------------------------------------- |
-| Wie wat mag                                   | `app/Policies/`, uitgelegd in [docs/policy.md](docs/policy.md)      |
-| Inloggen: maximaal 5 pogingen                 | `app/Http/Requests/Auth/LoginRequest.php`                           |
-| Wachtwoord resetten: limieten                 | `app/Providers/AppServiceProvider.php`, zie hieronder               |
-| Formulieren alleen vanaf de eigen site        | `@csrf` in elk formulier: zonder https geeft Laravel anders een 419 |
-| Versleutelde sessies, secure cookies op https | `.env.production.example`                                           |
-| Geen secrets in git                           | `composer secrets-scan` (gitleaks, `.gitleaks.toml`)                |
-| Kwetsbare dependencies                        | `composer audit:deps`                                               |
-| Productie weigert lege credentials            | `node scripts/env.mjs production`                                   |
+| What                                        | Where                                                                  |
+| ------------------------------------------- | ---------------------------------------------------------------------- |
+| Who may do what                             | `app/Policies/`, explained in [docs/policy.md](docs/policy.md)         |
+| Logging in: 5 attempts at most              | `app/Http/Requests/Auth/LoginRequest.php`                              |
+| Resetting a password: limits                | `app/Providers/AppServiceProvider.php`, see below                      |
+| Forms only from our own site                | `@csrf` in every form: without https Laravel refuses a form without it |
+| Encrypted sessions, secure cookies on https | `.env.production.example`                                              |
+| No secrets in git                           | `composer secrets-scan` (gitleaks, `.gitleaks.toml`)                   |
+| Vulnerable dependencies                     | `composer audit:deps`                                                  |
+| Production refuses empty credentials        | `node scripts/env.mjs production`                                      |
 
-### Wachtwoord resetten
+### Resetting a password
 
-- De site geeft voor elk e-mailadres hetzelfde antwoord, zodat je niet kunt
-  uitzoeken wie een account heeft. De mail gaat pas na dat antwoord weg.
-- Een link werkt één keer en maximaal 60 minuten.
-- Een link aanvragen kan 5 keer per minuut per bezoeker en 5 keer per uur per
-  e-mailadres. Een account krijgt hooguit één mail per minuut.
-- Een nieuw wachtwoord opslaan kan 10 keer per minuut per bezoeker.
+- The site gives the same answer for every email address, so nobody can find out who
+  has an account. The email is only sent after that answer.
+- A link works once, for 60 minutes at most.
+- A link can be requested 5 times per minute per visitor and 5 times per hour per
+  email address. An account gets one email per minute at most.
+- A new password can be saved 10 times per minute per visitor.
 
-## Wat nog niet geregeld is
+## What is not in place yet
 
-- Registreren meldt dat een e-mailadres al in gebruik is, en heeft geen limiet.
-- Wie op een ander apparaat is ingelogd, blijft dat na een wachtwoordreset.
-- E-mailverificatie staat uit: iemand kan zich registreren met een adres dat
-  niet van hem of haar is.
+- Registering reveals that an email address is already in use, and has no limit.
+- Someone who is logged in on another device stays logged in after a password reset.
+- Email verification is turned off: someone can register with an address that is not
+  theirs.
 
-## Let op bij een server
+## Watch out on a server
 
-- **De testaccounts horen niet op een openbare server.** `DatabaseSeeder` maakt
-  onder meer `admin@example.com` aan, met het wachtwoord `password`. Seed een
-  openbare server niet, of verander die wachtwoorden meteen.
-- Zet `APP_DEBUG=false`. Met debug aan toont een foutpagina je configuratie.
-- Draai de site op https, zodat cookies alleen versleuteld verstuurd worden.
-- Het wachtwoord van het mailaccount staat alleen in de `.env` van de server.
-- `.env` komt nooit in git; alleen de templates (`.env.example`,
-  `.env.production.example`) staan erin.
+- **The test accounts do not belong on a public server.** `DatabaseSeeder` creates
+  `admin@example.com`, among others, with the password `password`. Do not seed a
+  public server, or change those passwords right away.
+- Set `APP_DEBUG=false`. With debug on, an error page shows your configuration.
+- Run the site on https, so that cookies are only sent encrypted.
+- The password of the mail account is only in the `.env` of the server.
+- `.env` never goes into git; only the templates (`.env.example`,
+  `.env.production.example`) do.

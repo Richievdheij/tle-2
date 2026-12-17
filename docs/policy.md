@@ -40,7 +40,7 @@ Only admins manage users, on **Manage users** in the account menu.
 - `viewAny`: an admin sees every account with its name, email and role.
 - `updateRole`: an admin makes a supporter support, or turns support back into a supporter.
 
-An admin cannot change their own role or that of another admin, and cannot make someone an admin on the site. Making an admin goes through the database, see "Naar productie" in the [README](../README.md#naar-productie).
+An admin cannot change their own role or that of another admin, and cannot make someone an admin on the site. Making an admin goes through the database, see "Deployment" in the [README](../README.md#deployment).
 
 ## Cancelling an event (not built yet)
 

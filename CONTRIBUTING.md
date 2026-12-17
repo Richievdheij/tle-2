@@ -1,53 +1,51 @@
-# Bijdragen
+# Contributing
 
-Kort en praktisch. De details staan in [docs/branching.md](docs/branching.md) en
-in de [wiki](https://github.com/Richievdheij/tle-2/wiki).
+Short and practical. The details are in [docs/branching.md](docs/branching.md) and
+in the [wiki](https://github.com/Richievdheij/tle-2/wiki).
 
-## Opzetten
+## Setting up
 
-Volg [Snel starten](README.md#snel-starten) in de README: `composer run setup`
-doet alles. Na elke pull of branchwissel: `composer run refresh`.
+Follow [Installation](README.md#installation) in the README: `composer run setup`
+does everything. After every pull or branch switch: `composer run refresh`.
 
-## Zo werk je
+## How to work
 
-1. Elk stuk werk heeft een issue. Maak een branch vanaf `develop`, genoemd naar
-   het issuenummer:
+1. Every piece of work has an issue. Cut a branch from `develop`, named after the
+   issue number:
 
    ```bash
    git switch develop && git pull
-   git switch -c feature/12 # of fix/12 voor een bug
+   git switch -c feature/12 # or fix/12 for a bug
    ```
 
-2. Commit klein en vaak, in de vorm `type(scope): onderwerp`, bijvoorbeeld
+2. Commit small and often, in the form `type(scope): subject`, for example
    `feat(events): let hosts upload a cover photo`. Types: feat, fix, docs, style,
-   refactor, perf, test, build, ci, chore, revert. Het sjabloon staat in
+   refactor, perf, test, build, ci, chore, revert. The template is in
    `.gitmessage`.
-3. Draai vóór het pushen:
+3. Run this before you push:
 
    ```bash
    composer verify
    ```
 
-   Faalt er iets, los dan de code op, niet de check: geen `@phpstan-ignore`,
-   geen overgeslagen test. `composer format` herstelt de meeste opmaakfouten.
+   If something fails, fix the code, not the check: no `@phpstan-ignore`, no
+   skipped test. `composer format` fixes most formatting errors.
 
-4. Open een pull request naar **`develop`**, nooit naar `main`. Het sjabloon
-   met de checklist laadt vanzelf. Koppel het issue in de zijbalk onder
-   _Development_.
-5. Twee teamgenoten keuren het goed, daarna merge je. Verplaats het issue op het
-   projectbord naar _Done_: een merge naar `develop` sluit het niet.
+4. Open a pull request into **`develop`**, never into `main`. The template with the
+   checklist loads by itself. Link the issue in the sidebar under _Development_.
+5. Two teammates approve it, then you merge. Move the issue to _Done_ on the
+   project board: a merge into `develop` does not close it.
 
-## Afspraken in de code
+## Agreements in the code
 
-- Teksten op de site zijn Engels en staan direct in de Blade-template.
-- Elke wijziging in gedrag krijgt een test (Pest), vooral rond rechten, data en
-  opslaan. Alleen tekst of layout hoeft geen test.
-- Gebruik de design tokens in plaats van losse kleuren of maten.
-- Na een nieuwe migration: `php artisan erd:generate` en commit het nieuwe ERD.
-- Geen wachtwoorden, keys of persoonsgegevens in de code. Zie
-  [SECURITY.md](SECURITY.md).
+- Text on the site is in English and is written directly in the Blade template.
+- Every change in behaviour gets a test (Pest), above all around permissions, data
+  and saving. A change in only text or layout needs no test.
+- Use the design tokens instead of loose colours or sizes.
+- After a new migration: `php artisan erd:generate`, and commit the new ERD.
+- No passwords, keys or personal data in the code. See [SECURITY.md](SECURITY.md).
 
-## Releasen
+## Releasing
 
-Als `develop` klaar is voor een release, open je een pull request van `develop`
-naar `main`. Daarop draait CI; merge als alles groen is.
+When `develop` is ready for a release, open a pull request from `develop` into
+`main`. CI runs on it; merge once everything is green.

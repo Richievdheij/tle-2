@@ -1,34 +1,33 @@
-# Datamodel
+# Data model
 
-Het diagram hieronder toont de tables die de migrations aanmaken. Het is in
-Mermaid, dat GitHub direct tekent, en wordt gegenereerd: pas het nooit met de
-hand aan. Daaronder staat wat je er niet uit kunt aflezen.
+The diagram below shows the tables that the migrations create. It is in Mermaid,
+which GitHub draws in place, and it is generated: never edit it by hand. Below it is
+what the diagram cannot tell you.
 
-## Zo lees je het diagram
+## How to read the diagram
 
-- `PK` is de primary key, `FK` een foreign key en `UK` een unique index op één
-  column. Een column met `nullable` mag leeg (null) zijn.
-- Een doorgetrokken lijn is een foreign key die de database afdwingt. Een
-  stippellijn is een relatie die alleen uit Laravel's naamgeving volgt (een
-  `user_id` naast een `users`-table), zonder constraint erachter.
-- `||` betekent precies één, `|o` nul of één, `o{` nul of meer. Dus
-  `users |o--o{ donations` zegt: een donation hoort bij hooguit één user (of bij
-  niemand), en een user kan nul of meer donations hebben.
-- De types zijn vereenvoudigd tot `int`, `string`, `text`, `datetime`, `bool`
-  en dergelijke. Ze tonen de soort data, niet het exacte MySQL-type.
+- `PK` is the primary key, `FK` a foreign key and `UK` a unique index on one column.
+  A column marked `nullable` may be empty (null).
+- A solid line is a foreign key that the database enforces. A dotted line is a
+  relation that only follows from Laravel's naming convention (a `user_id` next to a
+  `users` table), with no constraint behind it.
+- `||` means exactly one, `|o` zero or one, `o{` zero or more. So
+  `users |o--o{ donations` says: a donation belongs to one user at most (or to
+  nobody), and a user can have zero or more donations.
+- The types are simplified to `int`, `string`, `text`, `datetime`, `bool` and the
+  like. They show the kind of data, not the exact MySQL type.
 
-## Huidige database
+## Current database
 
-De database bevat users, events en donaties, plus de tables die Laravel zelf
-gebruikt: `sessions` voor ingelogde sessies,
-`password_reset_tokens` voor wachtwoordherstel, en `cache`, `jobs` en
-`failed_jobs` voor de cache en de queue.
+The database holds users, events and donations, plus the tables that Laravel itself
+uses: `sessions` for logged-in sessions, `password_reset_tokens` for resetting a
+password, and `cache`, `cache_locks`, `jobs`, `job_batches` and `failed_jobs` for the
+cache and the queue.
 
-Het blok tussen de markers `erd:start` en `erd:end` wordt gegenereerd uit de
-migrations. Draai `php artisan erd:generate` nadat je een
-migration hebt aangepast, en commit het resultaat. `composer test` faalt zolang het
-diagram en de migrations niet overeenkomen. Alles buiten de markers mag je zelf
-schrijven.
+The block between the markers `erd:start` and `erd:end` is generated from the
+migrations. Run `php artisan erd:generate` after changing a migration, and commit the
+result. `composer test` fails while the diagram and the migrations disagree.
+Everything outside the markers is yours to write.
 
 <!-- erd:start -->
 
@@ -217,60 +216,60 @@ erDiagram
 
 <!-- erd:end -->
 
-## Zo werkt het model
+## How the model works
 
-Wat je niet uit het diagram kunt aflezen.
+What you cannot read from the diagram.
 
-**`users`**: iedereen met een account. `role` is `supporter`, `support` of
-`admin`. Host is geen rol: wie een event aanmaakt, is de host van dat event
-(`events.host_id`). In de interface heet de host "Organizer".
+**`users`**: everyone with an account. `role` is `supporter`, `support` or `admin`.
+Host is not a role: whoever creates an event is the host of that event
+(`events.host_id`). The interface calls the host "Organizer".
 
-**`events`**: een cleanup-actie. `status` bepaalt wat zichtbaar is: `review`
-en `rejected` zien alleen de host, support en admins, `published` en `ended`
-ziet iedereen.
-`capacity` mag leeg zijn, dan is er geen limiet.
+**`events`**: a cleanup event. `status` decides who can see it: `review` and
+`rejected` are only visible to the host, support and admins, `published` and `ended`
+to everyone. `capacity` may be empty, which means there is no limit.
 
-**`event_participants`**: één aanmelding voor één event.
+**`tags`** and **`event_tag`**: the kinds of event that visitors filter by. An event
+can have several tags, and a tag belongs to many events.
 
-- Aanmelden kan met of zonder account. Een gast heeft geen `user_id`; `name` en
-  `email` worden altijd opgeslagen.
-- Een unique index op `event_id` + `email` voorkomt dat iemand zich twee keer
-  aanmeldt.
-- `status` is `registered`, `present`, `cancelled` of `no_show`.
-- `show_name` bepaalt of de naam op de site staat, `gets_thank_you` of iemand de
-  bedankmail krijgt.
+**`event_participants`**: one sign-up for one event.
 
-**`event_results`** en **`event_result_images`**: wat de host bij het afronden
-invult. Zolang `published_at` leeg is, is het een concept. `donations_open`
-bepaalt of je via het event kunt doneren.
+- You can sign up with or without an account. A guest has no `user_id`; `name` and
+  `email` are always stored.
+- A unique index on `event_id` + `email` prevents someone from signing up twice.
+- `status` is `registered`, `present`, `cancelled` or `no_show`.
+- `show_name` decides whether the name is shown on the site, `gets_thank_you` whether
+  someone gets the thank-you email.
 
-**`donations`**: één donatie.
+**`event_results`** and **`event_result_images`**: what the host fills in when
+wrapping up. An event has one result at most. As long as `published_at` is empty, it
+is a draft. `donations_open` decides whether you can donate through the event.
 
-- `status` is `simulated` voor alles wat via de site binnenkomt. Alleen `paid`
-  telt mee in de impact-cijfers. Dat zijn nu alleen donaties uit de testdata.
-- `event_id` is ingevuld als iemand via een event doneert, `subscription_id` als
-  de donatie bij een maandelijkse donatie hoort.
-- `user_id` mag leeg zijn en `donor_name` en `donor_email` bestaan al, zodat
-  doneren als gast erbij kan. Die pagina is nog niet gebouwd.
+**`donations`**: one donation.
 
-**`subscriptions`**: een maandelijkse donatie. `status` is `active`, `paused` of
-`cancelled`. Op `next_simulation_on` maakt de scheduler de volgende donatie, zie
+- `status` is `simulated` for everything that comes in through the site. Only `paid`
+  counts in the impact figures. For now those are only donations from the test data.
+- `event_id` is filled in when someone donates through an event, `subscription_id`
+  when the donation belongs to a monthly donation.
+- `user_id` may be empty, and `donor_name` and `donor_email` already exist, so that
+  donating as a guest can be added. That page is not built yet.
+
+**`subscriptions`**: a monthly donation. `status` is `active`, `paused` or
+`cancelled`. On `next_simulation_on` the scheduler creates the next donation, see
 [donations.md](donations.md#monthly-donations).
 
-**`subscription_changes`**: elke wijziging van een maandelijkse donatie, met wie
-het deed en de waarden ervoor en erna. De naam staat er los bij, zodat die
-blijft staan als dat account verdwijnt.
+**`subscription_changes`**: every change to a monthly donation, with who made it and
+the values before and after. The name is stored separately, so that it stays when
+that account disappears.
 
-Wie wat mag zien en wijzigen, staat in [policy.md](policy.md).
+Who may see and change what is described in [policy.md](policy.md).
 
-### Als een user het account verwijdert
+### When a user deletes their account
 
-De gesimuleerde donaties en de maandelijkse donaties met hun wijzigingen worden
-verwijderd, daarna het account zelf.
+The simulated donations and the monthly donations with their changes are deleted,
+and then the account itself.
 
-**Dit werkt nog niet voor iedereen.** Host iemand een event, heeft die zich voor
-een event aangemeld of een betaalde donatie, dan houdt de database het
-verwijderen tegen en ziet de user een foutpagina. Om dit op te lossen kan
-`user_id` leeg worden (`nullOnDelete`), zodat de aanmelding en de donatie
-blijven bestaan. Voor een host moet het team nog kiezen wat er met het event
-gebeurt.
+**This does not work for everyone yet.** If someone hosts an event, signed up for an
+event or has a paid donation, the database blocks the deletion and the user sees an
+error page. To solve this, `user_id` can be emptied (`nullOnDelete`), so that the
+sign-up and the donation remain. For a host, the team still has to choose what
+happens to the event.
