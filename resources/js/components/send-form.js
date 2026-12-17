@@ -1,3 +1,8 @@
+const MESSAGES = {
+  413: 'This photo is too large to upload.',
+  419: 'This page was open for too long. Reload it and try again.',
+}
+
 // Sends a form in the background: its hidden inputs (token and method) plus the given entries.
 export async function sendForm(form, entries = [], url = form.action) {
   const body = new FormData()
@@ -18,7 +23,11 @@ export async function sendForm(form, entries = [], url = form.action) {
   const data = await response?.json().catch(() => null)
 
   if (!response?.ok) {
-    throw new Error(Object.values(data?.errors ?? {})[0]?.[0] ?? 'Something went wrong. Try again.')
+    throw new Error(
+      Object.values(data?.errors ?? {})[0]?.[0] ??
+        MESSAGES[response?.status] ??
+        'Something went wrong. Try again.',
+    )
   }
 
   return data
