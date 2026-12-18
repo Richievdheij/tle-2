@@ -1,9 +1,9 @@
 # OceanCleanse
 
 A website for a (fictional) non-profit that wants to clean up seas, beaches and
-oceans. Until now you could only support the cause by helping out in person. With
-this website you can also do it online: start your own cleanup event, join an
-existing one, or donate.
+oceans. Until now, the only way to support the cause was to donate through the
+website. With this new and improved website, you can also help without contributing
+money by organising your own cleanup event or joining an existing one.
 
 OceanCleanse is a school project (TLE2), commissioned by an external client. The
 site runs on dummy data and uses no real money and no real payment details.
